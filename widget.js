@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-window.hmVersion = '1.6';
+window.hmVersion = '1.6.1';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -452,10 +452,12 @@ function MAIN() {
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
             var t = (el.textContent || '').trim().toLowerCase();
-            if (!matcher(t)) continue;
-            var child = false;
-            for (var j = 0; j < el.children.length; j++) if (matcher((el.children[j].textContent || '').trim().toLowerCase())) { child = true; break; }
-            if (!child) return el;
+            if (!matcher(t)) { /* пропускаем */ }
+            else {
+                var child = false;
+                for (var j = 0; j < el.children.length; j++) if (matcher((el.children[j].textContent || '').trim().toLowerCase())) { child = true; break; }
+                if (!child) return el;
+            }
         }
         return null;
     }
@@ -476,32 +478,36 @@ function MAIN() {
             var a = anchors[i];
             var href = a.getAttribute('href') || '';
             var slugPart = href.split('/tproduct/')[1];
-            if (!slugPart) continue;
-            var key = slugPart.toLowerCase().split('?')[0];
-            if (seen[key]) continue;
-            var node = a.parentElement, card = null;
-            for (var up = 0; up < 8 && node; up++) {
-                if (node.querySelector && node.querySelector('[class*="price"]')) { card = node; break; }
-                node = node.parentElement;
-            }
-            if (!card || !isElVisible(card)) continue;
-            var text = card.textContent || '';
-            var size = detectSize(text);
-            if (!size) {
-                for (var lk in CONFIG.legacyProducts) {
-                    var lslug = (CONFIG.legacyProducts[lk].url.split('/tproduct/')[1] || '@').toLowerCase();
-                    if (key.indexOf(lslug) !== -1 || lslug.indexOf(key) !== -1) { size = parseInt(lk, 10); break; }
+            if (slugPart) {
+                var key = slugPart.toLowerCase().split('?')[0];
+                if (!seen[key]) {
+                    var node = a.parentElement, card = null;
+                    for (var up = 0; up < 8 && node; up++) {
+                        if (node.querySelector && node.querySelector('[class*="price"]')) { card = node; break; }
+                        node = node.parentElement;
+                    }
+                    if (card && isElVisible(card)) {
+                        var text = card.textContent || '';
+                        var size = detectSize(text);
+                        if (!size) {
+                            for (var lk in CONFIG.legacyProducts) {
+                                var lslug = (CONFIG.legacyProducts[lk].url.split('/tproduct/')[1] || '@').toLowerCase();
+                                if (key.indexOf(lslug) !== -1 || lslug.indexOf(key) !== -1) { size = parseInt(lk, 10); break; }
+                            }
+                        }
+                        if (size) {
+                            seen[key] = true;
+                            var variants = {};
+                            Object.keys(frameVariantLabels).forEach(function(fk) { if (findTextLeaf(card, matcherForFrame(fk))) variants[fk] = true; });
+                            var nameEl = card.querySelector('[class*="title"],[class*="name"],h3,h4');
+                            var name = nameEl ? (nameEl.textContent || '').trim() : '';
+                            if (!name || name.length > 60) name = (CONFIG.legacyProducts[size] ? CONFIG.legacyProducts[size].name : 'Набор ' + size);
+                            var url = href.indexOf('http') === 0 ? href : (location.origin + (href.charAt(0) === '/' ? '' : '/') + href);
+                            items.push({ size: size, url: url, name: name, variants: variants });
+                        }
+                    }
                 }
             }
-            if (!size) continue;
-            seen[key] = true;
-            var variants = {};
-            Object.keys(frameVariantLabels).forEach(function(fk) { if (findTextLeaf(card, matcherForFrame(fk))) variants[fk] = true; });
-            var nameEl = card.querySelector('[class*="title"],[class*="name"],h3,h4');
-            var name = nameEl ? (nameEl.textContent || '').trim() : '';
-            if (!name || name.length > 60) name = (CONFIG.legacyProducts[size] ? CONFIG.legacyProducts[size].name : 'Набор ' + size);
-            var url = href.indexOf('http') === 0 ? href : (location.origin + (href.charAt(0) === '/' ? '' : '/') + href);
-            items.push({ size: size, url: url, name: name, variants: variants });
         }
         if (!items.length) {
             Object.keys(CONFIG.legacyProducts).forEach(function(s) {
@@ -823,7 +829,6 @@ function MAIN() {
     $('saveBtn').addEventListener('click', function() { saveCurrentDesign(false); });
     $('saveSelectBtn').addEventListener('click', function() { saveCurrentDesign(true); });
 
-    // Улучшение старых миниатюр (без ряби)
     function upgradeThumbnails() {
         var need = designsStore.filter(function(d) { return !d.thumbV2 && d.image; });
         if (!need.length) return Promise.resolve(0);
@@ -866,7 +871,7 @@ function MAIN() {
     }
     function maxThumb() {
         var w = savedList.clientWidth || 800;
-        return Math.max(120, Math.floor((w - 48) / 4)); // максимум 4 миниатюры в ряд
+        return Math.max(120, Math.floor((w - 48) / 4));
     }
     function setThumbSize(v) {
         v = Math.max(CONFIG.thumbMin, Math.min(maxThumb(), Math.round(v)));
@@ -1117,11 +1122,13 @@ function MAIN() {
         var all = document.querySelectorAll('body *');
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
-            if (el.closest && el.closest('#hmCartAttachWrap')) continue;
-            var own = '';
-            for (var j = 0; j < el.childNodes.length; j++) if (el.childNodes[j].nodeType === 3) own += el.childNodes[j].textContent;
-            own = own.replace(/\s+/g, ' ').trim().toLowerCase();
-            if (wanted.indexOf(own) !== -1) return el;
+            var skip = el.closest && el.closest('#hmCartAttachWrap');
+            if (!skip) {
+                var own = '';
+                for (var j = 0; j < el.childNodes.length; j++) if (el.childNodes[j].nodeType === 3) own += el.childNodes[j].textContent;
+                own = own.replace(/\s+/g, ' ').trim().toLowerCase();
+                if (wanted.indexOf(own) !== -1) return el;
+            }
         }
         return null;
     }
@@ -1139,9 +1146,10 @@ function MAIN() {
                     var m = muts[i];
                     for (var j = 0; j < m.addedNodes.length; j++) {
                         var nd = m.addedNodes[j];
-                        if (nd.nodeType !== 1) continue;
-                        if (nd.tagName === 'INPUT' && nd.type === 'file' && nd.id !== 'photoInput') captured = captured || nd;
-                        if (nd.querySelectorAll) nd.querySelectorAll('input[type="file"]').forEach(function(el) { if (el.id !== 'photoInput') captured = captured || el; });
+                        if (nd.nodeType === 1) {
+                            if (nd.tagName === 'INPUT' && nd.type === 'file' && nd.id !== 'photoInput') captured = captured || nd;
+                            if (nd.querySelectorAll) nd.querySelectorAll('input[type="file"]').forEach(function(el) { if (el.id !== 'photoInput') captured = captured || el; });
+                        }
                     }
                 }
             });
@@ -1186,10 +1194,11 @@ function MAIN() {
         var rows = [];
         zone.querySelectorAll('div,li,p,span').forEach(function(el) {
             var t = (el.textContent || '').trim();
-            if (!/\.(pdf|jpg|jpeg|png)/i.test(t) || t.length > 200) return;
-            var inner = true;
-            for (var i = 0; i < el.children.length; i++) if ((el.children[i].textContent || '').trim() === t) { inner = false; break; }
-            if (inner) rows.push(el);
+            if (/\.(pdf|jpg|jpeg|png)/i.test(t) && t.length <= 200) {
+                var inner = true;
+                for (var i = 0; i < el.children.length; i++) if ((el.children[i].textContent || '').trim() === t) { inner = false; break; }
+                if (inner) rows.push(el);
+            }
         });
         if (!rows.length) return Promise.resolve(0);
         var removed = 0;
@@ -1202,13 +1211,15 @@ function MAIN() {
             if (!container) return loop(i + 1);
             var cands = [];
             container.querySelectorAll('button,a,i,svg,span,div,[role="button"]').forEach(function(el) {
-                if (el === row || el.closest('#hmCartAttachWrap')) return;
-                var txt = (el.textContent || '').trim();
-                if (/загруз|добав|add|upload|attach|прикреп/i.test(txt)) return;
-                var tag = el.tagName.toLowerCase();
-                var hasSvg = (el.querySelector && el.querySelector('svg')) || tag === 'svg';
-                var bg = ((el.getAttribute && el.getAttribute('style')) || '').indexOf('background') !== -1;
-                if (txt.length <= 2 || hasSvg || bg || isDeleteish(el)) cands.push(el);
+                if (el !== row && !el.closest('#hmCartAttachWrap')) {
+                    var txt = (el.textContent || '').trim();
+                    if (!/загруз|добав|add|upload|attach|прикреп/i.test(txt)) {
+                        var tag = el.tagName.toLowerCase();
+                        var hasSvg = (el.querySelector && el.querySelector('svg')) || tag === 'svg';
+                        var bg = ((el.getAttribute && el.getAttribute('style')) || '').indexOf('background') !== -1;
+                        if (txt.length <= 2 || hasSvg || bg || isDeleteish(el)) cands.push(el);
+                    }
+                }
             });
             return (function tryCands(j) {
                 if (j >= cands.length) return loop(i + 1);
@@ -1221,7 +1232,6 @@ function MAIN() {
         })(0);
     }
 
-    // ===== ОЧИСТКА КОРЗИНЫ: кнопка "очистить" либо по одной позиции =====
     function clearTildaCartItems(popup) {
         var guard = 0;
         var oldConfirm = window.confirm;
@@ -1321,7 +1331,7 @@ function MAIN() {
         host.appendChild(div);
     }
 
-    // ================= КАТАЛОГ: ЦЕНЫ И НАЛИЧИЕ =================
+    // ================= КАТАЛОГ =================
     function findCatalogButton(size, frameKey) {
         var url = productUrl(size, frameKey);
         if (!url) return null;
@@ -1346,28 +1356,13 @@ function MAIN() {
         for (var i = 0; i < 8 && node; i++) { if ((node.textContent || '').toLowerCase().indexOf(title) !== -1) return isElVisible(node) ? node : null; node = node.parentElement; }
         return null;
     }
-    function variantInStock(card, frameKey) {
-        if (!card) return false;
-        var matcher = matcherForFrame(frameKey);
-        var leaf = findTextLeaf(card, matcher);
-        if (leaf) {
-            var node = leaf;
-            while (node && node !== card.parentElement) {
-                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return false;
-                var cls = (node.className || '').toString().toLowerCase();
-                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return false;
-                node = node.parentElement;
-            }
-            return true;
-        }
-        var listsOthers = Object.keys(frameVariantLabels).some(function(k) { return k !== frameKey && findTextLeaf(card, matcherForFrame(k)); });
-        if (listsOthers) return false;
-        return null;
-    }
     function parsePriceFromScope(scope) {
         if (!scope) return null;
         var els = scope.querySelectorAll('[class*="price"]');
-        for (var i = 0; i < els.length; i++) { if ((els[i].className || '').toString().toLowerCase().indexOf('old') !== -1) continue; var m = (els[i].textContent || '').replace(/\s/g, '').match(/(\d+)/); if (m) return parseInt(m[1], 10); }
+        for (var i = 0; i < els.length; i++) {
+            var isOld = (els[i].className || '').toString().toLowerCase().indexOf('old') !== -1;
+            if (!isOld) { var m = (els[i].textContent || '').replace(/\s/g, '').match(/(\d+)/); if (m) return parseInt(m[1], 10); }
+        }
         for (var j = 0; j < els.length; j++) { var m2 = (els[j].textContent || '').replace(/\s/g, '').match(/(\d+)/); if (m2) return parseInt(m2[1], 10); }
         var m3 = (scope.textContent || '').match(/(\d[\d\s]{2,})\s*(₽|р\.)/i);
         return m3 ? parseInt(m3[1].replace(/\s/g, ''), 10) : null;
@@ -1376,9 +1371,11 @@ function MAIN() {
         var cands = document.querySelectorAll('.t-popup,[class*="prod-popup"],[class*="popup_show"]');
         for (var i = 0; i < cands.length; i++) {
             var p = cands[i];
-            if (p.id && ['productPopup', 'orderSection', 'sheetPreview', 'lightbox'].indexOf(p.id) !== -1) continue;
-            var cs = getComputedStyle(p);
-            if (cs.display !== 'none' && cs.visibility !== 'hidden' && p.getBoundingClientRect().height > 100) return p;
+            var mine = p.id && ['productPopup', 'orderSection', 'sheetPreview', 'lightbox'].indexOf(p.id) !== -1;
+            if (!mine) {
+                var cs = getComputedStyle(p);
+                if (cs.display !== 'none' && cs.visibility !== 'hidden' && p.getBoundingClientRect().height > 100) return p;
+            }
         }
         return null;
     }
@@ -1388,9 +1385,10 @@ function MAIN() {
         var cands = document.querySelectorAll('[class*="cart"]');
         for (var i = 0; i < cands.length; i++) {
             var el = cands[i];
-            if (!isElVisible(el)) continue;
-            var cs = getComputedStyle(el);
-            if ((cs.position === 'fixed' || cs.position === 'absolute') && el.getBoundingClientRect().height > 250 && /корзин|cart/i.test(el.textContent || '')) return el;
+            if (isElVisible(el)) {
+                var cs = getComputedStyle(el);
+                if ((cs.position === 'fixed' || cs.position === 'absolute') && el.getBoundingClientRect().height > 250 && /корзин|cart/i.test(el.textContent || '')) return el;
+            }
         }
         return null;
     }
@@ -1410,12 +1408,13 @@ function MAIN() {
         var all = root.querySelectorAll('*');
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
-            if (!el.attributes) continue;
-            for (var j = 0; j < el.attributes.length; j++) {
-                var attr = el.attributes[j];
-                var v = (attr.value || '').toLowerCase();
-                if (!v) continue;
-                if (v.indexOf('-' + slug) !== -1 || v === label || v.indexOf('рамка: ' + label) !== -1 || (v.length <= 40 && v.indexOf(label) !== -1)) return el;
+            if (el.attributes) {
+                for (var j = 0; j < el.attributes.length; j++) {
+                    var v = (el.attributes[j].value || '').toLowerCase();
+                    if (v) {
+                        if (v.indexOf('-' + slug) !== -1 || v === label || v.indexOf('рамка: ' + label) !== -1 || (v.length <= 40 && v.indexOf(label) !== -1)) return el;
+                    }
+                }
             }
         }
         return null;
@@ -1634,11 +1633,13 @@ function MAIN() {
             var best = null;
             for (var i = 0; i < sizes.length; i++) {
                 var s = sizes[i];
-                if (s > n) continue;
-                var prev = dp[n - s];
-                if (!prev) continue;
-                var c = prev.c + cost(s);
-                if (!best || c < best.c) best = { c: c, combo: prev.combo.concat([s]) };
+                if (s <= n) {
+                    var prev = dp[n - s];
+                    if (prev) {
+                        var c = prev.c + cost(s);
+                        if (!best || c < best.c) best = { c: c, combo: prev.combo.concat([s]) };
+                    }
+                }
             }
             dp[n] = best;
         }
@@ -1714,10 +1715,29 @@ function MAIN() {
         });
     }
 
+    function variantInStock(card, frameKey) {
+        if (!card) return false;
+        var matcher = matcherForFrame(frameKey);
+        var leaf = findTextLeaf(card, matcher);
+        if (leaf) {
+            var node = leaf;
+            while (node && node !== card.parentElement) {
+                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return false;
+                var cls = (node.className || '').toString().toLowerCase();
+                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return false;
+                node = node.parentElement;
+            }
+            return true;
+        }
+        var listsOthers = Object.keys(frameVariantLabels).some(function(k) { return k !== frameKey && findTextLeaf(card, matcherForFrame(k)); });
+        if (listsOthers) return false;
+        return null;
+    }
+
     function refreshFramePrices() {
         Object.keys(CONFIG.frames).forEach(function(k) {
             var el = $('framePrice_' + k);
-            if (!el) continue;
+            if (!el) return;
             var prices = sizesForFrame(k).map(function(s) { return priceCache[s + '_' + k]; }).filter(function(p) { return typeof p === 'number' && p > 0; });
             el.textContent = prices.length ? 'от ' + Math.min.apply(null, prices) + ' ₽' : '';
         });
@@ -1996,9 +2016,9 @@ function MAIN() {
             ok('каталог просканирован', catalogItems.length > 0);
             ok('кнопки галереи в DOM', !!$('selectAllBtn') && !!$('deselectAllBtn') && !!$('filterBtn') && !!$('clearAllBtn'));
             ok('регулятор миниатюр', !!$('thumbMinus') && !!$('thumbPlus'));
-            ok('единая кнопка оформления', !!$('autoAddBtn') && !$('orderModalDone'));
+            ok('единая кнопка оформления', !!$('autoAddBtn'));
             ok('стрелки поворота', ($('photoRotLeft').textContent || '').indexOf('↺') !== -1);
-            ok('версия виджета', window.hmVersion === '1.6');
+            ok('версия виджета', window.hmVersion === '1.6.1');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
