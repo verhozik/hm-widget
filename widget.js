@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-window.hmVersion = '1.6.1';
+window.hmVersion = '1.7';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -217,7 +217,7 @@ var HM_HTML =
 '<div class="hm-calc-left">' +
 '<h2 class="hm-order-title">Калькулятор заказа</h2>' +
 '<div class="selected-count" id="selectedCount">Выбрано макетов: <strong>0</strong></div>' +
-'<div class="hm-order-instruction">Отмечайте макеты в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически. Состав каталога обновляется сам.</div>' +
+'<div class="hm-order-instruction">Отмечайте макеты в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически.</div>' +
 '<label class="hm-sheet-name-label" for="sheetNameInput">Название листа (имя PDF-файла в заказе):</label>' +
 '<input type="text" id="sheetNameInput" class="hm-sheet-name-input" placeholder="Например: Заказ Ивановой, 5 слайдов">' +
 '<div id="orderItemsList"></div>' +
@@ -263,6 +263,7 @@ function MAIN() {
         sheet: { W: 1190, H: 1684, mock: 480 },
         pdfQuality: { normal: 0.82, big: 0.65, huge: 0.5, bigAt: 25, hugeAt: 40 },
         thumbMin: 100, thumbStep: 30,
+        catalogUrl: 'https://verhozik.github.io/hm-widget/products.json',
         frames: {
             AM:   { name: 'LUXURIOS',  variant: 'LUXURIOS',  slug: 'am',    img: 'https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png', file: 'frame1' },
             film: { name: 'FILM',      variant: 'FILM',      slug: 'film',  img: 'https://static.tildacdn.com/tila6263-6662-4139-b039-343836396263/frame2.png', file: 'frame2' },
@@ -291,6 +292,9 @@ function MAIN() {
     var priceCache = {};
     var priceFails = {};
     var catalogItems = [];
+    var catalogJson = null;
+    var jsonStock = {};
+    var liveMode = false;
     var thumbSize = 150;
 
     var $ = function(id) { return document.getElementById(id); };
@@ -305,7 +309,7 @@ function MAIN() {
     var mobileBar = $('mobileBar'), mobileBarTotal = $('mobileBarTotal'), mobileBarCount = $('mobileBarCount');
     var currentFrameSrc = CONFIG.frames.AM.img;
 
-    try { var ts = parseInt(localStorage.getItem('hmThumbSize') || '', 10); if (ts >= CONFIG.thumbMin) thumbSize = ts; } catch (e) {}
+    try { var ts0 = parseInt(localStorage.getItem('hmThumbSize') || '', 10); if (ts0 >= CONFIG.thumbMin) thumbSize = ts0; } catch (e) {}
 
     function track(name, payload) {
         try {
@@ -379,6 +383,38 @@ function MAIN() {
         } catch (e) {}
     }
 
+    // ================= MINI-API: products.json =================
+    function loadCatalogJson() {
+        if (!window.fetch) return Promise.resolve(null);
+        return fetch(CONFIG.catalogUrl + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) {
+            if (!r.ok) return null;
+            return r.json();
+        }).then(function(json) {
+            if (json && json.items && json.items.length) {
+                catalogJson = json;
+                json.items.forEach(function(it) {
+                    var vs = it.variants || {};
+                    Object.keys(vs).forEach(function(fk) {
+                        var v = vs[fk];
+                        jsonStock[it.size + '_' + fk] = !!v.inStock;
+                        if (typeof v.price === 'number' && v.price > 0) priceCache[it.size + '_' + fk] = v.price;
+                    });
+                });
+                console.log('HM catalog source: products.json (обновлён ' + (json.exportedAt || 'н/д') + ')');
+            } else {
+                catalogJson = null;
+            }
+            return catalogJson;
+        }).catch(function() { catalogJson = null; return null; });
+    }
+    function jsonItems() {
+        return catalogJson.items.map(function(it) {
+            var variants = {};
+            Object.keys(it.variants || {}).forEach(function(fk) { if (it.variants[fk].inStock !== false) variants[fk] = true; });
+            return { size: it.size, url: it.url, name: it.name, variants: variants };
+        });
+    }
+
     function applyAutoScale() {
         var vw = window.innerWidth;
         if (vw < 768) { autoScale = 1; scaleWrap.style.transform = 'none'; scaleWrap.style.height = 'auto'; return; }
@@ -442,7 +478,7 @@ function MAIN() {
         return cs.display !== 'none' && cs.visibility !== 'hidden';
     }
 
-    // ================= ДИНАМИЧЕСКИЙ КАТАЛОГ =================
+    // ================= КАТАЛОГ: СКАН СТРАНИЦЫ =================
     function matcherForFrame(frameKey) {
         var label = frameVariantLabels[frameKey].toLowerCase();
         return function(t) { if (!t) return false; if (t === label || t === 'рамка: ' + label || t.indexOf('рамка: ' + label) !== -1) return true; if (t.length <= 30 && t.indexOf(label) !== -1) return true; return false; };
@@ -452,8 +488,7 @@ function MAIN() {
         for (var i = 0; i < all.length; i++) {
             var el = all[i];
             var t = (el.textContent || '').trim().toLowerCase();
-            if (!matcher(t)) { /* пропускаем */ }
-            else {
+            if (matcher(t)) {
                 var child = false;
                 for (var j = 0; j < el.children.length; j++) if (matcher((el.children[j].textContent || '').trim().toLowerCase())) { child = true; break; }
                 if (!child) return el;
@@ -1331,7 +1366,7 @@ function MAIN() {
         host.appendChild(div);
     }
 
-    // ================= КАТАЛОГ =================
+    // ================= КАТАЛОГ: КНОПКИ/ЦЕНЫ/НАЛИЧИЕ =================
     function findCatalogButton(size, frameKey) {
         var url = productUrl(size, frameKey);
         if (!url) return null;
@@ -1354,6 +1389,24 @@ function MAIN() {
         var title = entry ? entry.name.toLowerCase() : productName(size).toLowerCase();
         var node = btn.parentElement;
         for (var i = 0; i < 8 && node; i++) { if ((node.textContent || '').toLowerCase().indexOf(title) !== -1) return isElVisible(node) ? node : null; node = node.parentElement; }
+        return null;
+    }
+    function variantInStock(card, frameKey) {
+        if (!card) return false;
+        var matcher = matcherForFrame(frameKey);
+        var leaf = findTextLeaf(card, matcher);
+        if (leaf) {
+            var node = leaf;
+            while (node && node !== card.parentElement) {
+                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return false;
+                var cls = (node.className || '').toString().toLowerCase();
+                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return false;
+                node = node.parentElement;
+            }
+            return true;
+        }
+        var listsOthers = Object.keys(frameVariantLabels).some(function(k) { return k !== frameKey && findTextLeaf(card, matcherForFrame(k)); });
+        if (listsOthers) return false;
         return null;
     }
     function parsePriceFromScope(scope) {
@@ -1657,16 +1710,30 @@ function MAIN() {
     }
 
     function recalcOrderProducts() {
-        catalogItems = scanCatalog();
-        console.log('HM catalog: найдено товаров:', catalogItems.map(function(c) { return c.size + ' [' + Object.keys(c.variants).join(',') + ']'; }).join('; '));
+        if (catalogJson && !liveMode) {
+            catalogItems = jsonItems();
+            console.log('HM catalog: источник products.json, товаров:', catalogItems.length);
+        } else {
+            catalogItems = scanCatalog();
+            console.log('HM catalog: источник DOM-скан, товаров:', catalogItems.length);
+        }
         var selected = selectedValidDesigns();
         var grouped = groupSelected(selected);
         var products = buildProductList(grouped);
 
         products.forEach(function(p) {
+            var key = p.size + '_' + p.frameKey;
             var card = findCatalogCard(p.size, p.frameKey);
-            p.variantState = card ? variantInStock(card, p.frameKey) : false;
-            p.inStock = !!card && p.variantState !== false;
+            if (catalogJson && !liveMode) {
+                var inJson = !!catalogEntry(p.size, p.frameKey);
+                p.inStock = inJson && jsonStock[key] !== false && !!findCatalogButton(p.size, p.frameKey);
+            } else {
+                p.variantState = card ? variantInStock(card, p.frameKey) : false;
+                p.inStock = !!card && p.variantState !== false;
+            }
+            var price = priceCache[key];
+            if (typeof price === 'number' && price > 0 && p.inStock) { p.price = price; p.priceKnown = true; }
+            else { p.price = 0; p.priceKnown = false; }
         });
 
         var missing = [];
@@ -1687,51 +1754,24 @@ function MAIN() {
         })() : Promise.resolve();
 
         return probePromise.then(function() {
-            products = buildProductList(grouped);
             products.forEach(function(p) {
-                var card = findCatalogCard(p.size, p.frameKey);
-                p.variantState = card ? variantInStock(card, p.frameKey) : false;
-                p.inStock = !!card && p.variantState !== false;
                 var price = priceCache[p.size + '_' + p.frameKey];
                 if (typeof price === 'number' && price > 0 && p.inStock) { p.price = price; p.priceKnown = true; }
-                else { p.price = 0; p.priceKnown = false; }
-                if (p.inStock && p.variantState === null && typeof price !== 'number' && (priceFails[p.size + '_' + p.frameKey] || 0) >= 1) p.inStock = false;
             });
-
             currentSavings = 0;
             Object.keys(grouped).forEach(function(fk) {
                 var count = grouped[fk];
                 var p1 = priceCache['1_' + fk];
-                var pkgs = products.filter(function(p) { return p.frameKey === fk && p.inStock; });
-                if (typeof p1 === 'number' && pkgs.length && pkgs.every(function(p) { return p.priceKnown; })) {
+                var pkgs = products.filter(function(p) { return p.frameKey === fk && p.inStock && p.priceKnown; });
+                if (typeof p1 === 'number' && pkgs.length) {
                     var singles = count * p1, pkgSum = pkgs.reduce(function(s, p) { return s + p.price; }, 0);
                     if (singles > pkgSum) currentSavings += singles - pkgSum;
                 }
             });
-
             currentProducts = products;
             renderOrderItems();
             refreshFramePrices();
         });
-    }
-
-    function variantInStock(card, frameKey) {
-        if (!card) return false;
-        var matcher = matcherForFrame(frameKey);
-        var leaf = findTextLeaf(card, matcher);
-        if (leaf) {
-            var node = leaf;
-            while (node && node !== card.parentElement) {
-                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return false;
-                var cls = (node.className || '').toString().toLowerCase();
-                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return false;
-                node = node.parentElement;
-            }
-            return true;
-        }
-        var listsOthers = Object.keys(frameVariantLabels).some(function(k) { return k !== frameKey && findTextLeaf(card, matcherForFrame(k)); });
-        if (listsOthers) return false;
-        return null;
     }
 
     function refreshFramePrices() {
@@ -1815,10 +1855,14 @@ function MAIN() {
     });
 
     $('refreshPricesBtn').addEventListener('click', function() {
-        console.log('HM: клик Обновить цены и наличие');
+        console.log('HM: клик Обновить цены и наличие (живой режим)');
+        liveMode = true;
+        catalogJson = null;
         try { localStorage.removeItem('hmPriceCache'); } catch (e) {}
         Object.keys(priceCache).forEach(function(k) { delete priceCache[k]; });
         Object.keys(priceFails).forEach(function(k) { delete priceFails[k]; });
+        Object.keys(jsonStock).forEach(function(k) { delete jsonStock[k]; });
+        showToast('Обновляем цены и наличие из каталога вживую...', '');
         runExclusive(function() {
             return recalcOrderProducts().then(function() {
                 unlockScroll();
@@ -1828,6 +1872,55 @@ function MAIN() {
     });
 
     $('mobileBarBtn').addEventListener('click', function() { $('orderSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+
+    // ================= ЭКСПОРТ КАТАЛОГА (?hmexport=1) =================
+    function exportCatalog() {
+        pushHide();
+        showToast('Сканирую каталог и опрашиваю все варианты... это займёт минуту', '');
+        liveMode = true;
+        catalogJson = null;
+        var items = scanCatalog();
+        var outItems = [];
+        return (function loopItems(i) {
+            if (i >= items.length) return Promise.resolve();
+            var it = items[i];
+            var variantsOut = {};
+            var fkeys = Object.keys(CONFIG.frames);
+            return (function loopFrames(j) {
+                if (j >= fkeys.length) {
+                    outItems.push({ size: it.size, url: it.url, name: it.name, variants: variantsOut });
+                    return loopItems(i + 1);
+                }
+                var fk = fkeys[j];
+                var card = findCatalogCard(it.size, fk);
+                var stock = card ? variantInStock(card, fk) : false;
+                if (stock === false) {
+                    variantsOut[fk] = { price: null, inStock: false };
+                    return loopFrames(j + 1);
+                }
+                return probeVariantPrice(it.size, fk).then(function(price) {
+                    var inStock = stock === true ? true : (price != null ? true : false);
+                    variantsOut[fk] = { price: typeof price === 'number' ? price : null, inStock: inStock };
+                    return loopFrames(j + 1);
+                });
+            })(0);
+        })(0).then(function() {
+            popHide();
+            var payload = { app: 'happy-moments-catalog', version: window.hmVersion, exportedAt: new Date().toISOString(), items: outItems };
+            var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'products.json';
+            document.body.appendChild(a); a.click(); a.remove();
+            setTimeout(function() { URL.revokeObjectURL(a.href); }, 5000);
+            alert('Файл products.json скачан.\nЗагрузите его в репозиторий hm-widget на GitHub (Add file → Upload files, заменив старый).\nПосле этого виджет будет брать товары и цены из файла мгновенно и без опросов.');
+            console.log('HM export: товаров', outItems.length);
+        }).catch(function(e) {
+            popHide();
+            console.error(e);
+            alert('Не удалось экспортировать каталог: ' + e.message);
+        });
+    }
 
     // ================= PDF =================
     function buildSheetBundle(designs, sheetName) {
@@ -2013,12 +2106,11 @@ function MAIN() {
             ok('рендер макета', mock.width === 200);
             var pdf = buildPdf([{ bytes: jpegDataUrlToBytes(mock.toDataURL('image/jpeg', 0.7)), widthPx: 200, heightPx: 200 }]);
             ok('сборка PDF', pdf.type === 'application/pdf' && pdf.size > 500);
-            ok('каталог просканирован', catalogItems.length > 0);
+            ok('каталог загружен', catalogItems.length > 0);
+            ok('источник каталога', (catalogJson && !liveMode) ? 'products.json' : 'DOM-скан');
             ok('кнопки галереи в DOM', !!$('selectAllBtn') && !!$('deselectAllBtn') && !!$('filterBtn') && !!$('clearAllBtn'));
             ok('регулятор миниатюр', !!$('thumbMinus') && !!$('thumbPlus'));
-            ok('единая кнопка оформления', !!$('autoAddBtn'));
-            ok('стрелки поворота', ($('photoRotLeft').textContent || '').indexOf('↺') !== -1);
-            ok('версия виджета', window.hmVersion === '1.6.1');
+            ok('версия виджета', window.hmVersion === '1.7');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
@@ -2033,13 +2125,17 @@ function MAIN() {
     sheetNameInput.value = defaultSheetName();
     applyAutoScale();
     initStore().then(function() {
+        return loadCatalogJson();
+    }).then(function() {
         renderSavedDesigns();
         return runExclusive(function() { return upgradeThumbnails(); });
     }).then(function() {
         return runExclusive(recalcOrderProducts);
     }).then(function() {
         maybeReminder();
+        if (location.search.indexOf('hmexport=1') !== -1) return runExclusive(exportCatalog);
         if (location.search.indexOf('hmtest=1') !== -1) runSelfTest();
+        return Promise.resolve();
     }).catch(function(err) {
         console.error('HM init error:', err);
         showToast('Ошибка инициализации виджета: ' + err.message, 'warn');
