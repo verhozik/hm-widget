@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-window.hmVersion = '1.7';
+window.hmVersion = '1.8';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -50,9 +50,10 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.saved-caption{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#241F1B;text-align:center}' +
 '.saved-caption.unknown{color:#B26A00}' +
 '.saved-controls{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}' +
-'.sq-btn{width:26px;height:26px;border:1px solid rgba(36,31,27,.3);background:#fff;color:#241F1B;border-radius:0;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;font-family:Manrope,sans-serif;padding:0}' +
-'.sq-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.sq-btn.on{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.sq-btn{width:26px;height:26px;border:1px solid rgba(36,31,27,.3);background:#fff;color:transparent;border-radius:0;cursor:pointer;font-size:14px;font-weight:700;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;font-family:Manrope,sans-serif;padding:0}' +
+'.sq-btn:hover{border-color:#241F1B;color:#241F1B}' +
+'.sq-btn.on{background:#fff;color:#241F1B;border-color:#241F1B}' +
+'.sq-btn.on:hover{background:#241F1B;color:#fff}' +
 '.sq-btn.fav-on{background:#fff;color:#E0245E;border-color:#E0245E}' +
 '.sq-btn.fav-on:hover{background:#E0245E;color:#fff;border-color:#E0245E}' +
 '.hm-calc-section{display:flex;gap:32px;align-items:flex-start;width:100%;margin-top:26px;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:28px 32px;box-shadow:none;box-sizing:border-box}' +
@@ -83,10 +84,11 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-order-total strong{color:#241F1B;font-size:26px;font-weight:700;font-family:Raleway,sans-serif}' +
 '.hm-savings{display:none;margin-top:10px;padding:10px 14px;background:#E8F0E3;border-radius:0;color:#3F6B3A;font-size:14px;font-weight:600;line-height:1.5}' +
 '.hm-savings.show{display:block}' +
-'.hm-order-auto,.btn-primary,.btn-secondary,.btn-save-select,.hm-mobile-bar button,.hm-product-popup-confirm{border-radius:0;font-family:Manrope,sans-serif;font-weight:600;cursor:pointer;transition:.2s;border:none}' +
+'.hm-order-auto,.btn-primary,.btn-secondary,.hm-mobile-bar button,.hm-product-popup-confirm{border-radius:0;font-family:Manrope,sans-serif;font-weight:600;cursor:pointer;transition:.2s;border:none}' +
 '.hm-order-auto{width:100%;padding:15px;background:#2E2A26;color:#fff;font-size:15px}' +
 '.hm-order-auto:hover{background:#1A1714}' +
 '.hm-order-auto:disabled{background:rgba(36,31,27,.3);cursor:not-allowed}' +
+'.hm-auto-hint{font-size:12px;color:#6B645C;text-align:center;line-height:1.4;margin-top:-2px}' +
 '.btn-mode{padding:13px 24px;border:1px solid rgba(36,31,27,.35);border-radius:0;cursor:pointer;font-size:14px;background:#fff;color:#241F1B;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
 '.btn-mode:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-calc-right .btn-mode{width:100%;box-sizing:border-box}' +
@@ -99,20 +101,26 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-mobile-bar-info span{font-size:13px;color:#6B645C}' +
 '.hm-mobile-bar button{padding:12px 22px;background:#2E2A26;color:#fff;font-size:14px}' +
 '.hm-mobile-bar button:hover{background:#1A1714}' +
+'.hm-admin-panel{position:fixed;top:12px;right:12px;z-index:999999999;background:#fff;border:2px solid #241F1B;padding:14px 16px;max-width:320px;font-size:13px;line-height:1.5;box-shadow:0 8px 30px rgba(36,31,27,.25);font-family:Manrope,sans-serif;color:#241F1B}' +
+'.hm-admin-panel button{margin-top:8px;padding:10px 14px;background:#2E2A26;color:#fff;border:none;cursor:pointer;font-weight:600;font-family:Manrope,sans-serif;width:100%}' +
+'.hm-admin-panel button:hover{background:#1A1714}' +
+'.hm-admin-panel .status{color:#6B645C;margin-top:6px}' +
 '.right-column{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px}' +
-'.controls-top{display:none;flex-direction:column;gap:10px;width:100%;max-width:400px}' +
+'.controls-top{display:none;flex-direction:column;gap:12px;width:100%;max-width:400px}' +
 '.controls-row{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
-'.zoom-container{flex:1;display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:8px 12px;border-radius:0;font-size:14px;color:#241F1B}' +
-'.zoom-container input[type=range]{flex:1;cursor:pointer;accent-color:#2E2A26}' +
-'.zoom-step{width:28px;height:28px;border-radius:0;border:1px solid rgba(36,31,27,.3);background:#fff;color:#241F1B;font-size:16px;line-height:1;cursor:pointer;flex-shrink:0;padding:0;font-family:Manrope,sans-serif}' +
-'.zoom-step:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.zoom-input-wrapper{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;padding:2px 6px}' +
-'.zoom-input-wrapper input{width:44px;border:none;text-align:right;font-size:13px;font-weight:700;color:#241F1B;outline:none;background:transparent;font-family:Manrope,sans-serif}' +
-'.reset-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;padding:7px 12px;border-radius:0;cursor:pointer;font-size:12px;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
-'.reset-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.rotate-container{display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:5px 8px;border-radius:0;font-size:12px;color:#6B645C}' +
-'.rotate-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;padding:0}' +
-'.rotate-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.zoom-container{flex:1;display:flex;align-items:center;gap:8px;background:transparent;border:none;padding:0;font-size:13px;color:#6B645C}' +
+'.zoom-container input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:2px;background:rgba(36,31,27,.22);border-radius:0;outline:none;cursor:pointer}' +
+'.zoom-container input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#241F1B;border:none;cursor:pointer}' +
+'.zoom-container input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#241F1B;border:none;cursor:pointer}' +
+'.zoom-container input[type=range]::-moz-range-track{height:2px;background:rgba(36,31,27,.22)}' +
+'.zoom-step,.rotate-btn,.reset-btn{border:none;background:transparent;color:#6B645C;transition:color .15s;cursor:pointer;font-family:Manrope,sans-serif}' +
+'.zoom-step:hover,.rotate-btn:hover,.reset-btn:hover{color:#241F1B}' +
+'.zoom-step{width:24px;height:26px;font-size:16px;line-height:1;flex-shrink:0;padding:0;font-weight:600}' +
+'.zoom-input-wrapper{display:flex;align-items:center;gap:2px;background:transparent;border:none;padding:0}' +
+'.zoom-input-wrapper input{width:40px;border:none;text-align:right;font-size:13px;font-weight:700;color:#241F1B;outline:none;background:transparent;font-family:Manrope,sans-serif}' +
+'.reset-btn{padding:6px 4px;font-size:12px;font-weight:600}' +
+'.rotate-container{display:flex;align-items:center;gap:6px;background:transparent;border:none;padding:0;font-size:12px;color:#6B645C}' +
+'.rotate-btn{width:26px;height:26px;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0}' +
 '.preview-wrapper{display:flex;justify-content:center;align-items:center;width:100%;height:400px}' +
 '.rotation-container{transition:transform .4s cubic-bezier(.4,0,.2,1);transform-origin:center center;width:400px;height:400px;position:relative}' +
 '.preview-area{position:relative;width:100%;height:100%;cursor:grab;touch-action:none}' +
@@ -128,8 +136,6 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.btn-primary,.btn-secondary{padding:13px 24px;border-radius:0;font-size:15px;transition:.2s;text-align:center;width:100%;box-sizing:border-box}' +
 '.btn-primary{background-color:#2E2A26;color:#fff}' +
 '.btn-primary:hover{background-color:#1A1714}' +
-'.btn-save-select{background-color:#241F1B;color:#fff}' +
-'.btn-save-select:hover{background-color:#1A1714}' +
 '.btn-secondary{background-color:#fff;color:#241F1B;border:1px solid rgba(36,31,27,.35);display:flex;align-items:center;justify-content:center}' +
 '.btn-secondary:hover{background-color:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-file-input{display:none}' +
@@ -165,7 +171,7 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-toast.success{background:#3F6B3A}' +
 '.hm-toast.warn{background:#B26A00}' +
 '@media(max-width:900px){.hm-calc-section{flex-direction:column}.hm-calc-right{flex:1;width:100%;position:static}}' +
-'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(2,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
+'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(2,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}.hm-admin-panel{top:auto;bottom:70px;right:8px;left:8px;max-width:none}}';
 
 var HM_HTML =
 '<div class="hm-steps">' +
@@ -191,7 +197,7 @@ var HM_HTML =
 '</div>' +
 '<div class="preview-wrapper"><div class="rotation-container" id="rotationContainer"><div class="preview-area" id="previewArea"><div class="photo-layer" id="photoLayer"><label for="photoInput" class="placeholder-text" id="placeholderText">Ваше фото<br>(или перетащите файл сюда)</label><img src="" id="userPhoto" class="user-photo" alt=""></div><img src="https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png" id="frameBg" class="frame-bg" alt="Frame"></div></div></div>' +
 '<p class="mode-hint">Тяните фото — чтобы выбрать участок в рамке. Колесо, слайдер или кнопки масштаба.</p>' +
-'<div class="action-buttons" id="actionButtons"><button class="btn-primary btn-save-select" id="saveSelectBtn">Сохранить и добавить в заказ</button><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
+'<div class="action-buttons" id="actionButtons"><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
 '<input type="file" id="photoInput" class="hm-file-input" accept="image/*">' +
 '</div>' +
 '</div></div>' +
@@ -225,7 +231,8 @@ var HM_HTML =
 '<div class="hm-savings" id="savingsNote"></div>' +
 '</div>' +
 '<div class="hm-calc-right">' +
-'<button class="hm-order-auto" id="autoAddBtn" type="button">Добавить слайды и прикрепить лист</button>' +
+'<button class="hm-order-auto" id="autoAddBtn" type="button">Добавить слайды в корзину</button>' +
+'<div class="hm-auto-hint">Лист заказа с макетами прикрепится автоматически</div>' +
 '<button class="btn-mode" id="previewSheetBtn" type="button">Предпросмотр PDF-листа</button>' +
 '<button class="btn-mode" id="refreshPricesBtn" type="button">Обновить цены и наличие</button>' +
 '</div>' +
@@ -273,7 +280,8 @@ function MAIN() {
         legacyProducts: {
             1: { name: '1 слайд', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/812488086143-1-slaid' },
             3: { name: 'Три счастливых момента', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/584940897953-tri-schastlivih-momenta' },
-            5: { name: 'История любви', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/618651871033-istoriya-lyubvi' }
+            5: { name: 'История любви', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/618651871033-istoriya-lyubvi' },
+            8: { name: 'Целая жизнь', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/333736709813-tselaya-zhizn' }
         }
     };
     var frameNames = {}, frameVariantLabels = {}, frameSlugs = {}, frameImages = {};
@@ -383,7 +391,6 @@ function MAIN() {
         } catch (e) {}
     }
 
-    // ================= MINI-API: products.json =================
     function loadCatalogJson() {
         if (!window.fetch) return Promise.resolve(null);
         return fetch(CONFIG.catalogUrl + '?t=' + Date.now(), { cache: 'no-store' }).then(function(r) {
@@ -403,6 +410,7 @@ function MAIN() {
                 console.log('HM catalog source: products.json (обновлён ' + (json.exportedAt || 'н/д') + ')');
             } else {
                 catalogJson = null;
+                console.log('HM catalog source: products.json не найден, будет DOM-скан');
             }
             return catalogJson;
         }).catch(function() { catalogJson = null; return null; });
@@ -410,7 +418,7 @@ function MAIN() {
     function jsonItems() {
         return catalogJson.items.map(function(it) {
             var variants = {};
-            Object.keys(it.variants || {}).forEach(function(fk) { if (it.variants[fk].inStock !== false) variants[fk] = true; });
+            Object.keys(it.variants || {}).forEach(function(fk) { variants[fk] = true; });
             return { size: it.size, url: it.url, name: it.name, variants: variants };
         });
     }
@@ -478,7 +486,7 @@ function MAIN() {
         return cs.display !== 'none' && cs.visibility !== 'hidden';
     }
 
-    // ================= КАТАЛОГ: СКАН СТРАНИЦЫ =================
+    // ================= КАТАЛОГ =================
     function matcherForFrame(frameKey) {
         var label = frameVariantLabels[frameKey].toLowerCase();
         return function(t) { if (!t) return false; if (t === label || t === 'рамка: ' + label || t.indexOf('рамка: ' + label) !== -1) return true; if (t.length <= 30 && t.indexOf(label) !== -1) return true; return false; };
@@ -501,6 +509,7 @@ function MAIN() {
         if (m) return parseInt(m[1], 10);
         if (/три\s+счастливых/i.test(text)) return 3;
         if (/история\s+любви/i.test(text)) return 5;
+        if (/целая\s+жизнь/i.test(text)) return 8;
         var words = { 'один': 1, 'два': 2, 'три': 3, 'четыре': 4, 'пять': 5, 'шесть': 6, 'семь': 7, 'восемь': 8, 'девять': 9, 'десять': 10, 'двенадцать': 12 };
         for (var w in words) { if (new RegExp(w + '\\s+слайд', 'i').test(text)) return words[w]; }
         return null;
@@ -862,7 +871,6 @@ function MAIN() {
         });
     }
     $('saveBtn').addEventListener('click', function() { saveCurrentDesign(false); });
-    $('saveSelectBtn').addEventListener('click', function() { saveCurrentDesign(true); });
 
     function upgradeThumbnails() {
         var need = designsStore.filter(function(d) { return !d.thumbV2 && d.image; });
@@ -1267,10 +1275,13 @@ function MAIN() {
         })(0);
     }
 
+    // ===== ОЧИСТКА КОРЗИНЫ: ждём отрисовку позиций, удаляем до пустоты =====
     function clearTildaCartItems(popup) {
         var guard = 0;
+        var retries = 0;
         var oldConfirm = window.confirm;
         window.confirm = function() { return true; };
+        function finish(n) { window.confirm = oldConfirm; unlockScroll(); return Promise.resolve(n); }
         function findClearAll() {
             var cands = popup.querySelectorAll('button,a,[role="button"]');
             for (var i = 0; i < cands.length; i++) {
@@ -1281,19 +1292,26 @@ function MAIN() {
         }
         function findItemDelete() {
             var out = [];
-            popup.querySelectorAll('button,a,i,svg,span,div,[role="button"]').forEach(function(el) {
+            var seenEl = [];
+            popup.querySelectorAll('button,a,i,svg,span,div,[role="button"],[class*="remove"],[class*="delete"],[class*="close"]').forEach(function(el) {
+                if (seenEl.indexOf(el) !== -1) return;
+                seenEl.push(el);
                 if (el.closest('#hmCartAttachWrap') || el.closest('#hmCartChecklist')) return;
                 var txt = (el.textContent || '').trim();
-                if (/оформить|продолжить|загруз|добавить файл|прикреп|пересчитать|очистить корзину/i.test(txt)) return;
+                if (/оформить|продолжить|загруз|добавить файл|прикреп|пересчитать|очистить корзину|корзина/i.test(txt) && txt.length > 2) return;
+                var cls = (el.className || '').toString().toLowerCase();
                 var tag = el.tagName.toLowerCase();
                 var hasSvg = (el.querySelector && el.querySelector('svg')) || tag === 'svg';
-                if ((txt.length <= 12 && isDeleteish(el)) || (hasSvg && txt.length <= 2)) out.push(el);
+                var byClass = /remove|delete|close/.test(cls) && txt.length <= 12;
+                var byText = isDeleteish(el) && txt.length <= 12;
+                var bySvg = hasSvg && txt.length <= 2;
+                if (byClass || byText || bySvg) out.push(el);
             });
             return out;
         }
         return (function step() {
             var text = (popup.textContent || '').toLowerCase();
-            if (/корзина пуста|ваша корзина пуста|в корзине пусто|нет товаров/.test(text)) { window.confirm = oldConfirm; unlockScroll(); return Promise.resolve(guard); }
+            if (/корзина пуста|ваша корзина пуста|в корзине пусто|нет товаров|пока пусто/.test(text)) return finish(guard);
             var clearAll = findClearAll();
             if (clearAll && guard === 0) {
                 guard++;
@@ -1301,10 +1319,18 @@ function MAIN() {
                 return sleep(900).then(step);
             }
             var btns = findItemDelete();
-            if (!btns.length || guard > 40) { window.confirm = oldConfirm; unlockScroll(); return Promise.resolve(guard); }
-            guard++;
-            try { btns[0].click(); } catch (e) {}
-            return sleep(600).then(step);
+            if (btns.length) {
+                if (guard > 80) return finish(guard);
+                guard++;
+                try { btns[0].click(); } catch (e) {}
+                return sleep(650).then(step);
+            }
+            var hasItems = /₽/.test(popup.textContent || '');
+            if (hasItems && retries < 6) {
+                retries++;
+                return sleep(800).then(step);
+            }
+            return finish(guard);
         })();
     }
 
@@ -1366,7 +1392,7 @@ function MAIN() {
         host.appendChild(div);
     }
 
-    // ================= КАТАЛОГ: КНОПКИ/ЦЕНЫ/НАЛИЧИЕ =================
+    // ================= КАТАЛОГ: ЦЕНЫ/НАЛИЧИЕ =================
     function findCatalogButton(size, frameKey) {
         var url = productUrl(size, frameKey);
         if (!url) return null;
@@ -1391,23 +1417,24 @@ function MAIN() {
         for (var i = 0; i < 8 && node; i++) { if ((node.textContent || '').toLowerCase().indexOf(title) !== -1) return isElVisible(node) ? node : null; node = node.parentElement; }
         return null;
     }
-    function variantInStock(card, frameKey) {
-        if (!card) return false;
+    // 'ok' | 'disabled' | 'absent' | 'unknown' | 'nocard'
+    function variantState(card, frameKey) {
+        if (!card) return 'nocard';
         var matcher = matcherForFrame(frameKey);
         var leaf = findTextLeaf(card, matcher);
         if (leaf) {
             var node = leaf;
             while (node && node !== card.parentElement) {
-                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return false;
+                if (node.hasAttribute && (node.hasAttribute('disabled') || node.getAttribute('aria-disabled') === 'true')) return 'disabled';
                 var cls = (node.className || '').toString().toLowerCase();
-                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return false;
+                if (/disabl|off|soldout|sold-out|outofstock|out-of-stock|neakti|hidden|unavail/.test(cls)) return 'disabled';
                 node = node.parentElement;
             }
-            return true;
+            return 'ok';
         }
         var listsOthers = Object.keys(frameVariantLabels).some(function(k) { return k !== frameKey && findTextLeaf(card, matcherForFrame(k)); });
-        if (listsOthers) return false;
-        return null;
+        if (listsOthers) return 'absent';
+        return 'unknown';
     }
     function parsePriceFromScope(scope) {
         if (!scope) return null;
@@ -1620,7 +1647,7 @@ function MAIN() {
         if (broken.length) {
             var warn = document.createElement('div');
             warn.className = 'hm-warn-row';
-            warn.innerHTML = 'Не вошли в заказ и в PDF-лист: <b>' + broken.length + '</b> макет(ов) с нераспознанной рамкой. Откройте каждый кликом и пересохраните кнопкой «Сохранить и добавить в заказ».';
+            warn.innerHTML = 'Не вошли в заказ и в PDF-лист: <b>' + broken.length + '</b> макет(ов) с нераспознанной рамкой. Откройте каждый кликом и пересохраните кнопкой «Сохранить в галерею», затем отметьте галочкой.';
             orderItemsList.appendChild(warn);
             console.warn('HM: макеты без рамки:', broken.map(function(d) { return d.id; }));
         }
@@ -1672,14 +1699,27 @@ function MAIN() {
         designs.forEach(function(d) { var k = getFrameKey(d.frame); if (k) g[k] = (g[k] || 0) + 1; });
         return g;
     }
-    function bestPackages(count, frameKey) {
-        var sizes = sizesForFrame(frameKey);
-        if (!sizes.length) sizes = [1, 3, 5];
+    // Комбинации наборов: только из товаров в наличии; цена неизвестна = пессимистично дорого
+    function bestPackages(count, frameKey, allowedSizes) {
+        var sizes = (allowedSizes && allowedSizes.length) ? allowedSizes.slice() : sizesForFrame(frameKey);
+        if (!sizes.length) sizes = [1, 3, 5, 8];
         sizes = sizes.slice().sort(function(a, b) { return b - a; });
-        var unit = null;
-        sizes.forEach(function(s) { var p = priceCache[s + '_' + frameKey]; if (typeof p === 'number') { var u = p / s; if (unit == null || u < unit) unit = u; } });
-        if (unit == null) unit = 100;
-        function cost(s) { var p = priceCache[s + '_' + frameKey]; return typeof p === 'number' ? p : s * unit; }
+        var minUnit = null, maxUnit = null;
+        sizesForFrame(frameKey).forEach(function(s) {
+            var p = priceCache[s + '_' + frameKey];
+            if (typeof p === 'number' && p > 0) {
+                var u = p / s;
+                if (minUnit == null || u < minUnit) minUnit = u;
+                if (maxUnit == null || u > maxUnit) maxUnit = u;
+            }
+        });
+        if (minUnit == null) minUnit = 100;
+        if (maxUnit == null) maxUnit = minUnit;
+        function cost(s) {
+            var p = priceCache[s + '_' + frameKey];
+            if (typeof p === 'number' && p > 0) return p;
+            return s * maxUnit * 1.15; // неизвестная цена считается заведомо невыгодной
+        }
         var dp = new Array(count + 1);
         dp[0] = { c: 0, combo: [] };
         for (var n = 1; n <= count; n++) {
@@ -1698,15 +1738,50 @@ function MAIN() {
         }
         return dp[count] ? dp[count].combo : [];
     }
-    function buildProductList(grouped) {
+    function buildProductList(grouped, stockFn) {
         var products = [];
         Object.keys(grouped).forEach(function(fk) {
-            var combo = bestPackages(grouped[fk], fk);
+            var allSizes = sizesForFrame(fk);
+            var allowed = allSizes.filter(function(s) { return stockFn(s, fk); });
+            var combo = bestPackages(grouped[fk], fk, allowed.length ? allowed : allSizes);
             combo.forEach(function(size) {
-                products.push({ size: size, frame: frameNames[fk], frameKey: fk, frameImg: frameImages[fk], url: productUrl(size, fk), name: productName(size), price: 0, priceKnown: false, inStock: false, added: false });
+                products.push({ size: size, frame: frameNames[fk], frameKey: fk, frameImg: frameImages[fk], url: productUrl(size, fk), name: productName(size), price: 0, priceKnown: false, inStock: stockFn(size, fk), added: false });
             });
         });
         return products;
+    }
+
+    function prelimStock(size, fk) {
+        var key = size + '_' + fk;
+        if (catalogJson && !liveMode) {
+            var it = catalogEntry(size, fk);
+            if (!it) return false;
+            var v = (it && catalogJson && catalogJson.items) ? null : null;
+            var src = null;
+            for (var i = 0; i < catalogJson.items.length; i++) if (catalogJson.items[i].size === size) { src = catalogJson.items[i]; break; }
+            if (!src || !src.variants || !src.variants[fk]) return false;
+            v = src.variants[fk];
+            if (v.inStock) return true;
+            if (!v.inStock && v.price == null) return true; // непроверено → оптимистично, проверим опросом
+            return false;
+        }
+        var card = findCatalogCard(size, fk);
+        if (!card) return false;
+        var st = variantState(card, fk);
+        if (st === 'disabled') return false;
+        return true;
+    }
+    function finalStock(key, prelim) {
+        if (typeof priceCache[key] === 'number' && priceCache[key] > 0) return true;
+        if ((priceFails[key] || 0) >= 1) return false;
+        if (catalogJson && !liveMode) {
+            var size = parseInt(key.split('_')[0], 10);
+            var fk = key.split('_')[1];
+            var src = null;
+            for (var i = 0; i < catalogJson.items.length; i++) if (catalogJson.items[i].size === size) { src = catalogJson.items[i]; break; }
+            if (src && src.variants && src.variants[fk] && src.variants[fk].inStock) return true;
+        }
+        return prelim;
     }
 
     function recalcOrderProducts() {
@@ -1719,31 +1794,25 @@ function MAIN() {
         }
         var selected = selectedValidDesigns();
         var grouped = groupSelected(selected);
-        var products = buildProductList(grouped);
 
-        products.forEach(function(p) {
-            var key = p.size + '_' + p.frameKey;
-            var card = findCatalogCard(p.size, p.frameKey);
-            if (catalogJson && !liveMode) {
-                var inJson = !!catalogEntry(p.size, p.frameKey);
-                p.inStock = inJson && jsonStock[key] !== false && !!findCatalogButton(p.size, p.frameKey);
-            } else {
-                p.variantState = card ? variantInStock(card, p.frameKey) : false;
-                p.inStock = !!card && p.variantState !== false;
-            }
-            var price = priceCache[key];
-            if (typeof price === 'number' && price > 0 && p.inStock) { p.price = price; p.priceKnown = true; }
-            else { p.price = 0; p.priceKnown = false; }
-        });
+        var prelimMap = {};
+        function prelimFn(size, fk) {
+            var k = size + '_' + fk;
+            if (!(k in prelimMap)) prelimMap[k] = prelimStock(size, fk);
+            return prelimMap[k];
+        }
+        var products = buildProductList(grouped, prelimFn);
 
         var missing = [];
         products.forEach(function(p) {
             var k = p.size + '_' + p.frameKey;
-            if (p.inStock && typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3) missing.push(p);
+            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3) missing.push(p);
         });
         Object.keys(grouped).forEach(function(fk) {
             var k = '1_' + fk;
-            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && findCatalogCard(1, fk) && !missing.some(function(p) { return p.size + '_' + p.frameKey === k; })) missing.push({ size: 1, frameKey: fk });
+            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && !missing.some(function(p) { return p.size + '_' + p.frameKey === k; })) {
+                if (prelimFn(1, fk)) missing.push({ size: 1, frameKey: fk });
+            }
         });
         var probePromise = missing.length ? (function() {
             pushHide();
@@ -1754,10 +1823,19 @@ function MAIN() {
         })() : Promise.resolve();
 
         return probePromise.then(function() {
+            var finalMap = {};
+            function finalFn(size, fk) {
+                var k = size + '_' + fk;
+                if (!(k in finalMap)) finalMap[k] = finalStock(k, prelimFn(size, fk));
+                return finalMap[k];
+            }
+            products = buildProductList(grouped, finalFn);
             products.forEach(function(p) {
                 var price = priceCache[p.size + '_' + p.frameKey];
                 if (typeof price === 'number' && price > 0 && p.inStock) { p.price = price; p.priceKnown = true; }
+                else { p.price = 0; p.priceKnown = false; }
             });
+
             currentSavings = 0;
             Object.keys(grouped).forEach(function(fk) {
                 var count = grouped[fk];
@@ -1768,6 +1846,7 @@ function MAIN() {
                     if (singles > pkgSum) currentSavings += singles - pkgSum;
                 }
             });
+
             currentProducts = products;
             renderOrderItems();
             refreshFramePrices();
@@ -1806,11 +1885,15 @@ function MAIN() {
             pushHide();
             openTildaCart();
             return waitForFn(findCartPopup, 7000).then(function(cartPopup) {
-                if (cartPopup) return clearTildaCartItems(cartPopup).then(function(n) {
-                    console.log('HM cart: удалено позиций из корзины:', n);
-                    closeTildaPopup(cartPopup);
-                    return waitForFn(function() { return !findCartPopup(); }, 3000);
-                });
+                if (cartPopup) {
+                    return sleep(1200).then(function() {
+                        return clearTildaCartItems(cartPopup).then(function(n) {
+                            console.log('HM cart: удалено позиций из корзины:', n);
+                            closeTildaPopup(cartPopup);
+                            return waitForFn(function() { return !findCartPopup(); }, 3000);
+                        });
+                    });
+                }
                 return Promise.resolve();
             }).then(function() {
                 var failures = 0;
@@ -1835,7 +1918,7 @@ function MAIN() {
                     });
                 })(0);
             }).then(function(failures) {
-                btn.disabled = false; btn.textContent = 'Добавить слайды и прикрепить лист';
+                btn.disabled = false; btn.textContent = 'Добавить слайды в корзину';
                 refreshFramePrices();
                 track(failures ? 'autoadd_partial' : 'autoadd_done', { failures: failures });
                 if (failures === 0) {
@@ -1848,7 +1931,7 @@ function MAIN() {
             }).catch(function(e) {
                 console.error(e);
                 popHide();
-                btn.disabled = false; btn.textContent = 'Добавить слайды и прикрепить лист';
+                btn.disabled = false; btn.textContent = 'Добавить слайды в корзину';
                 showToast('Ошибка оформления. Попробуйте ещё раз.', 'warn');
             });
         });
@@ -1873,7 +1956,7 @@ function MAIN() {
 
     $('mobileBarBtn').addEventListener('click', function() { $('orderSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
-    // ================= ЭКСПОРТ КАТАЛОГА (?hmexport=1) =================
+    // ================= ЭКСПОРТ КАТАЛОГА =================
     function exportCatalog() {
         pushHide();
         showToast('Сканирую каталог и опрашиваю все варианты... это займёт минуту', '');
@@ -1881,6 +1964,8 @@ function MAIN() {
         catalogJson = null;
         var items = scanCatalog();
         var outItems = [];
+        var total = items.length * Object.keys(CONFIG.frames).length;
+        var done = 0;
         return (function loopItems(i) {
             if (i >= items.length) return Promise.resolve();
             var it = items[i];
@@ -1892,14 +1977,16 @@ function MAIN() {
                     return loopItems(i + 1);
                 }
                 var fk = fkeys[j];
+                done++;
+                if (done % 4 === 0) showToast('Опрашиваю вариант ' + done + ' из ' + total + '...', '');
                 var card = findCatalogCard(it.size, fk);
-                var stock = card ? variantInStock(card, fk) : false;
-                if (stock === false) {
+                var st = card ? variantState(card, fk) : 'nocard';
+                if (st === 'disabled' || st === 'nocard') {
                     variantsOut[fk] = { price: null, inStock: false };
                     return loopFrames(j + 1);
                 }
                 return probeVariantPrice(it.size, fk).then(function(price) {
-                    var inStock = stock === true ? true : (price != null ? true : false);
+                    var inStock = (price != null) ? true : (st === 'ok' || st === 'unknown');
                     variantsOut[fk] = { price: typeof price === 'number' ? price : null, inStock: inStock };
                     return loopFrames(j + 1);
                 });
@@ -1907,13 +1994,14 @@ function MAIN() {
         })(0).then(function() {
             popHide();
             var payload = { app: 'happy-moments-catalog', version: window.hmVersion, exportedAt: new Date().toISOString(), items: outItems };
+            window.hmCatalogJson = payload;
             var blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
             var a = document.createElement('a');
             a.href = URL.createObjectURL(blob);
             a.download = 'products.json';
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(function() { URL.revokeObjectURL(a.href); }, 5000);
-            alert('Файл products.json скачан.\nЗагрузите его в репозиторий hm-widget на GitHub (Add file → Upload files, заменив старый).\nПосле этого виджет будет брать товары и цены из файла мгновенно и без опросов.');
+            alert('Файл products.json скачан.\nЗагрузите его в репозиторий hm-widget на GitHub (Add file → Upload files, заменив старый).\nПосле этого виджет будет брать товары и цены из файла мгновенно.');
             console.log('HM export: товаров', outItems.length);
         }).catch(function(e) {
             popHide();
@@ -1924,7 +2012,7 @@ function MAIN() {
 
     // ================= PDF =================
     function buildSheetBundle(designs, sheetName) {
-        var prods = currentProducts.length ? currentProducts : buildProductList(groupSelected(designs)).map(function(p) {
+        var prods = currentProducts.length ? currentProducts : buildProductList(groupSelected(designs), function(s, fk) { return true; }).map(function(p) {
             var price = priceCache[p.size + '_' + p.frameKey];
             if (typeof price === 'number') { p.price = price; p.priceKnown = true; p.inStock = true; }
             return p;
@@ -2107,10 +2195,11 @@ function MAIN() {
             var pdf = buildPdf([{ bytes: jpegDataUrlToBytes(mock.toDataURL('image/jpeg', 0.7)), widthPx: 200, heightPx: 200 }]);
             ok('сборка PDF', pdf.type === 'application/pdf' && pdf.size > 500);
             ok('каталог загружен', catalogItems.length > 0);
-            ok('источник каталога', (catalogJson && !liveMode) ? 'products.json' : 'DOM-скан');
             ok('кнопки галереи в DOM', !!$('selectAllBtn') && !!$('deselectAllBtn') && !!$('filterBtn') && !!$('clearAllBtn'));
             ok('регулятор миниатюр', !!$('thumbMinus') && !!$('thumbPlus'));
-            ok('версия виджета', window.hmVersion === '1.7');
+            ok('нет кнопки сохранить-и-добавить', !$('saveSelectBtn'));
+            ok('подпись под кнопкой оформления', !!document.querySelector('.hm-auto-hint'));
+            ok('версия виджета', window.hmVersion === '1.8');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
