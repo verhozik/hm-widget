@@ -1,169 +1,178 @@
 (function () {
 'use strict';
-window.hmVersion = '1.2';
+window.hmVersion = '1.4';
 
-var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Tilda+Sans:wght@300;400;500;600;700&display=swap");' +
-'.hm-widget-wrapper{font-family:"Tilda Sans","Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#f9f9f9;color:#1a1a1a;margin:0 auto;padding:40px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
-'.hm-steps{display:flex;gap:15px;width:100%;margin-bottom:25px;flex-wrap:wrap}' +
-'.hm-step{flex:1;min-width:220px;display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:12px;padding:14px 16px;box-shadow:0 4px 20px rgba(0,0,0,.06)}' +
-'.hm-step-num{flex-shrink:0;width:30px;height:30px;border-radius:50%;background:#c0a080;color:#fff;font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center}' +
-'.hm-step-text{font-size:13px;color:#666;line-height:1.45}' +
-'.hm-step-text b{color:#1a1a1a;font-size:14px}' +
-'.hm-reminder{display:none;width:100%;margin-bottom:20px;background:#fff8f0;border:1px solid #c0a080;border-radius:12px;padding:14px 18px;font-size:14px;color:#1a1a1a;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-sizing:border-box}' +
+var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
+'.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
+'.hm-widget-wrapper a{color:#241F1B}' +
+'.hm-widget-wrapper h1,.hm-widget-wrapper h2,.hm-order-title,.hm-gallery-section h3,.hm-widget-wrapper p.subtitle{font-family:Raleway,Manrope,sans-serif;line-height:1.15}' +
+'.hm-steps{display:flex;gap:16px;width:100%;margin-bottom:28px;flex-wrap:wrap}' +
+'.hm-step{flex:1;min-width:220px;display:flex;gap:14px;align-items:flex-start;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:18px 20px;box-shadow:none}' +
+'.hm-step-num{flex-shrink:0;width:32px;height:32px;border-radius:0;background:#2E2A26;color:#fff;font-weight:600;font-size:15px;display:flex;align-items:center;justify-content:center;font-family:Raleway,sans-serif}' +
+'.hm-step-text{font-size:14px;color:#6B645C;line-height:1.6}' +
+'.hm-step-text b{color:#241F1B;font-size:15px;font-weight:600}' +
+'.hm-reminder{display:none;width:100%;margin-bottom:20px;background:#F0E9DD;border:1px solid rgba(36,31,27,.25);border-radius:0;padding:14px 18px;font-size:15px;color:#241F1B;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-sizing:border-box;line-height:1.6}' +
 '.hm-reminder.show{display:flex}' +
 '.hm-reminder-btns{display:flex;gap:8px}' +
-'.hm-reminder-btns button{padding:8px 14px;border-radius:8px;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:"Tilda Sans",sans-serif}' +
-'#reminderGo{background:#c0a080;color:#fff}' +
-'#reminderClose{background:transparent;color:#999}' +
+'.hm-reminder-btns button{padding:9px 16px;border-radius:0;border:none;cursor:pointer;font-size:13px;font-weight:600;font-family:Manrope,sans-serif}' +
+'#reminderGo{background:#2E2A26;color:#fff}#reminderGo:hover{background:#1A1714}' +
+'#reminderClose{background:transparent;color:#6B645C;text-decoration:underline}' +
 '.hm-scale-wrap{transform-origin:top center;width:100%;max-width:1000px}' +
-'.hm-fullwidth{width:100%;margin-top:10px}' +
-'.main-wrapper{display:flex;gap:50px;align-items:flex-start;background:#fff;padding:40px;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.08);max-width:1000px;width:100%;box-sizing:border-box}' +
-'.left-column{flex:0 0 320px;display:flex;flex-direction:column;gap:15px}' +
-'.hm-widget-wrapper p.subtitle{color:#1a1a1a;margin:0 0 20px 0;font-size:22px;font-weight:600;letter-spacing:.5px;text-align:left}' +
-'.frames-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}' +
-'.frame-cell{display:flex;flex-direction:column;gap:6px}' +
-'.frame-price{font-size:12px;color:#4caf50;font-weight:600;text-align:center;min-height:16px}' +
-'.frame-thumb{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;border:3px solid transparent;border-radius:8px;transition:.3s;box-shadow:0 2px 10px rgba(0,0,0,.1)}' +
-'.frame-thumb:hover{transform:scale(1.05)}' +
-'.frame-thumb.active{border-color:#c0a080;box-shadow:0 0 15px rgba(192,160,128,.4)}' +
-'.hm-gallery-section{display:none;flex-direction:column;gap:12px;width:100%;margin-top:35px;background:#fff;padding:25px 30px;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.08);box-sizing:border-box}' +
+'.hm-fullwidth{width:100%;margin-top:12px}' +
+'.main-wrapper{display:flex;gap:50px;align-items:flex-start;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:44px;box-shadow:none;max-width:1000px;width:100%;box-sizing:border-box}' +
+'.left-column{flex:0 0 320px;display:flex;flex-direction:column;gap:16px}' +
+'.hm-widget-wrapper p.subtitle{color:#241F1B;margin:0 0 20px 0;font-size:22px;font-weight:500;letter-spacing:.01em;text-align:left}' +
+'.frames-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}' +
+'.frame-cell{display:flex;flex-direction:column;gap:8px}' +
+'.frame-price{font-size:14px;color:#241F1B;font-weight:600;text-align:center;min-height:18px}' +
+'.frame-thumb{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;border:2px solid transparent;border-radius:0;transition:.25s;box-shadow:none;background:#EFE9DF}' +
+'.frame-thumb:hover{transform:scale(1.03)}' +
+'.frame-thumb.active{border-color:#241F1B;box-shadow:0 0 0 1px #241F1B}' +
+'.hm-gallery-section{display:none;flex-direction:column;gap:14px;width:100%;margin-top:36px;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:28px 32px;box-shadow:none;box-sizing:border-box}' +
 '.hm-gallery-section.always{display:flex}' +
-'.gallery-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;position:relative;z-index:60}' +
-'.hm-gallery-section h3{font-size:18px;margin:0;color:#1a1a1a;font-weight:600}' +
+'.gallery-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:relative;z-index:60}' +
+'.hm-gallery-section h3{font-size:22px;margin:0;color:#241F1B;font-weight:500}' +
 '.hm-gallery-tools{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:61}' +
-'.filter-btn{background:#fff;border:1px solid #bbb;border-radius:15px;padding:7px 16px;font-size:13px;cursor:pointer;color:#444;font-weight:600;transition:.3s;font-family:"Tilda Sans",sans-serif;position:relative;z-index:62}' +
-'.filter-btn:hover{border-color:#c0a080;color:#1a1a1a;background:#fff8f0}' +
-'.filter-btn.active{border-color:#e0245e;color:#e0245e;background:#fff0f4}' +
-'.hm-gallery-empty{padding:22px;border:2px dashed #ccc;border-radius:12px;background:#fcfcfc;color:#999;font-size:14px;text-align:center;line-height:1.6;grid-column:1/-1}' +
+'.filter-btn{background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;padding:8px 16px;font-size:13px;cursor:pointer;color:#241F1B;font-weight:600;transition:.2s;font-family:Manrope,sans-serif;position:relative;z-index:62}' +
+'.filter-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.filter-btn.active{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.hm-gallery-empty{padding:24px;border:1px dashed rgba(36,31,27,.3);border-radius:0;background:#FCFAF6;color:#6B645C;font-size:15px;text-align:center;line-height:1.6}' +
 '.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;padding:6px 0 10px;width:100%}' +
-'.saved-item{aspect-ratio:1;border-radius:8px;background:#eee;cursor:pointer;position:relative;border:2px solid transparent;transition:border-color .2s,transform .2s,box-shadow .2s;user-select:none}' +
-'.saved-item:hover{border-color:#c0a080}' +
-'.saved-item:focus-visible{outline:3px solid #c0a080;outline-offset:2px}' +
+'.saved-item{aspect-ratio:1;border-radius:0;background:#EFE9DF;cursor:pointer;position:relative;border:2px solid transparent;transition:border-color .2s,transform .2s,box-shadow .2s;user-select:none}' +
+'.saved-item:hover{border-color:#241F1B}' +
+'.saved-item:focus-visible{outline:2px solid #241F1B;outline-offset:2px}' +
 '.saved-item.dragging{opacity:.4;transform:scale(.95)}' +
-'.saved-item.drag-over{border-color:#c0a080;box-shadow:0 0 0 3px rgba(192,160,128,.3);transform:scale(1.05)}' +
-'.saved-item.selected{border-color:#4caf50;box-shadow:0 0 0 2px rgba(76,175,80,.3)}' +
-'.saved-item img.thumb{width:100%;height:100%;object-fit:cover;border-radius:6px;display:block;pointer-events:none}' +
-'.frame-badge{position:absolute;top:4px;right:4px;z-index:4;background:rgba(26,26,26,.78);color:#fff;font-size:9px;font-weight:600;padding:3px 7px;border-radius:9px;pointer-events:none;letter-spacing:.4px}' +
-'.frame-badge.unknown{background:rgba(255,152,0,.9)}' +
-'.item-checkbox{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.95);border:2px solid #ccc;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:.2s;z-index:5}' +
-'.item-checkbox:hover{border-color:#4caf50}' +
-'.item-checkbox:focus-visible{outline:2px solid #4caf50;outline-offset:2px}' +
-'.saved-item.selected .item-checkbox{background:#4caf50;border-color:#4caf50;color:#fff}' +
+'.saved-item.drag-over{border-color:#241F1B;box-shadow:0 0 0 3px rgba(36,31,27,.2);transform:scale(1.05)}' +
+'.saved-item.selected{border-color:#2E2A26;box-shadow:0 0 0 2px rgba(46,42,38,.3)}' +
+'.saved-item img.thumb{width:100%;height:100%;object-fit:cover;border-radius:0;display:block;pointer-events:none}' +
+'.frame-badge{position:absolute;top:4px;right:4px;z-index:4;background:rgba(36,31,27,.85);color:#fff;font-size:9px;font-weight:600;padding:3px 7px;border-radius:0;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}' +
+'.frame-badge.unknown{background:#B26A00}' +
+'.item-checkbox{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:0;background:rgba(255,255,255,.95);border:2px solid rgba(36,31,27,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:.2s;z-index:5}' +
+'.item-checkbox:hover{border-color:#241F1B}' +
+'.item-checkbox:focus-visible{outline:2px solid #241F1B;outline-offset:2px}' +
+'.saved-item.selected .item-checkbox{background:#2E2A26;border-color:#2E2A26;color:#fff}' +
 '.item-checkbox::after{content:"✓";font-weight:bold}' +
 '.item-actions{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between;pointer-events:none}' +
-'.mini-btn{background:rgba(255,255,255,.92);border:none;border-radius:50%;width:24px;height:24px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px rgba(0,0,0,.25);color:#1a1a1a;pointer-events:auto}' +
-'.mini-btn:hover{background:#fff}' +
-'.mini-btn:focus-visible{outline:2px solid #c0a080}' +
-'.heart-btn.favorited{color:#e0245e}' +
-'.delete-saved{position:absolute;top:-7px;right:-7px;background:rgba(0,0,0,.6);color:#fff;border:none;border-radius:50%;width:22px;height:22px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}' +
-'.hm-calc-section{display:flex;gap:30px;align-items:flex-start;width:100%;margin-top:25px;background:#fff;padding:25px 30px;border-radius:15px;box-shadow:0 10px 40px rgba(0,0,0,.08);box-sizing:border-box}' +
+'.mini-btn{background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;width:24px;height:24px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none;color:#241F1B;pointer-events:auto}' +
+'.mini-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.mini-btn:focus-visible{outline:2px solid #241F1B}' +
+'.heart-btn.favorited{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.delete-saved{position:absolute;top:-7px;right:-7px;background:#241F1B;color:#fff;border:none;border-radius:0;width:22px;height:22px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}' +
+'.delete-saved:hover{background:#1A1714}' +
+'.hm-calc-section{display:flex;gap:32px;align-items:flex-start;width:100%;margin-top:26px;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:28px 32px;box-shadow:none;box-sizing:border-box}' +
 '.hm-calc-left{flex:1;min-width:0}' +
 '.hm-calc-right{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}' +
-'.hm-order-title{margin:0 0 8px 0;font-size:20px;font-weight:600;color:#1a1a1a}' +
-'.hm-order-instruction{color:#666;font-size:13px;margin-bottom:12px;line-height:1.5;background:#fff8f0;padding:10px 12px;border-radius:8px;border-left:3px solid #c0a080}' +
-'.hm-order-empty{padding:14px;background:#fcfcfc;border:1px dashed #ccc;border-radius:8px;color:#999;font-size:13px;text-align:center;line-height:1.5}' +
-'.hm-warn-row{padding:12px 14px;background:#fff4e5;border:1px dashed #ff9800;border-radius:8px;color:#b26a00;font-size:13px;line-height:1.5;margin-bottom:10px}' +
-'.hm-group-head{margin:14px 0 2px;padding:6px 10px;background:#f5f0ea;border-radius:6px;display:flex;justify-content:space-between;font-size:13px;font-weight:600;color:#1a1a1a}' +
-'.hm-sheet-name-label{font-size:13px;color:#666;display:block;margin-bottom:4px}' +
-'.hm-sheet-name-input{width:100%;padding:9px 12px;border:1px solid #ccc;border-radius:8px;font-size:14px;box-sizing:border-box;font-family:"Tilda Sans",sans-serif;color:#1a1a1a;margin-bottom:10px}' +
-'.hm-order-item{margin:10px 0;padding:12px;background:#fcfcfc;border-radius:10px;display:flex;align-items:center;gap:12px;border-left:3px solid #c0a080}' +
-'.hm-order-item.outofstock{opacity:.55;border-left-color:#999}' +
-'.hm-order-item-frame-img{flex-shrink:0;width:48px;height:48px;border-radius:6px;object-fit:cover;border:1px solid #e0e0e0;background:#fff}' +
+'.hm-order-title{margin:0 0 10px 0;font-size:38px;font-weight:400;color:#241F1B;letter-spacing:.01em}' +
+'.hm-order-instruction{color:#6B645C;font-size:15px;margin-bottom:14px;line-height:1.6;background:#FCFAF6;padding:12px 14px;border-radius:0;border-left:3px solid #2E2A26}' +
+'.hm-order-empty{padding:16px;background:#FCFAF6;border:1px dashed rgba(36,31,27,.3);border-radius:0;color:#6B645C;font-size:14px;text-align:center;line-height:1.6}' +
+'.hm-warn-row{padding:12px 14px;background:#F6E8D4;border:1px dashed #B26A00;border-radius:0;color:#8A5200;font-size:14px;line-height:1.6;margin-bottom:12px}' +
+'.hm-group-head{margin:16px 0 4px;padding:8px 12px;background:#F0EAE0;border-radius:0;display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#241F1B}' +
+'.hm-sheet-name-label{font-size:14px;color:#6B645C;display:block;margin-bottom:6px;line-height:1.6}' +
+'.hm-sheet-name-input{width:100%;padding:10px 12px;border:1px solid rgba(36,31,27,.25);border-radius:0;font-size:15px;box-sizing:border-box;font-family:Manrope,sans-serif;color:#241F1B;margin-bottom:12px;background:#fff}' +
+'.hm-sheet-name-input:focus{outline:2px solid rgba(36,31,27,.25);border-color:#241F1B}' +
+'.hm-order-item{margin:10px 0;padding:14px;background:#FCFAF6;border-radius:0;display:flex;align-items:center;gap:14px;border-left:3px solid #2E2A26}' +
+'.hm-order-item.outofstock{opacity:.55;border-left-color:#6B645C}' +
+'.hm-order-item-frame-img{flex-shrink:0;width:48px;height:48px;border-radius:0;object-fit:cover;border:1px solid rgba(36,31,27,.15);background:#fff}' +
 '.hm-order-item-info{flex:1;text-align:left;min-width:0}' +
-'.hm-order-item-name{font-weight:600;color:#1a1a1a;font-size:14px}' +
-'.hm-order-item-frame{color:#666;font-size:12px;margin-top:2px}' +
-'.hm-order-item-price{color:#4caf50;font-weight:600;font-size:14px;margin-top:2px}' +
-'.hm-order-item-price.na{color:#999}' +
-'.hm-order-item-status{font-size:12px;color:#999;margin-top:3px}' +
-'.hm-order-item-status.ok{color:#4caf50;font-weight:600}' +
-'.hm-order-item-status.fail{color:#ff9800;font-weight:600}' +
-'.hm-manual-btn{padding:7px 12px;background:#c0a080;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;font-family:"Tilda Sans",sans-serif;display:none;flex-shrink:0}' +
-'.hm-order-total{margin-top:14px;padding-top:12px;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center;font-size:15px}' +
-'.hm-order-total strong{color:#1a1a1a;font-size:22px}' +
-'.hm-savings{display:none;margin-top:8px;padding:8px 12px;background:#e8f5e9;border-radius:8px;color:#2e7d32;font-size:13px;font-weight:600}' +
+'.hm-order-item-name{font-weight:600;color:#241F1B;font-size:15px}' +
+'.hm-order-item-frame{color:#6B645C;font-size:13px;margin-top:2px}' +
+'.hm-order-item-price{color:#241F1B;font-weight:700;font-size:15px;margin-top:2px}' +
+'.hm-order-item-price.na{color:#6B645C;font-weight:500}' +
+'.hm-order-item-status{font-size:13px;color:#6B645C;margin-top:4px;line-height:1.4}' +
+'.hm-order-item-status.ok{color:#3F6B3A;font-weight:600}' +
+'.hm-order-item-status.fail{color:#B26A00;font-weight:600}' +
+'.hm-manual-btn{padding:8px 12px;background:#2E2A26;color:#fff;border:none;border-radius:0;font-size:12px;font-weight:600;cursor:pointer;font-family:Manrope,sans-serif;display:none;flex-shrink:0}' +
+'.hm-manual-btn:hover{background:#1A1714}' +
+'.hm-order-total{margin-top:16px;padding-top:14px;border-top:1px solid rgba(36,31,27,.15);display:flex;justify-content:space-between;align-items:center;font-size:16px}' +
+'.hm-order-total strong{color:#241F1B;font-size:26px;font-weight:700;font-family:Raleway,sans-serif}' +
+'.hm-savings{display:none;margin-top:10px;padding:10px 14px;background:#E8F0E3;border-radius:0;color:#3F6B3A;font-size:14px;font-weight:600;line-height:1.5}' +
 '.hm-savings.show{display:block}' +
-'.hm-order-auto{width:100%;padding:14px;background:#4caf50;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:.3s;font-family:"Tilda Sans",sans-serif}' +
-'.hm-order-auto:hover{background:#45a049}' +
-'.hm-order-auto:disabled{background:#ccc;cursor:not-allowed}' +
-'.hm-order-close{width:100%;padding:14px;background:#1a1a1a;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;transition:.3s;font-family:"Tilda Sans",sans-serif}' +
-'.hm-order-close:hover{background:#333}' +
-'.btn-mode{padding:12px 24px;border:1px solid #c0a080;border-radius:8px;cursor:pointer;font-size:14px;background:#fff;color:#c0a080;transition:.3s;font-family:"Tilda Sans",sans-serif}' +
-'.btn-mode:hover{background:#fff8f0}' +
-'.btn-mode.active{background:#c0a080;color:#fff}' +
+'.hm-order-auto,.hm-order-close,.btn-primary,.btn-secondary,.btn-save-select,.hm-mobile-bar button,.hm-product-popup-confirm{border-radius:0;font-family:Manrope,sans-serif;font-weight:600;cursor:pointer;transition:.2s;border:none}' +
+'.hm-order-auto{width:100%;padding:15px;background:#2E2A26;color:#fff;font-size:15px}' +
+'.hm-order-auto:hover{background:#1A1714}' +
+'.hm-order-auto:disabled{background:rgba(36,31,27,.3);cursor:not-allowed}' +
+'.hm-order-close{width:100%;padding:15px;background:#241F1B;color:#fff;font-size:15px}' +
+'.hm-order-close:hover{background:#1A1714}' +
+'.btn-mode{padding:13px 24px;border:1px solid rgba(36,31,27,.35);border-radius:0;cursor:pointer;font-size:14px;background:#fff;color:#241F1B;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
+'.btn-mode:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.btn-mode.active{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-calc-right .btn-mode{width:100%;box-sizing:border-box}' +
-'.selected-count{font-size:13px;color:#666;font-weight:400;margin-bottom:8px}' +
-'.selected-count strong{color:#4caf50;font-weight:600}' +
-'.hm-mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#fff;box-shadow:0 -4px 20px rgba(0,0,0,.15);padding:10px 16px;align-items:center;justify-content:space-between;gap:12px}' +
+'.selected-count{font-size:14px;color:#6B645C;font-weight:400;margin-bottom:8px;line-height:1.6}' +
+'.selected-count strong{color:#241F1B;font-weight:700}' +
+'.hm-mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#fff;border-top:1px solid rgba(36,31,27,.15);box-shadow:none;padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}' +
 '.hm-mobile-bar.show{display:flex}' +
 '.hm-mobile-bar-info{display:flex;flex-direction:column}' +
-'.hm-mobile-bar-info strong{font-size:17px;color:#1a1a1a}' +
-'.hm-mobile-bar-info span{font-size:12px;color:#666}' +
-'.hm-mobile-bar button{padding:12px 20px;background:#c0a080;color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;font-family:"Tilda Sans",sans-serif}' +
-'.right-column{flex:1;display:flex;flex-direction:column;align-items:center;gap:15px}' +
+'.hm-mobile-bar-info strong{font-size:18px;color:#241F1B;font-family:Raleway,sans-serif}' +
+'.hm-mobile-bar-info span{font-size:13px;color:#6B645C}' +
+'.hm-mobile-bar button{padding:12px 22px;background:#2E2A26;color:#fff;font-size:14px}' +
+'.hm-mobile-bar button:hover{background:#1A1714}' +
+'.right-column{flex:1;display:flex;flex-direction:column;align-items:center;gap:16px}' +
 '.controls-top{display:none;flex-direction:column;gap:10px;width:100%;max-width:400px}' +
 '.controls-row{display:flex;align-items:center;justify-content:space-between;gap:10px}' +
-'.zoom-container{flex:1;display:flex;align-items:center;gap:5px;background:#f9f9f9;padding:8px 12px;border-radius:8px;font-size:13px}' +
-'.zoom-container input[type=range]{flex:1;cursor:pointer}' +
-'.zoom-step{width:26px;height:26px;border-radius:6px;border:1px solid #ccc;background:#fff;color:#1a1a1a;font-size:16px;line-height:1;cursor:pointer;flex-shrink:0;padding:0;font-family:"Tilda Sans",sans-serif}' +
-'.zoom-step:hover{background:#eee}' +
-'.zoom-input-wrapper{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid #ccc;border-radius:4px;padding:2px 5px}' +
-'.zoom-input-wrapper input{width:44px;border:none;text-align:right;font-size:13px;font-weight:bold;color:#1a1a1a;outline:none}' +
-'.reset-btn{background:#fff;border:1px solid #ccc;color:#666;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;transition:.3s}' +
-'.reset-btn:hover{background:#eee;color:#1a1a1a}' +
-'.rotate-container{display:flex;align-items:center;gap:5px;background:#f9f9f9;padding:6px 10px;border-radius:8px;font-size:12px;color:#666}' +
-'.rotate-btn{background:#fff;border:1px solid #ddd;color:#1a1a1a;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.3s;padding:0}' +
-'.rotate-btn:hover{background:#e0e0e0}' +
+'.zoom-container{flex:1;display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:8px 12px;border-radius:0;font-size:14px;color:#241F1B}' +
+'.zoom-container input[type=range]{flex:1;cursor:pointer;accent-color:#2E2A26}' +
+'.zoom-step{width:28px;height:28px;border-radius:0;border:1px solid rgba(36,31,27,.3);background:#fff;color:#241F1B;font-size:16px;line-height:1;cursor:pointer;flex-shrink:0;padding:0;font-family:Manrope,sans-serif}' +
+'.zoom-step:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.zoom-input-wrapper{display:flex;align-items:center;gap:2px;background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;padding:2px 6px}' +
+'.zoom-input-wrapper input{width:44px;border:none;text-align:right;font-size:13px;font-weight:700;color:#241F1B;outline:none;background:transparent;font-family:Manrope,sans-serif}' +
+'.reset-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;padding:7px 12px;border-radius:0;cursor:pointer;font-size:12px;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
+'.reset-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.rotate-container{display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:6px 10px;border-radius:0;font-size:12px;color:#6B645C}' +
+'.rotate-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;width:30px;height:30px;border-radius:0;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;padding:0}' +
+'.rotate-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.preview-wrapper{display:flex;justify-content:center;align-items:center;width:100%;height:400px}' +
 '.rotation-container{transition:transform .4s cubic-bezier(.4,0,.2,1);transform-origin:center center;width:400px;height:400px;position:relative}' +
 '.preview-area{position:relative;width:100%;height:100%;cursor:grab;touch-action:none}' +
 '.preview-area:active{cursor:grabbing}' +
-'.preview-area.hm-dragover{outline:3px dashed #c0a080;outline-offset:-8px;background:#fff8f0}' +
-'.photo-layer{position:absolute;z-index:1;overflow:hidden;background-color:#f0f0f0;border-radius:4px;display:flex;justify-content:center;align-items:center}' +
-'.placeholder-text{position:absolute;color:#999;font-size:16px;font-weight:300;cursor:pointer;z-index:5;transition:opacity .3s;text-align:center;padding:8px 16px;border:1px dashed #ccc;border-radius:8px;background-color:rgba(255,255,255,.8)}' +
-'.placeholder-text:hover{color:#1a1a1a;border-color:#999;background-color:#fff}' +
+'.preview-area.hm-dragover{outline:2px dashed #241F1B;outline-offset:-8px;background:#F0E9DD}' +
+'.photo-layer{position:absolute;z-index:1;overflow:hidden;background-color:#EFE9DF;border-radius:0;display:flex;justify-content:center;align-items:center}' +
+'.placeholder-text{position:absolute;color:#6B645C;font-size:15px;font-weight:400;cursor:pointer;z-index:5;transition:opacity .3s;text-align:center;padding:10px 18px;border:1px dashed rgba(36,31,27,.4);border-radius:0;background-color:rgba(255,255,255,.85);line-height:1.5}' +
+'.placeholder-text:hover{color:#241F1B;border-color:#241F1B;background-color:#fff}' +
 '.user-photo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);pointer-events:none;min-width:0;min-height:0;max-width:none;max-height:none;transition:transform .05s ease-out;z-index:1;display:none}' +
 '.frame-bg{width:100%;height:100%;position:absolute;top:0;left:0;z-index:2;pointer-events:none;object-fit:contain}' +
-'.mode-hint{font-size:12px;color:#999;text-align:center;margin:0}' +
+'.mode-hint{font-size:14px;color:#6B645C;text-align:center;margin:0;line-height:1.6}' +
 '.action-buttons{width:100%;max-width:400px;display:none;flex-direction:column;gap:10px}' +
-'.btn-primary,.btn-secondary{padding:12px 24px;border:none;border-radius:8px;cursor:pointer;font-size:15px;transition:.3s;text-align:center;width:100%;box-sizing:border-box;font-family:"Tilda Sans",sans-serif}' +
-'.btn-primary{background-color:#c0a080;color:#fff}' +
-'.btn-primary:hover{background-color:#a88a6d}' +
-'.btn-save-select{background-color:#4caf50;color:#fff}' +
-'.btn-save-select:hover{background-color:#45a049}' +
-'.btn-secondary{background-color:#1a1a1a;color:#fff}' +
-'.btn-secondary:hover{background-color:#333}' +
+'.btn-primary,.btn-secondary{padding:13px 24px;border-radius:0;font-size:15px;transition:.2s;text-align:center;width:100%;box-sizing:border-box}' +
+'.btn-primary{background-color:#2E2A26;color:#fff}' +
+'.btn-primary:hover{background-color:#1A1714}' +
+'.btn-save-select{background-color:#241F1B;color:#fff}' +
+'.btn-save-select:hover{background-color:#1A1714}' +
+'.btn-secondary{background-color:#fff;color:#241F1B;border:1px solid rgba(36,31,27,.35);display:flex;align-items:center;justify-content:center}' +
+'.btn-secondary:hover{background-color:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-file-input{display:none}' +
-'.hm-lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:99999;justify-content:center;align-items:center;padding:20px}' +
+'.hm-lightbox{display:none;position:fixed;inset:0;background:rgba(36,31,27,.8);z-index:99999;justify-content:center;align-items:center;padding:20px}' +
 '.hm-lightbox.open{display:flex}' +
-'.lb-content{background:#fff;border-radius:15px;padding:20px;max-width:620px;width:100%;display:flex;flex-direction:column;align-items:center;gap:15px;position:relative}' +
-'.lb-content img{max-width:100%;max-height:60vh;border-radius:8px;box-shadow:0 5px 20px rgba(0,0,0,.15)}' +
+'.lb-content{background:#fff;border-radius:0;padding:24px;max-width:620px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;border:1px solid rgba(36,31,27,.15)}' +
+'.lb-content img{max-width:100%;max-height:60vh;border-radius:0;box-shadow:none;border:1px solid rgba(36,31,27,.12)}' +
 '.lb-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}' +
-'.lb-buttons button{width:auto;font-family:"Tilda Sans",sans-serif}' +
-'.lb-close{position:absolute;top:10px;right:15px;background:none;border:none;font-size:26px;cursor:pointer;color:#999}' +
-'.hm-product-popup{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:9999999;justify-content:center;align-items:center;padding:20px}' +
+'.lb-buttons button{width:auto}' +
+'.lb-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:26px;cursor:pointer;color:#6B645C}' +
+'.lb-close:hover{color:#241F1B}' +
+'.hm-product-popup{display:none;position:fixed;inset:0;background:rgba(36,31,27,.85);z-index:9999999;justify-content:center;align-items:center;padding:20px}' +
 '.hm-product-popup.open{display:flex}' +
-'.hm-product-popup-content{background:#fff;border-radius:15px;width:90%;max-width:900px;height:85vh;position:relative;overflow:hidden;display:flex;flex-direction:column}' +
-'.hm-product-popup-header{padding:15px 20px;background:#f9f9f9;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}' +
-'.hm-product-popup-title{font-weight:600;color:#1a1a1a;font-size:16px}' +
-'.hm-product-popup-close{background:none;border:none;font-size:24px;cursor:pointer;color:#999;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center}' +
-'.hm-product-popup-close:hover{color:#1a1a1a}' +
+'.hm-product-popup-content{background:#fff;border-radius:0;width:90%;max-width:900px;height:85vh;position:relative;overflow:hidden;display:flex;flex-direction:column;border:1px solid rgba(36,31,27,.15)}' +
+'.hm-product-popup-header{padding:15px 20px;background:#FCFAF6;border-bottom:1px solid rgba(36,31,27,.12);display:flex;justify-content:space-between;align-items:center}' +
+'.hm-product-popup-title{font-weight:600;color:#241F1B;font-size:16px;font-family:Raleway,sans-serif}' +
+'.hm-product-popup-close{background:none;border:none;font-size:24px;cursor:pointer;color:#6B645C;padding:0;width:30px;height:30px;display:flex;align-items:center;justify-content:center}' +
+'.hm-product-popup-close:hover{color:#241F1B}' +
 '.hm-product-popup iframe{width:100%;flex:1;border:none}' +
-'.hm-product-popup-footer{padding:15px 20px;background:#f9f9f9;border-top:1px solid #eee;display:flex;justify-content:space-between;align-items:center}' +
-'.hm-product-popup-hint{font-size:13px;color:#666}' +
-'.hm-product-popup-confirm{padding:10px 20px;background:#4caf50;color:#fff;border:none;border-radius:8px;font-weight:600;cursor:pointer;font-size:14px;font-family:"Tilda Sans",sans-serif}' +
-'.hm-product-popup-confirm:hover{background:#45a049}' +
-'.hm-sheet-preview{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:99999999;justify-content:center;align-items:center;padding:20px}' +
+'.hm-product-popup-footer{padding:15px 20px;background:#FCFAF6;border-top:1px solid rgba(36,31,27,.12);display:flex;justify-content:space-between;align-items:center}' +
+'.hm-product-popup-hint{font-size:13px;color:#6B645C}' +
+'.hm-product-popup-confirm{padding:11px 20px;background:#2E2A26;color:#fff;font-size:14px}' +
+'.hm-product-popup-confirm:hover{background:#1A1714}' +
+'.hm-sheet-preview{display:none;position:fixed;inset:0;background:rgba(36,31,27,.88);z-index:99999999;justify-content:center;align-items:center;padding:20px}' +
 '.hm-sheet-preview.open{display:flex}' +
-'.hm-sheet-preview-content{background:#fff;border-radius:15px;padding:25px;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative}' +
-'.hm-sheet-preview-content img{width:100%;border-radius:8px;border:1px solid #eee;display:block;margin-bottom:10px}' +
-'.hm-sheet-preview-content h2{margin:0 0 15px;font-size:20px;color:#1a1a1a}' +
-'.hm-order-close-btn{position:absolute;top:15px;right:20px;background:none;border:none;font-size:24px;cursor:pointer;color:#999}' +
-'.hm-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#1a1a1a;color:#fff;padding:12px 22px;border-radius:30px;font-size:14px;z-index:999999999;opacity:0;pointer-events:none;transition:.3s;font-family:"Tilda Sans",sans-serif;box-shadow:0 5px 20px rgba(0,0,0,.3);max-width:90%;text-align:center}' +
+'.hm-sheet-preview-content{background:#fff;border-radius:0;padding:28px;max-width:800px;width:100%;max-height:90vh;overflow-y:auto;position:relative;border:1px solid rgba(36,31,27,.15)}' +
+'.hm-sheet-preview-content img{width:100%;border-radius:0;border:1px solid rgba(36,31,27,.12);display:block;margin-bottom:12px}' +
+'.hm-sheet-preview-content h2{margin:0 0 16px;font-size:26px;color:#241F1B;font-family:Raleway,sans-serif;font-weight:500;line-height:1.15}' +
+'.hm-order-close-btn{position:absolute;top:14px;right:18px;background:none;border:none;font-size:24px;cursor:pointer;color:#6B645C}' +
+'.hm-order-close-btn:hover{color:#241F1B}' +
+'.hm-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:#241F1B;color:#fff;padding:13px 24px;border-radius:0;font-size:14px;z-index:999999999;opacity:0;pointer-events:none;transition:.3s;font-family:Manrope,sans-serif;box-shadow:0 6px 24px rgba(36,31,27,.35);max-width:90%;text-align:center;line-height:1.5}' +
 '.hm-toast.show{opacity:1;transform:translateX(-50%) translateY(0)}' +
-'.hm-toast.success{background:#4caf50}' +
-'.hm-toast.warn{background:#ff9800}' +
+'.hm-toast.success{background:#3F6B3A}' +
+'.hm-toast.warn{background:#B26A00}' +
 '@media(max-width:900px){.hm-calc-section{flex-direction:column}.hm-calc-right{flex:1;width:100%;position:static}}' +
-'@media(max-width:768px){.main-wrapper{flex-direction:column;padding:20px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(3,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
+'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(3,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
 
 var HM_HTML =
 '<div class="hm-steps">' +
@@ -209,7 +218,7 @@ var HM_HTML =
 '</div>' +
 '<div class="hm-calc-section" id="orderSection">' +
 '<div class="hm-calc-left">' +
-'<h2 class="hm-order-title">🧮 Калькулятор заказа</h2>' +
+'<h2 class="hm-order-title">Калькулятор заказа</h2>' +
 '<div class="selected-count" id="selectedCount">Выбрано макетов: <strong>0</strong></div>' +
 '<div class="hm-order-instruction">Отмечайте макеты галочкой в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически.</div>' +
 '<label class="hm-sheet-name-label" for="sheetNameInput">Название листа (имя PDF-файла в заказе):</label>' +
@@ -227,22 +236,16 @@ var HM_HTML =
 '</div>' +
 '</div>' +
 '<div class="hm-mobile-bar" id="mobileBar"><div class="hm-mobile-bar-info"><strong id="mobileBarTotal">0 ₽</strong><span id="mobileBarCount">Выбрано макетов: 0</span></div><button id="mobileBarBtn">К оформлению</button></div>' +
-'<div class="hm-sheet-preview" id="sheetPreview"><div class="hm-sheet-preview-content"><button class="hm-order-close-btn" id="sheetPreviewClose">×</button><h2>📄 PDF-лист: сводка заказа + макеты с оригиналами</h2><div id="sheetPreviewPages"></div><p class="mode-hint">Первая страница — сводка заказа, далее по одной странице на каждый слайд.</p></div></div>' +
+'<div class="hm-sheet-preview" id="sheetPreview"><div class="hm-sheet-preview-content"><button class="hm-order-close-btn" id="sheetPreviewClose">×</button><h2>PDF-лист: сводка заказа + макеты с оригиналами</h2><div id="sheetPreviewPages"></div><p class="mode-hint">Первая страница — сводка заказа, далее по одной странице на каждый слайд.</p></div></div>' +
 '<div class="hm-product-popup" id="productPopup"><div class="hm-product-popup-content"><div class="hm-product-popup-header"><div class="hm-product-popup-title" id="productPopupTitle">Товар</div><button class="hm-product-popup-close" id="productPopupClose">×</button></div><iframe id="productIframe" src="" title="Страница товара"></iframe><div class="hm-product-popup-footer"><div class="hm-product-popup-hint">Выберите рамку и нажмите «В корзину» на странице товара</div><button class="hm-product-popup-confirm" id="productPopupConfirm">✓ Готово, добавлено</button></div></div></div>' +
 '<div class="hm-lightbox" id="lightbox"><div class="lb-content"><button class="lb-close" id="lbClose">×</button><img id="lbImage" src="" alt="Просмотр макета"><div class="lb-buttons"><button class="btn-primary" id="lbDownload">⬇ Скачать</button><button class="btn-secondary" id="lbEdit">✏ Открыть в редакторе</button><button class="btn-mode" id="lbHeart">♡ В избранное</button></div></div></div>';
 
-// ===== ВНЕДРЕНИЕ В СТРАНИЦУ =====
 function boot() {
     var mount = document.getElementById('hmWidgetMount');
     if (!mount) {
         mount = document.createElement('div');
         mount.id = 'hmWidgetMount';
-        var target = document.querySelector('.hm-widget-wrapper') || document.body;
-        if (target.classList && target.classList.contains('hm-widget-wrapper')) {
-            target.id = 'hmWidgetMount';
-        } else {
-            target.appendChild(mount);
-        }
+        (document.querySelector('.t-records') || document.body).appendChild(mount);
     }
     if (!document.getElementById('hmWidgetStyles')) {
         var styleEl = document.createElement('style');
@@ -250,18 +253,14 @@ function boot() {
         styleEl.textContent = HM_CSS;
         document.head.appendChild(styleEl);
     }
-    var wrapper = mount.querySelector('.hm-widget-wrapper');
-    if (!wrapper) {
-        wrapper = document.createElement('div');
-        wrapper.className = 'hm-widget-wrapper';
-        mount.appendChild(wrapper);
-    }
+    var wrapper = document.createElement('div');
+    wrapper.className = 'hm-widget-wrapper';
     wrapper.innerHTML = HM_HTML;
-    MAIN(wrapper);
+    mount.appendChild(wrapper);
+    MAIN();
 }
 
-// ===== ОСНОВНАЯ ЛОГИКА =====
-function MAIN(root) {
+function MAIN() {
     var CONFIG = {
         storeMaxW: 1600, thumbSize: 150, designW: 1000,
         maxScale: 1.5, minScale: 0.55, priceTTL: 60 * 60 * 1000,
@@ -279,14 +278,8 @@ function MAIN(root) {
             5: { name: 'История любви', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/618651871033-istoriya-lyubvi' }
         }
     };
-
     var frameNames = {}, frameVariantLabels = {}, frameSlugs = {}, frameImages = {};
-    Object.keys(CONFIG.frames).forEach(function(k) {
-        frameNames[k] = CONFIG.frames[k].name;
-        frameVariantLabels[k] = CONFIG.frames[k].variant;
-        frameSlugs[k] = CONFIG.frames[k].slug;
-        frameImages[k] = CONFIG.frames[k].img;
-    });
+    Object.keys(CONFIG.frames).forEach(function(k) { frameNames[k] = CONFIG.frames[k].name; frameVariantLabels[k] = CONFIG.frames[k].variant; frameSlugs[k] = CONFIG.frames[k].slug; frameImages[k] = CONFIG.frames[k].img; });
     var productUrls = {}, productNames = {};
     Object.keys(CONFIG.products).forEach(function(k) { productUrls[k] = CONFIG.products[k].url; productNames[k] = CONFIG.products[k].name; });
 
@@ -302,7 +295,6 @@ function MAIN(root) {
     var designsStore = [];
     var priceCache = {};
     var priceFails = {};
-    var currentFrameSrc = CONFIG.frames.AM.img;
 
     var $ = function(id) { return document.getElementById(id); };
     var scaleWrap = $('scaleWrap'), mainWrapper = $('mainWrapper');
@@ -314,6 +306,7 @@ function MAIN(root) {
     var selectedCountEl = $('selectedCount'), sheetNameInput = $('sheetNameInput');
     var savingsNote = $('savingsNote');
     var mobileBar = $('mobileBar'), mobileBarTotal = $('mobileBarTotal'), mobileBarCount = $('mobileBarCount');
+    var currentFrameSrc = CONFIG.frames.AM.img;
 
     function track(name, payload) {
         try {
@@ -588,30 +581,30 @@ function MAIN(root) {
         canvas.width = W; canvas.height = H;
         var ctx = canvas.getContext('2d');
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#1a1a1a'; ctx.font = '600 42px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#241F1B'; ctx.font = '500 42px Raleway, Manrope, Arial, sans-serif';
         ctx.fillText(sheetName, 60, 82);
-        ctx.fillStyle = '#666'; ctx.font = '26px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#6B645C'; ctx.font = '400 26px Manrope, Arial, sans-serif';
         ctx.fillText('Страница ' + (idx + 2) + ' из ' + (total + 1) + '  •  ' + new Date().toLocaleDateString('ru-RU'), 60, 122);
-        ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 2;
+        ctx.strokeStyle = '#E4DDD2'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(60, 150); ctx.lineTo(W - 60, 150); ctx.stroke();
         var frameName = frameNames[getFrameKey(d.frame)] || '—';
-        ctx.fillStyle = '#1a1a1a'; ctx.font = '600 36px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#241F1B'; ctx.font = '600 36px Manrope, Arial, sans-serif';
         ctx.fillText('Макет № ' + (idx + 1) + '  —  рамка ' + frameName, 60, 210);
         var mockS = CONFIG.sheet.mock;
         return renderFinal(mockS, d).then(function(mock) {
             ctx.drawImage(mock, 60, 240, mockS, mockS);
-            ctx.strokeStyle = '#e0e0e0'; ctx.strokeRect(61, 241, mockS - 2, mockS - 2);
-            ctx.fillStyle = '#999'; ctx.font = '24px "Tilda Sans", Arial, sans-serif';
+            ctx.strokeStyle = '#E4DDD2'; ctx.strokeRect(61, 241, mockS - 2, mockS - 2);
+            ctx.fillStyle = '#6B645C'; ctx.font = '400 24px Manrope, Arial, sans-serif';
             ctx.fillText('макет слайда (1/4 листа)', 60 + mockS + 40, 300);
-            ctx.fillStyle = '#666'; ctx.font = '32px "Tilda Sans", Arial, sans-serif';
+            ctx.fillStyle = '#6B645C'; ctx.font = '600 32px Manrope, Arial, sans-serif';
             ctx.fillText('Оригинал для печати:', 60, 790);
             return loadImage(d.image);
         }).then(function(img) {
             var ax = 60, ay = 820, aw = W - 120, ah = 800;
-            ctx.strokeStyle = '#eeeeee'; ctx.strokeRect(ax, ay, aw, ah);
+            ctx.strokeStyle = '#E4DDD2'; ctx.strokeRect(ax, ay, aw, ah);
             var sc = Math.min(aw / img.width, ah / img.height);
             ctx.drawImage(img, ax + (aw - img.width * sc) / 2, ay + (ah - img.height * sc) / 2, img.width * sc, img.height * sc);
-            ctx.fillStyle = '#999'; ctx.font = '22px "Tilda Sans", Arial, sans-serif';
+            ctx.fillStyle = '#6B645C'; ctx.font = '400 22px Manrope, Arial, sans-serif';
             ctx.fillText('Happy Moments • макет и оригинал для печати на плёнке', 60, 1664);
             return canvas;
         });
@@ -623,31 +616,31 @@ function MAIN(root) {
         canvas.width = W; canvas.height = H;
         var ctx = canvas.getContext('2d');
         ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
-        ctx.fillStyle = '#1a1a1a'; ctx.font = '600 52px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#241F1B'; ctx.font = '400 52px Raleway, Manrope, Arial, sans-serif';
         ctx.fillText(sheetName, 60, 110);
-        ctx.fillStyle = '#666'; ctx.font = '28px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#6B645C'; ctx.font = '400 28px Manrope, Arial, sans-serif';
         ctx.fillText('Сводка заказа • ' + new Date().toLocaleDateString('ru-RU'), 60, 155);
-        ctx.strokeStyle = '#e0e0e0'; ctx.lineWidth = 2;
+        ctx.strokeStyle = '#E4DDD2'; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(60, 190); ctx.lineTo(W - 60, 190); ctx.stroke();
         var y = 270;
-        ctx.fillStyle = '#1a1a1a'; ctx.font = '600 36px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#241F1B'; ctx.font = '600 36px Manrope, Arial, sans-serif';
         ctx.fillText('Состав заказа:', 60, y); y += 60;
-        ctx.font = '32px "Tilda Sans", Arial, sans-serif';
+        ctx.font = '400 32px Manrope, Arial, sans-serif';
         products.forEach(function(p, i) {
-            ctx.fillStyle = '#1a1a1a';
+            ctx.fillStyle = '#241F1B';
             ctx.fillText((i + 1) + '. ' + productNames[p.size] + '  —  рамка ' + p.frame + '  —  ' + (p.priceKnown ? p.price + ' ₽' : 'цена уточняется'), 80, y);
             y += 52;
         });
         y += 20;
-        ctx.strokeStyle = '#e0e0e0';
+        ctx.strokeStyle = '#E4DDD2';
         ctx.beginPath(); ctx.moveTo(60, y); ctx.lineTo(W - 60, y); ctx.stroke();
         y += 70;
-        ctx.font = '600 44px "Tilda Sans", Arial, sans-serif';
-        ctx.fillStyle = '#1a1a1a';
+        ctx.font = '700 44px Manrope, Arial, sans-serif';
+        ctx.fillStyle = '#241F1B';
         ctx.fillText('Итого: ' + total + ' ₽', 60, y);
-        if (savings > 0) { y += 55; ctx.fillStyle = '#2e7d32'; ctx.font = '600 32px "Tilda Sans", Arial, sans-serif'; ctx.fillText('Экономия за счёт наборов: ' + savings + ' ₽', 60, y); }
+        if (savings > 0) { y += 55; ctx.fillStyle = '#3F6B3A'; ctx.font = '600 32px Manrope, Arial, sans-serif'; ctx.fillText('Экономия за счёт наборов: ' + savings + ' ₽', 60, y); }
         y += 80;
-        ctx.fillStyle = '#666'; ctx.font = '26px "Tilda Sans", Arial, sans-serif';
+        ctx.fillStyle = '#6B645C'; ctx.font = '400 26px Manrope, Arial, sans-serif';
         ctx.fillText('На следующих страницах — макеты и оригиналы фото,', 60, y);
         ctx.fillText('по одному слайду на страницу, в порядке галереи.', 60, y + 40);
         return Promise.resolve(canvas);
@@ -717,7 +710,8 @@ function MAIN(root) {
                 designData.scale = scalePercent / k;
                 designData.scaleFixed = true;
                 designsStore.push(designData);
-                persistStore(); renderSavedDesigns();
+                persistStore();
+                renderSavedDesigns();
                 track('design_save', { selected: !!markSelected });
                 showToast(markSelected ? '✓ Макет сохранен и добавлен в заказ' : '✓ Макет сохранен в галерею', 'success');
                 return true;
@@ -813,12 +807,22 @@ function MAIN(root) {
     $('importBtn').addEventListener('click', function() { $('importInput').click(); });
     $('importInput').addEventListener('change', function(e) { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; });
 
+    function checkToolsReachable() {
+        ['selectAllBtn', 'deselectAllBtn', 'filterBtn', 'clearAllBtn', 'exportBtn', 'importBtn'].forEach(function(id) {
+            var b = $(id);
+            if (!b) { console.warn('HM check: кнопка отсутствует в DOM:', id); return; }
+            var r = b.getBoundingClientRect();
+            if (!r.width || !r.height) { console.warn('HM check: кнопка невидима:', id); return; }
+            var top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+            if (top !== b && !(top && b.contains(top))) console.warn('HM check: кнопка', id, 'ПЕРЕКРЫТА:', top ? (top.tagName + ' .' + top.className) : 'null');
+        });
+    }
+
     var recalcTimer = null;
     function updateSelectedCount() {
-        var valid = selectedValidDesigns();
-        var broken = selectedBrokenDesigns();
-        var count = valid.length;
-        selectedCountEl.innerHTML = 'Выбрано макетов: <strong>' + count + '</strong>' + (broken.length ? ' <span style="color:#ff9800">(+' + broken.length + ' без рамки — не учитываются)</span>' : '');
+        var count = selectedValidDesigns().length;
+        var broken = selectedBrokenDesigns().length;
+        selectedCountEl.innerHTML = 'Выбрано макетов: <strong>' + count + '</strong>' + (broken ? ' <span style="color:#B26A00">(+' + broken + ' без рамки — не учитываются)</span>' : '');
         mobileBarCount.textContent = 'Выбрано макетов: ' + count;
         mobileBar.classList.toggle('show', count > 0 && window.innerWidth < 768);
         scheduleOrderRecalc();
@@ -1105,9 +1109,7 @@ function MAIN(root) {
     }
     function attachViaCaptured(file) {
         var zone = findFileZone();
-        return (zone ? removeFileRows(zone) : Promise.resolve(0)).then(function() {
-            return sleep(600);
-        }).then(function() {
+        return (zone ? removeFileRows(zone) : Promise.resolve(0)).then(function() { return sleep(600); }).then(function() {
             return waitForUploadTrigger(12000);
         }).then(function(trigger) {
             if (!trigger) return false;
@@ -1137,7 +1139,7 @@ function MAIN(root) {
         wrap.id = 'hmCartAttachWrap'; wrap.style.cssText = 'margin:14px 0;';
         var btn = document.createElement('button');
         btn.type = 'button'; btn.textContent = '📎 Прикрепить лист заказа (PDF)';
-        btn.style.cssText = 'padding:14px 22px;background:#4caf50;color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer;font-family:"Tilda Sans",sans-serif;';
+        btn.style.cssText = 'padding:14px 22px;background:#2E2A26;color:#fff;border:none;border-radius:0;font-size:15px;font-weight:600;cursor:pointer;font-family:Manrope,sans-serif;';
         btn.addEventListener('click', function() {
             if (!cachedSheetFile) { showToast('⚠ Лист не готов.', 'warn'); return; }
             btn.disabled = true; btn.textContent = '⏳ Прикрепляем...';
@@ -1158,8 +1160,8 @@ function MAIN(root) {
         if (!host) return;
         var div = document.createElement('div');
         div.id = 'hmCartChecklist';
-        div.style.cssText = 'margin:14px 0;padding:12px 16px;background:#f4fff4;border:1px solid #4caf50;border-radius:8px;font-size:14px;color:#1a1a1a;line-height:1.6;';
-        div.innerHTML = '<b>Осталось три шага:</b><br>1. Проверьте состав корзины и прикреплённый лист<br>2. Заполните контакты и доставку<br>3. Нажмите «Оформить заказ» 💛';
+        div.style.cssText = 'margin:14px 0;padding:12px 16px;background:#F0E9DD;border:1px solid #2E2A26;border-radius:0;font-size:14px;color:#241F1B;line-height:1.6;';
+        div.innerHTML = '<b>Осталось три шага:</b><br>1. Проверьте состав корзины и прикреплённый лист<br>2. Заполните контакты и доставку<br>3. Нажмите «Оформить заказ»';
         host.appendChild(div);
     }
 
@@ -1671,7 +1673,7 @@ function MAIN(root) {
                     track('sheet_attach_fail');
                     injectCartAttachButton();
                     downloadSheetFallback(blob, fileName);
-                    showToast('📎 Нажмите зелёную кнопку «Прикрепить лист заказа» в форме корзины.', 'warn');
+                    showToast('📎 Нажмите тёмную кнопку «Прикрепить лист заказа» в форме корзины.', 'warn');
                     return false;
                 }
                 var input = existing[i];
@@ -1776,7 +1778,7 @@ function MAIN(root) {
             ok('глобальные обработчики', typeof window.hmGa === 'object');
             ok('кнопки масштаба', !!$('zoomMinus') && !!$('zoomPlus'));
             ok('кнопка обновления цен', !!$('refreshPricesBtn'));
-            ok('версия виджета', window.hmVersion === '1.2');
+            ok('версия виджета', window.hmVersion === '1.4');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
@@ -1794,6 +1796,7 @@ function MAIN(root) {
         renderSavedDesigns();
         runExclusive(recalcOrderProducts);
         maybeReminder();
+        setTimeout(checkToolsReachable, 1500);
         if (location.search.indexOf('hmtest=1') !== -1) runSelfTest();
     }).catch(function(err) {
         console.error('HM init error:', err);
