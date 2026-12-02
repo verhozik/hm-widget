@@ -1,0 +1,99 @@
+{
+  "app": "happy-moments-catalog",
+  "version": "1.7",
+  "exportedAt": "2026-12-02T16:45:16.709Z",
+  "items": [
+    {
+      "size": 1,
+      "url": "https://happy-moments-gifts.tilda.ws/slides/tproduct/812488086143-1-slaid",
+      "name": "1 слайд",
+      "variants": {
+        "AM": {
+          "price": null,
+          "inStock": false
+        },
+        "film": {
+          "price": null,
+          "inStock": false
+        },
+        "white": {
+          "price": 590,
+          "inStock": true
+        },
+        "ins": {
+          "price": 590,
+          "inStock": true
+        }
+      }
+    },
+    {
+      "size": 3,
+      "url": "https://happy-moments-gifts.tilda.ws/slides/tproduct/584940897953-tri-schastlivih-momenta",
+      "name": "Три счастливых момента",
+      "variants": {
+        "AM": {
+          "price": 1290,
+          "inStock": true
+        },
+        "film": {
+          "price": 1290,
+          "inStock": true
+        },
+        "white": {
+          "price": 1290,
+          "inStock": true
+        },
+        "ins": {
+          "price": 1290,
+          "inStock": true
+        }
+      }
+    },
+    {
+      "size": 5,
+      "url": "https://happy-moments-gifts.tilda.ws/slides/tproduct/618651871033-istoriya-lyubvi",
+      "name": "История любви",
+      "variants": {
+        "AM": {
+          "price": 1990,
+          "inStock": true
+        },
+        "film": {
+          "price": 1990,
+          "inStock": true
+        },
+        "white": {
+          "price": 1990,
+          "inStock": true
+        },
+        "ins": {
+          "price": 1990,
+          "inStock": true
+        }
+      }
+    },
+    {
+      "size": 8,
+      "url": "https://happy-moments-gifts.tilda.ws/slides/tproduct/333736709813-tselaya-zhizn",
+      "name": "Целая жизнь",
+      "variants": {
+        "AM": {
+          "price": 2990,
+          "inStock": true
+        },
+        "film": {
+          "price": 2990,
+          "inStock": true
+        },
+        "white": {
+          "price": 2990,
+          "inStock": true
+        },
+        "ins": {
+          "price": 2990,
+          "inStock": true
+        }
+      }
+    }
+  ]
+}
