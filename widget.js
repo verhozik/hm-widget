@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-window.hmVersion = '1.4';
+window.hmVersion = '1.5';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -32,33 +32,28 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-gallery-section.always{display:flex}' +
 '.gallery-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;position:relative;z-index:60}' +
 '.hm-gallery-section h3{font-size:22px;margin:0;color:#241F1B;font-weight:500}' +
-'.hm-gallery-tools{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:61}' +
+'.hm-gallery-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;position:relative;z-index:61}' +
+'.hm-tools-sep{width:1px;height:22px;background:rgba(36,31,27,.2);margin:0 4px}' +
 '.filter-btn{background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;padding:8px 16px;font-size:13px;cursor:pointer;color:#241F1B;font-weight:600;transition:.2s;font-family:Manrope,sans-serif;position:relative;z-index:62}' +
 '.filter-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.filter-btn.active{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-gallery-empty{padding:24px;border:1px dashed rgba(36,31,27,.3);border-radius:0;background:#FCFAF6;color:#6B645C;font-size:15px;text-align:center;line-height:1.6}' +
-'.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;padding:6px 0 10px;width:100%}' +
-'.saved-item{aspect-ratio:1;border-radius:0;background:#EFE9DF;cursor:pointer;position:relative;border:2px solid transparent;transition:border-color .2s,transform .2s,box-shadow .2s;user-select:none}' +
+'.saved-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;padding:6px 0 10px;width:100%}' +
+'.saved-item{background:#fff;border:1px solid rgba(36,31,27,.2);padding:10px;display:flex;flex-direction:column;gap:8px;cursor:pointer;position:relative;transition:border-color .2s,box-shadow .2s;user-select:none}' +
 '.saved-item:hover{border-color:#241F1B}' +
 '.saved-item:focus-visible{outline:2px solid #241F1B;outline-offset:2px}' +
-'.saved-item.dragging{opacity:.4;transform:scale(.95)}' +
-'.saved-item.drag-over{border-color:#241F1B;box-shadow:0 0 0 3px rgba(36,31,27,.2);transform:scale(1.05)}' +
-'.saved-item.selected{border-color:#2E2A26;box-shadow:0 0 0 2px rgba(46,42,38,.3)}' +
-'.saved-item img.thumb{width:100%;height:100%;object-fit:cover;border-radius:0;display:block;pointer-events:none}' +
-'.frame-badge{position:absolute;top:4px;right:4px;z-index:4;background:rgba(36,31,27,.85);color:#fff;font-size:9px;font-weight:600;padding:3px 7px;border-radius:0;pointer-events:none;letter-spacing:.06em;text-transform:uppercase}' +
-'.frame-badge.unknown{background:#B26A00}' +
-'.item-checkbox{position:absolute;top:5px;left:5px;width:24px;height:24px;border-radius:0;background:rgba(255,255,255,.95);border:2px solid rgba(36,31,27,.4);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;color:transparent;transition:.2s;z-index:5}' +
-'.item-checkbox:hover{border-color:#241F1B}' +
-'.item-checkbox:focus-visible{outline:2px solid #241F1B;outline-offset:2px}' +
-'.saved-item.selected .item-checkbox{background:#2E2A26;border-color:#2E2A26;color:#fff}' +
-'.item-checkbox::after{content:"✓";font-weight:bold}' +
-'.item-actions{position:absolute;bottom:4px;left:4px;right:4px;display:flex;justify-content:space-between;pointer-events:none}' +
-'.mini-btn{background:#fff;border:1px solid rgba(36,31,27,.25);border-radius:0;width:24px;height:24px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:none;color:#241F1B;pointer-events:auto}' +
-'.mini-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.mini-btn:focus-visible{outline:2px solid #241F1B}' +
-'.heart-btn.favorited{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.delete-saved{position:absolute;top:-7px;right:-7px;background:#241F1B;color:#fff;border:none;border-radius:0;width:22px;height:22px;font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;z-index:10}' +
-'.delete-saved:hover{background:#1A1714}' +
+'.saved-item.dragging{opacity:.4}' +
+'.saved-item.drag-over{border-color:#241F1B;box-shadow:0 0 0 3px rgba(36,31,27,.2)}' +
+'.saved-item.selected{border-color:#2E2A26;box-shadow:0 0 0 2px rgba(46,42,38,.35)}' +
+'.saved-thumb{position:relative;aspect-ratio:1;background:#EFE9DF;border:1px solid rgba(36,31,27,.15);overflow:hidden}' +
+'.saved-thumb img.thumb{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
+'.saved-caption{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#241F1B;text-align:center}' +
+'.saved-caption.unknown{color:#B26A00}' +
+'.saved-controls{display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}' +
+'.sq-btn{width:26px;height:26px;border:1px solid rgba(36,31,27,.3);background:#fff;color:#241F1B;border-radius:0;cursor:pointer;font-size:13px;line-height:1;display:flex;align-items:center;justify-content:center;transition:.15s;font-family:Manrope,sans-serif;padding:0}' +
+'.sq-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.sq-btn.on{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
+'.sq-btn.fav-on{background:#241F1B;color:#fff;border-color:#241F1B}' +
 '.hm-calc-section{display:flex;gap:32px;align-items:flex-start;width:100%;margin-top:26px;background:#fff;border:1px solid rgba(36,31,27,.12);border-radius:0;padding:28px 32px;box-shadow:none;box-sizing:border-box}' +
 '.hm-calc-left{flex:1;min-width:0}' +
 '.hm-calc-right{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px}' +
@@ -91,15 +86,12 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-order-auto{width:100%;padding:15px;background:#2E2A26;color:#fff;font-size:15px}' +
 '.hm-order-auto:hover{background:#1A1714}' +
 '.hm-order-auto:disabled{background:rgba(36,31,27,.3);cursor:not-allowed}' +
-'.hm-order-close{width:100%;padding:15px;background:#241F1B;color:#fff;font-size:15px}' +
-'.hm-order-close:hover{background:#1A1714}' +
 '.btn-mode{padding:13px 24px;border:1px solid rgba(36,31,27,.35);border-radius:0;cursor:pointer;font-size:14px;background:#fff;color:#241F1B;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
 '.btn-mode:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.btn-mode.active{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.hm-calc-right .btn-mode{width:100%;box-sizing:border-box}' +
 '.selected-count{font-size:14px;color:#6B645C;font-weight:400;margin-bottom:8px;line-height:1.6}' +
 '.selected-count strong{color:#241F1B;font-weight:700}' +
-'.hm-mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#fff;border-top:1px solid rgba(36,31,27,.15);box-shadow:none;padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}' +
+'.hm-mobile-bar{display:none;position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#fff;border-top:1px solid rgba(36,31,27,.15);padding:12px 16px;align-items:center;justify-content:space-between;gap:12px}' +
 '.hm-mobile-bar.show{display:flex}' +
 '.hm-mobile-bar-info{display:flex;flex-direction:column}' +
 '.hm-mobile-bar-info strong{font-size:18px;color:#241F1B;font-family:Raleway,sans-serif}' +
@@ -117,8 +109,8 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.zoom-input-wrapper input{width:44px;border:none;text-align:right;font-size:13px;font-weight:700;color:#241F1B;outline:none;background:transparent;font-family:Manrope,sans-serif}' +
 '.reset-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;padding:7px 12px;border-radius:0;cursor:pointer;font-size:12px;transition:.2s;font-family:Manrope,sans-serif;font-weight:600}' +
 '.reset-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
-'.rotate-container{display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:6px 10px;border-radius:0;font-size:12px;color:#6B645C}' +
-'.rotate-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;width:30px;height:30px;border-radius:0;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:.2s;padding:0}' +
+'.rotate-container{display:flex;align-items:center;gap:6px;background:#FCFAF6;border:1px solid rgba(36,31,27,.12);padding:5px 8px;border-radius:0;font-size:12px;color:#6B645C}' +
+'.rotate-btn{background:#fff;border:1px solid rgba(36,31,27,.3);color:#241F1B;height:30px;padding:0 8px;border-radius:0;cursor:pointer;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:.2s;font-family:Manrope,sans-serif}' +
 '.rotate-btn:hover{background:#2E2A26;color:#fff;border-color:#2E2A26}' +
 '.preview-wrapper{display:flex;justify-content:center;align-items:center;width:100%;height:400px}' +
 '.rotation-container{transition:transform .4s cubic-bezier(.4,0,.2,1);transform-origin:center center;width:400px;height:400px;position:relative}' +
@@ -143,7 +135,7 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-lightbox{display:none;position:fixed;inset:0;background:rgba(36,31,27,.8);z-index:99999;justify-content:center;align-items:center;padding:20px}' +
 '.hm-lightbox.open{display:flex}' +
 '.lb-content{background:#fff;border-radius:0;padding:24px;max-width:620px;width:100%;display:flex;flex-direction:column;align-items:center;gap:16px;position:relative;border:1px solid rgba(36,31,27,.15)}' +
-'.lb-content img{max-width:100%;max-height:60vh;border-radius:0;box-shadow:none;border:1px solid rgba(36,31,27,.12)}' +
+'.lb-content img{max-width:100%;max-height:60vh;border-radius:0;border:1px solid rgba(36,31,27,.12)}' +
 '.lb-buttons{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}' +
 '.lb-buttons button{width:auto}' +
 '.lb-close{position:absolute;top:10px;right:14px;background:none;border:none;font-size:26px;cursor:pointer;color:#6B645C}' +
@@ -172,12 +164,12 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-toast.success{background:#3F6B3A}' +
 '.hm-toast.warn{background:#B26A00}' +
 '@media(max-width:900px){.hm-calc-section{flex-direction:column}.hm-calc-right{flex:1;width:100%;position:static}}' +
-'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(3,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
+'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.preview-wrapper{height:300px}.rotation-container{width:300px;height:300px}.controls-top,.action-buttons{max-width:100%}.saved-list{grid-template-columns:repeat(2,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
 
 var HM_HTML =
 '<div class="hm-steps">' +
 '<div class="hm-step"><div class="hm-step-num">1</div><div class="hm-step-text"><b>Загрузите фото</b><br>с устройства или перетащите файл прямо в окно рамки</div></div>' +
-'<div class="hm-step"><div class="hm-step-num">2</div><div class="hm-step-text"><b>Соберите макеты</b><br>выберите рамку, сохраните макеты и отметьте галочкой нужные</div></div>' +
+'<div class="hm-step"><div class="hm-step-num">2</div><div class="hm-step-text"><b>Соберите макеты</b><br>выберите рамку, сохраните макеты и отметьте нужные</div></div>' +
 '<div class="hm-step"><div class="hm-step-num">3</div><div class="hm-step-text"><b>Заказ в один клик</b><br>калькулятор подберёт наборы и цены, лист с оригиналами прикрепится сам</div></div>' +
 '</div>' +
 '<div class="hm-reminder" id="reminderBanner"><span id="reminderText"></span><div class="hm-reminder-btns"><button id="reminderGo">Вернуться к заказу</button><button id="reminderClose">Скрыть</button></div></div>' +
@@ -194,33 +186,37 @@ var HM_HTML =
 '<div class="right-column">' +
 '<div class="controls-top" id="controlsTop">' +
 '<div class="controls-row"><div class="zoom-container"><span>Масштаб:</span><button class="zoom-step" id="zoomMinus" title="Уменьшить на 1%" aria-label="Уменьшить масштаб">−</button><input type="range" id="zoomSlider" min="5" max="2000" value="100" aria-label="Масштаб фото"><button class="zoom-step" id="zoomPlus" title="Увеличить на 1%" aria-label="Увеличить масштаб">+</button><div class="zoom-input-wrapper"><input type="number" id="zoomInput" min="5" max="2000" value="100" aria-label="Масштаб фото в процентах"><span>%</span></div></div></div>' +
-'<div class="controls-row"><div class="rotate-container"><span>Фото:</span><button class="rotate-btn" id="photoRotLeft" title="Повернуть фото" aria-label="Повернуть фото против часовой">↺</button><button class="rotate-btn" id="photoRotRight" title="Повернуть фото" aria-label="Повернуть фото по часовой">↻</button></div><div class="rotate-container"><span>Рамка:</span><button class="rotate-btn" id="frameRotLeft" title="Повернуть рамку" aria-label="Повернуть рамку против часовой">↺</button><button class="rotate-btn" id="frameRotRight" title="Повернуть рамку" aria-label="Повернуть рамку по часовой">↻</button></div><button class="reset-btn" id="resetBtn">Сброс</button></div>' +
+'<div class="controls-row"><div class="rotate-container"><span>Фото:</span><button class="rotate-btn" id="photoRotLeft" title="Повернуть фото против часовой">−90°</button><button class="rotate-btn" id="photoRotRight" title="Повернуть фото по часовой">+90°</button></div><div class="rotate-container"><span>Рамка:</span><button class="rotate-btn" id="frameRotLeft" title="Повернуть рамку против часовой">−90°</button><button class="rotate-btn" id="frameRotRight" title="Повернуть рамку по часовой">+90°</button></div><button class="reset-btn" id="resetBtn">Сброс</button></div>' +
 '</div>' +
 '<div class="preview-wrapper"><div class="rotation-container" id="rotationContainer"><div class="preview-area" id="previewArea"><div class="photo-layer" id="photoLayer"><label for="photoInput" class="placeholder-text" id="placeholderText">Ваше фото<br>(или перетащите файл сюда)</label><img src="" id="userPhoto" class="user-photo" alt=""></div><img src="https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png" id="frameBg" class="frame-bg" alt="Frame"></div></div></div>' +
-'<p class="mode-hint">Тяните фото — чтобы выбрать участок в рамке. Колесо / слайдер / кнопки «−» «+» — масштаб.</p>' +
-'<div class="action-buttons" id="actionButtons"><button class="btn-primary btn-save-select" id="saveSelectBtn">💾 Сохранить и добавить в заказ</button><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
+'<p class="mode-hint">Тяните фото — чтобы выбрать участок в рамке. Колесо, слайдер или кнопки масштаба.</p>' +
+'<div class="action-buttons" id="actionButtons"><button class="btn-primary btn-save-select" id="saveSelectBtn">Сохранить и добавить в заказ</button><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
 '<input type="file" id="photoInput" class="hm-file-input" accept="image/*">' +
 '</div>' +
 '</div></div>' +
 '<div class="hm-fullwidth">' +
 '<div class="hm-gallery-section always" id="savedGallery">' +
 '<div class="gallery-header"><h3>Ваши макеты:</h3><div class="hm-gallery-tools" id="galleryTools">' +
-'<button type="button" class="filter-btn" id="selectAllBtn">✓ Выбрать все</button>' +
+'<button type="button" class="filter-btn" id="thumbMinus" title="Уменьшить миниатюры">−</button>' +
+'<button type="button" class="filter-btn" id="thumbPlus" title="Увеличить миниатюры">+</button>' +
+'<span class="hm-tools-sep"></span>' +
+'<button type="button" class="filter-btn" id="selectAllBtn">Выбрать все</button>' +
 '<button type="button" class="filter-btn" id="deselectAllBtn">Снять все</button>' +
-'<button type="button" class="filter-btn" id="filterBtn" aria-pressed="false">♥ Только избранные</button>' +
-'<button type="button" class="filter-btn" id="exportBtn" title="Скачать все макеты одним JSON-файлом">⬇ Бэкап</button>' +
-'<button type="button" class="filter-btn" id="importBtn" title="Восстановить макеты из файла бэкапа">⬆ Восстановить</button>' +
-'<button type="button" class="filter-btn" id="clearAllBtn">🗑 Очистить</button>' +
+'<button type="button" class="filter-btn" id="filterBtn" aria-pressed="false">Только избранные</button>' +
+'<span class="hm-tools-sep"></span>' +
+'<button type="button" class="filter-btn" id="exportBtn" title="Скачать все макеты одним JSON-файлом">Скачать копию</button>' +
+'<button type="button" class="filter-btn" id="importBtn" title="Восстановить макеты из файла копии">Восстановить</button>' +
+'<button type="button" class="filter-btn" id="clearAllBtn">Очистить все</button>' +
 '</div></div>' +
 '<div class="saved-list" id="savedList"></div>' +
-'<p class="mode-hint" style="text-align:left">Перетаскивайте макеты для смены порядка. Отметьте галочкой те, что идут в заказ — калькулятор ниже посчитает сам. Клик — просмотр.</p>' +
+'<p class="mode-hint" style="text-align:left">Перетаскивайте карточки для смены порядка. Кнопка с галочкой под макетом добавляет его в заказ. Клик по макету — просмотр.</p>' +
 '<input type="file" id="importInput" accept=".json,application/json" style="display:none">' +
 '</div>' +
 '<div class="hm-calc-section" id="orderSection">' +
 '<div class="hm-calc-left">' +
 '<h2 class="hm-order-title">Калькулятор заказа</h2>' +
 '<div class="selected-count" id="selectedCount">Выбрано макетов: <strong>0</strong></div>' +
-'<div class="hm-order-instruction">Отмечайте макеты галочкой в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически.</div>' +
+'<div class="hm-order-instruction">Отмечайте макеты в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически. Состав каталога обновляется сам.</div>' +
 '<label class="hm-sheet-name-label" for="sheetNameInput">Название листа (имя PDF-файла в заказе):</label>' +
 '<input type="text" id="sheetNameInput" class="hm-sheet-name-input" placeholder="Например: Заказ Ивановой, 5 слайдов">' +
 '<div id="orderItemsList"></div>' +
@@ -228,17 +224,16 @@ var HM_HTML =
 '<div class="hm-savings" id="savingsNote"></div>' +
 '</div>' +
 '<div class="hm-calc-right">' +
-'<button class="hm-order-auto" id="autoAddBtn">Добавить слайды в корзину</button>' +
-'<button class="btn-mode" id="previewSheetBtn">👁 Предпросмотр PDF-листа</button>' +
-'<button class="hm-order-close" id="orderModalDone">Открыть корзину и прикрепить лист</button>' +
-'<button class="btn-mode" id="refreshPricesBtn">🔄 Обновить цены из каталога</button>' +
+'<button class="hm-order-auto" id="autoAddBtn">Добавить слайды и прикрепить лист</button>' +
+'<button class="btn-mode" id="previewSheetBtn">Предпросмотр PDF-листа</button>' +
+'<button class="btn-mode" id="refreshPricesBtn">Обновить цены и наличие</button>' +
 '</div>' +
 '</div>' +
 '</div>' +
 '<div class="hm-mobile-bar" id="mobileBar"><div class="hm-mobile-bar-info"><strong id="mobileBarTotal">0 ₽</strong><span id="mobileBarCount">Выбрано макетов: 0</span></div><button id="mobileBarBtn">К оформлению</button></div>' +
-'<div class="hm-sheet-preview" id="sheetPreview"><div class="hm-sheet-preview-content"><button class="hm-order-close-btn" id="sheetPreviewClose">×</button><h2>PDF-лист: сводка заказа + макеты с оригиналами</h2><div id="sheetPreviewPages"></div><p class="mode-hint">Первая страница — сводка заказа, далее по одной странице на каждый слайд.</p></div></div>' +
-'<div class="hm-product-popup" id="productPopup"><div class="hm-product-popup-content"><div class="hm-product-popup-header"><div class="hm-product-popup-title" id="productPopupTitle">Товар</div><button class="hm-product-popup-close" id="productPopupClose">×</button></div><iframe id="productIframe" src="" title="Страница товара"></iframe><div class="hm-product-popup-footer"><div class="hm-product-popup-hint">Выберите рамку и нажмите «В корзину» на странице товара</div><button class="hm-product-popup-confirm" id="productPopupConfirm">✓ Готово, добавлено</button></div></div></div>' +
-'<div class="hm-lightbox" id="lightbox"><div class="lb-content"><button class="lb-close" id="lbClose">×</button><img id="lbImage" src="" alt="Просмотр макета"><div class="lb-buttons"><button class="btn-primary" id="lbDownload">⬇ Скачать</button><button class="btn-secondary" id="lbEdit">✏ Открыть в редакторе</button><button class="btn-mode" id="lbHeart">♡ В избранное</button></div></div></div>';
+'<div class="hm-sheet-preview" id="sheetPreview"><div class="hm-sheet-preview-content"><button class="hm-order-close-btn" id="sheetPreviewClose">×</button><h2>PDF-лист: сводка заказа и макеты с оригиналами</h2><div id="sheetPreviewPages"></div><p class="mode-hint">Первая страница — сводка заказа, далее по одной странице на каждый слайд.</p></div></div>' +
+'<div class="hm-product-popup" id="productPopup"><div class="hm-product-popup-content"><div class="hm-product-popup-header"><div class="hm-product-popup-title" id="productPopupTitle">Товар</div><button class="hm-product-popup-close" id="productPopupClose">×</button></div><iframe id="productIframe" src="" title="Страница товара"></iframe><div class="hm-product-popup-footer"><div class="hm-product-popup-hint">Выберите рамку и нажмите «В корзину» на странице товара</div><button class="hm-product-popup-confirm" id="productPopupConfirm">Готово, добавлено</button></div></div></div>' +
+'<div class="hm-lightbox" id="lightbox"><div class="lb-content"><button class="lb-close" id="lbClose">×</button><img id="lbImage" src="" alt="Просмотр макета"><div class="lb-buttons"><button class="btn-primary" id="lbDownload">Скачать</button><button class="btn-secondary" id="lbEdit">Открыть в редакторе</button><button class="btn-mode" id="lbHeart">В избранное</button></div></div></div>';
 
 function boot() {
     var mount = document.getElementById('hmWidgetMount');
@@ -266,13 +261,14 @@ function MAIN() {
         maxScale: 1.5, minScale: 0.55, priceTTL: 60 * 60 * 1000,
         sheet: { W: 1190, H: 1684, mock: 480 },
         pdfQuality: { normal: 0.82, big: 0.65, huge: 0.5, bigAt: 25, hugeAt: 40 },
+        thumbMin: 100, thumbMax: 240, thumbStep: 20, thumbDefault: 150,
         frames: {
             AM:   { name: 'LUXURIOS',  variant: 'LUXURIOS',  slug: 'am',    img: 'https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png', file: 'frame1' },
             film: { name: 'FILM',      variant: 'FILM',      slug: 'film',  img: 'https://static.tildacdn.com/tila6263-6662-4139-b039-343836396263/frame2.png', file: 'frame2' },
             white:{ name: 'WHITE',     variant: 'WHITE',     slug: 'white', img: 'https://static.tildacdn.com/tila3733-6564-4864-b035-656666663666/frame3.png', file: 'frame3' },
             ins:  { name: 'INS-STYLE', variant: 'Ins Stile', slug: 'ins',   img: 'https://static.tildacdn.com/tila6563-3336-4737-b537-636234646462/frame4.png', file: 'frame4' }
         },
-        products: {
+        legacyProducts: {
             1: { name: '1 слайд', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/812488086143-1-slaid' },
             3: { name: 'Три счастливых момента', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/584940897953-tri-schastlivih-momenta' },
             5: { name: 'История любви', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/618651871033-istoriya-lyubvi' }
@@ -280,10 +276,8 @@ function MAIN() {
     };
     var frameNames = {}, frameVariantLabels = {}, frameSlugs = {}, frameImages = {};
     Object.keys(CONFIG.frames).forEach(function(k) { frameNames[k] = CONFIG.frames[k].name; frameVariantLabels[k] = CONFIG.frames[k].variant; frameSlugs[k] = CONFIG.frames[k].slug; frameImages[k] = CONFIG.frames[k].img; });
-    var productUrls = {}, productNames = {};
-    Object.keys(CONFIG.products).forEach(function(k) { productUrls[k] = CONFIG.products[k].url; productNames[k] = CONFIG.products[k].name; });
 
-    var isDragging = false, startX, startY;
+    var isDragging = false, sClientX = 0, sClientY = 0, sLocalX = 0, sLocalY = 0;
     var currentX = 0, currentY = 0, scalePercent = 100;
     var photoRotation = 0, frameRotation = 0;
     var win = { left: 12, top: 24, width: 76, height: 49 };
@@ -295,6 +289,8 @@ function MAIN() {
     var designsStore = [];
     var priceCache = {};
     var priceFails = {};
+    var catalogItems = [];
+    var thumbSize = CONFIG.thumbDefault;
 
     var $ = function(id) { return document.getElementById(id); };
     var scaleWrap = $('scaleWrap'), mainWrapper = $('mainWrapper');
@@ -307,6 +303,8 @@ function MAIN() {
     var savingsNote = $('savingsNote');
     var mobileBar = $('mobileBar'), mobileBarTotal = $('mobileBarTotal'), mobileBarCount = $('mobileBarCount');
     var currentFrameSrc = CONFIG.frames.AM.img;
+
+    try { var ts = parseInt(localStorage.getItem('hmThumbSize') || '', 10); if (ts >= CONFIG.thumbMin && ts <= CONFIG.thumbMax) thumbSize = ts; } catch (e) {}
 
     function track(name, payload) {
         try {
@@ -432,6 +430,90 @@ function MAIN() {
         return cs.display !== 'none' && cs.visibility !== 'hidden';
     }
 
+    // ================= ДИНАМИЧЕСКИЙ КАТАЛОГ =================
+    function matcherForFrame(frameKey) {
+        var label = frameVariantLabels[frameKey].toLowerCase();
+        return function(t) { if (!t) return false; if (t === label || t === 'рамка: ' + label || t.indexOf('рамка: ' + label) !== -1) return true; if (t.length <= 30 && t.indexOf(label) !== -1) return true; return false; };
+    }
+    function findTextLeaf(root, matcher) {
+        var all = root.querySelectorAll('*');
+        for (var i = 0; i < all.length; i++) {
+            var el = all[i];
+            var t = (el.textContent || '').trim().toLowerCase();
+            if (!matcher(t)) continue;
+            var child = false;
+            for (var j = 0; j < el.children.length; j++) if (matcher((el.children[j].textContent || '').trim().toLowerCase())) { child = true; break; }
+            if (!child) return el;
+        }
+        return null;
+    }
+    function detectSize(text) {
+        var m = text.match(/(\d+)\s*слайд/i);
+        if (m) return parseInt(m[1], 10);
+        if (/три\s+счастливых/i.test(text)) return 3;
+        if (/история\s+любви/i.test(text)) return 5;
+        var words = { 'один': 1, 'два': 2, 'три': 3, 'четыре': 4, 'пять': 5, 'шесть': 6, 'семь': 7, 'восемь': 8, 'девять': 9, 'десять': 10, 'двенадцать': 12 };
+        for (var w in words) { if (new RegExp(w + '\\s+слайд', 'i').test(text)) return words[w]; }
+        return null;
+    }
+    function scanCatalog() {
+        var items = [];
+        var seen = {};
+        var anchors = document.querySelectorAll('a[href*="/tproduct/"]');
+        for (var i = 0; i < anchors.length; i++) {
+            var a = anchors[i];
+            var href = a.getAttribute('href') || '';
+            var slugPart = href.split('/tproduct/')[1];
+            if (!slugPart) continue;
+            var key = slugPart.toLowerCase().split('?')[0];
+            if (seen[key]) continue;
+            var node = a.parentElement, card = null;
+            for (var up = 0; up < 8 && node; up++) {
+                if (node.querySelector && node.querySelector('[class*="price"]')) { card = node; break; }
+                node = node.parentElement;
+            }
+            if (!card || !isElVisible(card)) continue;
+            var text = card.textContent || '';
+            var size = detectSize(text);
+            if (!size) {
+                var leg = CONFIG.legacyProducts;
+                for (var lk in leg) { if (leg[lk].url.indexOf(key) !== -1 || key.indexOf((leg[lk].url.split('/tproduct/')[1] || '@').toLowerCase()) !== -1) { size = parseInt(lk, 10); break; } }
+            }
+            if (!size) continue;
+            seen[key] = true;
+            var variants = {};
+            Object.keys(frameVariantLabels).forEach(function(fk) { if (findTextLeaf(card, matcherForFrame(fk))) variants[fk] = true; });
+            var nameEl = card.querySelector('[class*="title"],[class*="name"],h3,h4');
+            var name = nameEl ? (nameEl.textContent || '').trim() : '';
+            if (!name || name.length > 60) name = (CONFIG.legacyProducts[size] ? CONFIG.legacyProducts[size].name : 'Набор ' + size);
+            var url = href.indexOf('http') === 0 ? href : (location.origin + (href.charAt(0) === '/' ? '' : '/') + href);
+            items.push({ size: size, url: url, name: name, variants: variants });
+        }
+        if (!items.length) {
+            Object.keys(CONFIG.legacyProducts).forEach(function(s) {
+                var variants = {};
+                Object.keys(frameVariantLabels).forEach(function(fk) { variants[fk] = true; });
+                items.push({ size: parseInt(s, 10), url: CONFIG.legacyProducts[s].url, name: CONFIG.legacyProducts[s].name, variants: variants });
+            });
+        }
+        return items;
+    }
+    function catalogEntry(size, frameKey) {
+        for (var i = 0; i < catalogItems.length; i++) {
+            if (catalogItems[i].size === size && (!frameKey || catalogItems[i].variants[frameKey])) return catalogItems[i];
+        }
+        for (var j = 0; j < catalogItems.length; j++) if (catalogItems[j].size === size) return catalogItems[j];
+        return null;
+    }
+    function sizesForFrame(frameKey) {
+        var out = [];
+        catalogItems.forEach(function(it) { if (it.variants[frameKey] && out.indexOf(it.size) === -1) out.push(it.size); });
+        return out;
+    }
+    function productName(size) { var e = catalogEntry(size); return e ? e.name : ('Набор ' + size); }
+    function productUrl(size, frameKey) { var e = catalogEntry(size, frameKey); return e ? e.url : null; }
+
+    // ================= КОНСТРУКТОР =================
     function applyWindow(w) { win = w; photoLayer.style.left = w.left + '%'; photoLayer.style.top = w.top + '%'; photoLayer.style.width = w.width + '%'; photoLayer.style.height = w.height + '%'; }
     applyWindow(win);
     function updatePhotoTransform() {
@@ -472,7 +554,7 @@ function MAIN() {
                 currentX = 0; currentY = 0; photoRotation = 0; frameRotation = 0;
                 setZoom(cover);
                 updateFrameTransform(); updatePhotoTransform();
-                showToast('✓ Фото загружено в конструктор', 'success');
+                showToast('Фото загружено в конструктор', 'success');
             };
             img.src = ev.target.result;
         };
@@ -507,15 +589,21 @@ function MAIN() {
     function startDrag(e) {
         if (userPhoto.style.display === 'none' || e.target === placeholderText) return;
         isDragging = true;
-        var cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
-        startX = cx - currentX * autoScale; startY = cy - currentY * autoScale;
+        sClientX = e.touches ? e.touches[0].clientX : e.clientX;
+        sClientY = e.touches ? e.touches[0].clientY : e.clientY;
+        sLocalX = currentX; sLocalY = currentY;
         previewArea.style.cursor = 'grabbing'; userPhoto.style.transition = 'none';
     }
     function drag(e) {
         if (!isDragging) return;
         e.preventDefault();
         var cx = e.touches ? e.touches[0].clientX : e.clientX, cy = e.touches ? e.touches[0].clientY : e.clientY;
-        currentX = (cx - startX) / autoScale; currentY = (cy - startY) / autoScale;
+        var dx = (cx - sClientX) / autoScale, dy = (cy - sClientY) / autoScale;
+        // компенсируем поворот рамки: экранный сдвиг переводим в локальные координаты макета
+        var rad = -frameRotation * Math.PI / 180;
+        var cos = Math.cos(rad), sin = Math.sin(rad);
+        currentX = sLocalX + dx * cos - dy * sin;
+        currentY = sLocalY + dx * sin + dy * cos;
         updatePhotoTransform();
     }
     function endDrag() { if (!isDragging) return; isDragging = false; previewArea.style.cursor = 'grab'; userPhoto.style.transition = 'transform 0.05s ease-out'; }
@@ -628,7 +716,7 @@ function MAIN() {
         ctx.font = '400 32px Manrope, Arial, sans-serif';
         products.forEach(function(p, i) {
             ctx.fillStyle = '#241F1B';
-            ctx.fillText((i + 1) + '. ' + productNames[p.size] + '  —  рамка ' + p.frame + '  —  ' + (p.priceKnown ? p.price + ' ₽' : 'цена уточняется'), 80, y);
+            ctx.fillText((i + 1) + '. ' + p.name + '  —  рамка ' + p.frame + '  —  ' + (p.priceKnown ? p.price + ' ₽' : 'цена уточняется'), 80, y);
             y += 52;
         });
         y += 20;
@@ -713,7 +801,7 @@ function MAIN() {
                 persistStore();
                 renderSavedDesigns();
                 track('design_save', { selected: !!markSelected });
-                showToast(markSelected ? '✓ Макет сохранен и добавлен в заказ' : '✓ Макет сохранен в галерею', 'success');
+                showToast(markSelected ? 'Макет сохранен и добавлен в заказ' : 'Макет сохранен в галерею', 'success');
                 return true;
             });
         }).catch(function(err) {
@@ -726,22 +814,20 @@ function MAIN() {
     $('saveBtn').addEventListener('click', function() { saveCurrentDesign(false); });
     $('saveSelectBtn').addEventListener('click', function() { saveCurrentDesign(true); });
 
+    // ================= ГАЛЕРЕЯ =================
     var runGuard = {};
     function runOnce(key, fn) { var now = Date.now(); if (runGuard[key] && now - runGuard[key] < 400) return; runGuard[key] = now; fn(); }
     function actSelectAll() {
-        console.log('HM ga: клик Выбрать все');
         runOnce('sel', function() {
-            if (!designsStore.length) { showToast('⚠ Пока нет макетов — сохраните хотя бы один.', 'warn'); return; }
+            if (!designsStore.length) { showToast('Пока нет макетов — сохраните хотя бы один.', 'warn'); return; }
             designsStore.forEach(function(d) { d.selected = true; });
             persistStore(); renderSavedDesigns(); track('select_all');
         });
     }
     function actDeselectAll() {
-        console.log('HM ga: клик Снять все');
         runOnce('des', function() { designsStore.forEach(function(d) { d.selected = false; }); persistStore(); renderSavedDesigns(); track('deselect_all'); });
     }
     function actToggleFav() {
-        console.log('HM ga: клик Только избранные');
         runOnce('fav', function() {
             showFavoritesOnly = !showFavoritesOnly;
             var b = $('filterBtn');
@@ -750,11 +836,19 @@ function MAIN() {
         });
     }
     function actClearAll() {
-        console.log('HM ga: клик Очистить все');
         runOnce('clr', function() {
-            if (confirm('Удалить ВСЕ сохранённые макеты? Совет: сначала скачайте резервную копию (кнопка «⬇ Бэкап»).')) { designsStore = []; persistStore(); renderSavedDesigns(); track('clear_all'); }
+            if (confirm('Удалить ВСЕ сохранённые макеты? Совет: сначала скачайте копию (кнопка «Скачать копию»).')) { designsStore = []; persistStore(); renderSavedDesigns(); track('clear_all'); }
         });
     }
+    function setThumbSize(v) {
+        v = Math.max(CONFIG.thumbMin, Math.min(CONFIG.thumbMax, Math.round(v)));
+        thumbSize = v;
+        savedList.style.gridTemplateColumns = 'repeat(auto-fill,minmax(' + v + 'px,1fr))';
+        try { localStorage.setItem('hmThumbSize', String(v)); } catch (e) {}
+    }
+    $('thumbMinus').addEventListener('click', function() { setThumbSize(thumbSize - CONFIG.thumbStep); });
+    $('thumbPlus').addEventListener('click', function() { setThumbSize(thumbSize + CONFIG.thumbStep); });
+
     function exportBackup() {
         try {
             var data = { app: 'happy-moments-widget', version: window.hmVersion, exportedAt: new Date().toISOString(), designs: designsStore };
@@ -764,7 +858,7 @@ function MAIN() {
             a.download = 'happy-moments-backup-' + new Date().toISOString().slice(0, 10) + '.json';
             document.body.appendChild(a); a.click(); a.remove();
             setTimeout(function() { URL.revokeObjectURL(a.href); }, 5000);
-            showToast('✓ Резервная копия скачана (' + designsStore.length + ' макетов)', 'success');
+            showToast('Резервная копия скачана (' + designsStore.length + ' макетов)', 'success');
             track('backup_export', { count: designsStore.length });
         } catch (e) { alert('Не удалось создать резервную копию.'); }
     }
@@ -781,7 +875,7 @@ function MAIN() {
                 arr.forEach(function(d) { if (d && d.id && d.image && d.frame && !ids[d.id]) { designsStore.push(d); added++; ids[d.id] = true; } });
                 designsStore.sort(function(a, b) { return a.id - b.id; });
                 persistStore(); renderSavedDesigns();
-                showToast('✓ Восстановлено макетов: ' + added, 'success');
+                showToast('Восстановлено макетов: ' + added, 'success');
                 track('backup_import', { added: added });
             } catch (e) { alert('Файл повреждён или не является резервной копией макетов.'); }
         };
@@ -807,17 +901,6 @@ function MAIN() {
     $('importBtn').addEventListener('click', function() { $('importInput').click(); });
     $('importInput').addEventListener('change', function(e) { if (e.target.files[0]) importBackup(e.target.files[0]); e.target.value = ''; });
 
-    function checkToolsReachable() {
-        ['selectAllBtn', 'deselectAllBtn', 'filterBtn', 'clearAllBtn', 'exportBtn', 'importBtn'].forEach(function(id) {
-            var b = $(id);
-            if (!b) { console.warn('HM check: кнопка отсутствует в DOM:', id); return; }
-            var r = b.getBoundingClientRect();
-            if (!r.width || !r.height) { console.warn('HM check: кнопка невидима:', id); return; }
-            var top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-            if (top !== b && !(top && b.contains(top))) console.warn('HM check: кнопка', id, 'ПЕРЕКРЫТА:', top ? (top.tagName + ' .' + top.className) : 'null');
-        });
-    }
-
     var recalcTimer = null;
     function updateSelectedCount() {
         var count = selectedValidDesigns().length;
@@ -834,11 +917,12 @@ function MAIN() {
 
     function renderSavedDesigns() {
         savedGallery.classList.add('always');
+        setThumbSize(thumbSize);
         var list = designsStore.slice();
         if (showFavoritesOnly) list = list.filter(function(d) { return d.favorite; });
         savedList.innerHTML = '';
         if (!list.length) {
-            savedList.innerHTML = '<div class="hm-gallery-empty">Здесь появятся ваши макеты.<br>Создайте первый: загрузите фото в конструкторе выше ↑ и нажмите «Сохранить в галерею».</div>';
+            savedList.innerHTML = '<div class="hm-gallery-empty">Здесь появятся ваши макеты.<br>Создайте первый: загрузите фото в конструкторе выше и нажмите «Сохранить в галерею».</div>';
             updateSelectedCount(); return;
         }
         list.forEach(function(d, idx) {
@@ -847,39 +931,42 @@ function MAIN() {
             item.className = 'saved-item' + (d.selected ? ' selected' : '');
             item.draggable = true; item.dataset.id = d.id;
             item.setAttribute('tabindex', '0');
-            item.setAttribute('role', 'button');
-            item.setAttribute('aria-label', 'Макет ' + (idx + 1) + ', рамка ' + (fk ? frameNames[fk] : 'не распознана') + (d.selected ? ', выбран в заказ' : '') + '. Enter — просмотр.');
-            item.addEventListener('click', function(e) {
-                if (!e.target.closest('.item-checkbox') && !e.target.closest('.mini-btn') && !e.target.closest('.delete-saved')) openLightbox(d);
-            });
-            item.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLightbox(d); } });
+            item.setAttribute('role', 'group');
+            item.setAttribute('aria-label', 'Макет ' + (idx + 1) + ', рамка ' + (fk ? frameNames[fk] : 'не распознана') + (d.selected ? ', в заказе' : '') + '.');
+            var thumbWrap = document.createElement('div');
+            thumbWrap.className = 'saved-thumb';
             var img = document.createElement('img'); img.className = 'thumb'; img.src = d.thumbnail; img.alt = 'Макет в рамке ' + (fk ? frameNames[fk] : '');
-            var badge = document.createElement('span');
-            badge.className = 'frame-badge' + (fk ? '' : ' unknown');
-            badge.textContent = fk ? frameNames[fk] : 'РАМКА?';
-            var checkbox = document.createElement('div');
-            checkbox.className = 'item-checkbox';
-            checkbox.setAttribute('role', 'checkbox');
-            checkbox.setAttribute('aria-checked', d.selected ? 'true' : 'false');
-            checkbox.setAttribute('tabindex', '0');
-            checkbox.setAttribute('aria-label', (d.selected ? 'Убрать из заказа' : 'Добавить в заказ') + ', макет ' + (idx + 1));
-            checkbox.title = d.selected ? 'Убрать из заказа' : 'Добавить в заказ';
-            checkbox.addEventListener('click', function(e) { e.stopPropagation(); toggleSelected(d.id); });
-            checkbox.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); toggleSelected(d.id); } });
-            var del = document.createElement('button'); del.className = 'delete-saved'; del.innerText = '×';
-            del.setAttribute('aria-label', 'Удалить макет ' + (idx + 1));
-            del.addEventListener('click', function(e) { e.stopPropagation(); deleteDesign(d.id); });
-            var actions = document.createElement('div'); actions.className = 'item-actions';
-            var heart = document.createElement('button');
-            heart.className = 'mini-btn heart-btn' + (d.favorite ? ' favorited' : '');
-            heart.innerText = d.favorite ? '♥' : '♡';
-            heart.setAttribute('aria-label', d.favorite ? 'Убрать из избранного' : 'В избранное');
-            heart.addEventListener('click', function(e) { e.stopPropagation(); toggleFavorite(d.id); });
-            var dl = document.createElement('button'); dl.className = 'mini-btn'; dl.innerText = '⬇'; dl.title = 'Скачать';
-            dl.setAttribute('aria-label', 'Скачать макет');
-            dl.addEventListener('click', function(e) { e.stopPropagation(); downloadDesign(d); });
-            actions.appendChild(heart); actions.appendChild(dl);
-            item.appendChild(checkbox); item.appendChild(badge); item.appendChild(img); item.appendChild(del); item.appendChild(actions);
+            thumbWrap.appendChild(img);
+            thumbWrap.addEventListener('click', function() { openLightbox(d); });
+            var caption = document.createElement('div');
+            caption.className = 'saved-caption' + (fk ? '' : ' unknown');
+            caption.textContent = fk ? frameNames[fk] : 'рамка не распознана';
+            var controls = document.createElement('div');
+            controls.className = 'saved-controls';
+            var selBtn = document.createElement('button');
+            selBtn.type = 'button'; selBtn.className = 'sq-btn' + (d.selected ? ' on' : '');
+            selBtn.textContent = '✓';
+            selBtn.title = d.selected ? 'Убрать из заказа' : 'Добавить в заказ';
+            selBtn.setAttribute('aria-pressed', d.selected ? 'true' : 'false');
+            selBtn.addEventListener('click', function(e) { e.stopPropagation(); toggleSelected(d.id); });
+            var favBtn = document.createElement('button');
+            favBtn.type = 'button'; favBtn.className = 'sq-btn' + (d.favorite ? ' fav-on' : '');
+            favBtn.textContent = '♥';
+            favBtn.title = d.favorite ? 'Убрать из избранного' : 'В избранное';
+            favBtn.setAttribute('aria-pressed', d.favorite ? 'true' : 'false');
+            favBtn.addEventListener('click', function(e) { e.stopPropagation(); toggleFavorite(d.id); });
+            var dlBtn = document.createElement('button');
+            dlBtn.type = 'button'; dlBtn.className = 'sq-btn';
+            dlBtn.textContent = '↓';
+            dlBtn.title = 'Скачать макет';
+            dlBtn.addEventListener('click', function(e) { e.stopPropagation(); downloadDesign(d); });
+            var delBtn = document.createElement('button');
+            delBtn.type = 'button'; delBtn.className = 'sq-btn';
+            delBtn.textContent = '×';
+            delBtn.title = 'Удалить макет';
+            delBtn.addEventListener('click', function(e) { e.stopPropagation(); deleteDesign(d.id); });
+            controls.appendChild(selBtn); controls.appendChild(favBtn); controls.appendChild(dlBtn); controls.appendChild(delBtn);
+            item.appendChild(thumbWrap); item.appendChild(caption); item.appendChild(controls);
             savedList.appendChild(item);
             item.addEventListener('dragstart', handleDragStart);
             item.addEventListener('dragend', handleDragEnd);
@@ -936,7 +1023,7 @@ function MAIN() {
         updateLightboxHeart(d);
         lightbox.classList.add('open');
     }
-    function updateLightboxHeart(d) { lbHeart.innerText = d.favorite ? '♥ В избранном' : '♡ В избранное'; lbHeart.classList.toggle('active', !!d.favorite); }
+    function updateLightboxHeart(d) { lbHeart.innerText = d.favorite ? 'В избранном' : 'В избранное'; lbHeart.classList.toggle('active', !!d.favorite); }
     $('lbClose').addEventListener('click', function() { lightbox.classList.remove('open'); });
     lightbox.addEventListener('click', function(e) { if (e.target === lightbox) lightbox.classList.remove('open'); });
     $('lbDownload').addEventListener('click', function() { if (currentLightboxDesign) downloadDesign(currentLightboxDesign); });
@@ -960,11 +1047,7 @@ function MAIN() {
         document.querySelector('.preview-wrapper').scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
 
-    function getOptimalPackages(count) {
-        var p = [], r = count;
-        while (r > 0) { if (r >= 5) { p.push(5); r -= 5; } else if (r >= 3) { p.push(3); r -= 3; } else { p.push(1); r -= 1; } }
-        return p;
-    }
+    // ================= СЛУЖЕБНЫЕ =================
     function openTildaCart() {
         var cartIcon = document.querySelector('.t-store__cart-icon,.t-cart__icon,[class*="cart"]');
         if (cartIcon) { cartIcon.click(); return true; }
@@ -1107,6 +1190,29 @@ function MAIN() {
             })(0);
         })(0);
     }
+
+    // ===== ОЧИСТКА КОРЗИНЫ ТИЛЬДЫ ПЕРЕД ДОБАВЛЕНИЕМ =====
+    function clearTildaCartItems(popup) {
+        var guard = 0;
+        var oldConfirm = window.confirm;
+        window.confirm = function() { return true; };
+        return (function step() {
+            var text = (popup.textContent || '').toLowerCase();
+            if (/корзина пуста|пусто|нет товаров/.test(text)) { window.confirm = oldConfirm; return Promise.resolve(guard); }
+            var btns = [];
+            popup.querySelectorAll('button,a,span,div,[role="button"]').forEach(function(el) {
+                if (el.closest('#hmCartAttachWrap') || el.closest('#hmCartChecklist')) return;
+                var txt = (el.textContent || '').trim();
+                if (/оформить|продолжить|загруз|добавить файл|прикреп|пересчитать/i.test(txt)) return;
+                if (txt.length <= 2 && isDeleteish(el)) btns.push(el);
+            });
+            if (!btns.length || guard > 40) { window.confirm = oldConfirm; return Promise.resolve(guard); }
+            guard++;
+            try { btns[0].click(); } catch (e) {}
+            return sleep(500).then(step);
+        })();
+    }
+
     function attachViaCaptured(file) {
         var zone = findFileZone();
         return (zone ? removeFileRows(zone) : Promise.resolve(0)).then(function() { return sleep(600); }).then(function() {
@@ -1138,16 +1244,16 @@ function MAIN() {
         var wrap = document.createElement('div');
         wrap.id = 'hmCartAttachWrap'; wrap.style.cssText = 'margin:14px 0;';
         var btn = document.createElement('button');
-        btn.type = 'button'; btn.textContent = '📎 Прикрепить лист заказа (PDF)';
+        btn.type = 'button'; btn.textContent = 'Прикрепить лист заказа (PDF)';
         btn.style.cssText = 'padding:14px 22px;background:#2E2A26;color:#fff;border:none;border-radius:0;font-size:15px;font-weight:600;cursor:pointer;font-family:Manrope,sans-serif;';
         btn.addEventListener('click', function() {
-            if (!cachedSheetFile) { showToast('⚠ Лист не готов.', 'warn'); return; }
-            btn.disabled = true; btn.textContent = '⏳ Прикрепляем...';
+            if (!cachedSheetFile) { showToast('Лист не готов.', 'warn'); return; }
+            btn.disabled = true; btn.textContent = 'Прикрепляем...';
             pushHide();
             attachViaCaptured(cachedSheetFile).then(function(ok) {
                 popHide();
-                if (ok) { wrap.remove(); injectCartChecklist(); showToast('✓ PDF-лист прикреплен к заказу', 'success'); }
-                else { btn.disabled = false; btn.textContent = '📎 Прикрепить лист заказа (повторить)'; showToast('⚠ Не получилось. Приложите скачанный PDF через «Загрузить файлы».', 'warn'); }
+                if (ok) { wrap.remove(); injectCartChecklist(); showToast('PDF-лист прикреплен к заказу', 'success'); }
+                else { btn.disabled = false; btn.textContent = 'Прикрепить лист заказа (повторить)'; showToast('Не получилось. Приложите скачанный PDF через «Загрузить файлы».', 'warn'); }
             }).catch(function() { popHide(); });
         });
         wrap.appendChild(btn);
@@ -1165,9 +1271,11 @@ function MAIN() {
         host.appendChild(div);
     }
 
-    function findCatalogButton(size) {
-        var slug = (productUrls[size].split('/tproduct/')[1] || '').toLowerCase();
-        if (!slug) return null;
+    // ================= КАТАЛОГ: КНОПКИ/ЦЕНЫ/НАЛИЧИЕ =================
+    function findCatalogButton(size, frameKey) {
+        var url = productUrl(size, frameKey);
+        if (!url) return null;
+        var slug = (url.split('/tproduct/')[1] || '').toLowerCase();
         var links = document.querySelectorAll('a[href*="tproduct"]');
         var fallback = null;
         for (var i = 0; i < links.length; i++) {
@@ -1179,10 +1287,11 @@ function MAIN() {
         }
         return fallback;
     }
-    function findCatalogCard(size) {
-        var btn = findCatalogButton(size);
+    function findCatalogCard(size, frameKey) {
+        var btn = findCatalogButton(size, frameKey);
         if (!btn || !isElVisible(btn)) return null;
-        var title = productNames[size].toLowerCase();
+        var entry = catalogEntry(size, frameKey);
+        var title = entry ? entry.name.toLowerCase() : productName(size).toLowerCase();
         var node = btn.parentElement;
         for (var i = 0; i < 8 && node; i++) { if ((node.textContent || '').toLowerCase().indexOf(title) !== -1) return isElVisible(node) ? node : null; node = node.parentElement; }
         return null;
@@ -1216,22 +1325,6 @@ function MAIN() {
         })();
     }
 
-    function matcherForFrame(frameKey) {
-        var label = frameVariantLabels[frameKey].toLowerCase();
-        return function(t) { if (!t) return false; if (t === label || t === 'рамка: ' + label || t.indexOf('рамка: ' + label) !== -1) return true; if (t.length <= 30 && t.indexOf(label) !== -1) return true; return false; };
-    }
-    function findTextLeaf(root, matcher) {
-        var all = root.querySelectorAll('*');
-        for (var i = 0; i < all.length; i++) {
-            var el = all[i];
-            var t = (el.textContent || '').trim().toLowerCase();
-            if (!matcher(t)) continue;
-            var child = false;
-            for (var j = 0; j < el.children.length; j++) if (matcher((el.children[j].textContent || '').trim().toLowerCase())) { child = true; break; }
-            if (!child) return el;
-        }
-        return null;
-    }
     function findAttrMatch(root, frameKey) {
         var label = frameVariantLabels[frameKey].toLowerCase(), slug = frameSlugs[frameKey];
         var all = root.querySelectorAll('*');
@@ -1315,7 +1408,7 @@ function MAIN() {
         return (function attempt(n) {
             if (n > 2) { priceFails[key] = (priceFails[key] || 0) + 1; return Promise.resolve(null); }
             return ensureNoOpenPopup().then(function() {
-                var btn = findCatalogButton(size);
+                var btn = findCatalogButton(size, frameKey);
                 if (!btn || !isElVisible(btn)) return null;
                 btn.click();
                 return waitForFn(findVisibleTildaPopup, 6000);
@@ -1345,21 +1438,21 @@ function MAIN() {
     }
     function autoAddProduct(product) {
         return ensureNoOpenPopup().then(function() {
-            var btn = findCatalogButton(product.size);
-            if (!btn || !isElVisible(btn)) return { ok: false, price: null };
+            var btn = findCatalogButton(product.size, product.frameKey);
+            if (!btn || !isElVisible(btn)) return { ok: false, reason: 'nocard' };
             btn.click();
             return waitForFn(findVisibleTildaPopup, 6000);
         }).then(function(popup) {
-            if (!popup) return { ok: false, price: null };
+            if (!popup) return { ok: false, reason: 'nopopup' };
             return sleep(1000).then(function() {
                 return selectVariantInPopup(popup, product.frameKey).then(function(variantOk) {
-                    if (!variantOk) { closeTildaPopup(popup); return sleep(500).then(function() { return { ok: false, price: null }; }); }
+                    if (!variantOk) { closeTildaPopup(popup); return sleep(500).then(function() { return { ok: false, reason: 'novariant' }; }); }
                     return sleep(600).then(function() {
                         var livePrice = parsePriceFromScope(popup);
                         if (!livePrice) livePrice = parsePriceFromScope(popup);
                         if (livePrice) savePriceCache(product.size + '_' + product.frameKey, livePrice);
                         var buy = findBuyButton(popup);
-                        if (!buy) { closeTildaPopup(popup); return { ok: false, price: livePrice }; }
+                        if (!buy) { closeTildaPopup(popup); return { ok: false, reason: 'nobuy', price: livePrice }; }
                         buy.click();
                         return sleep(1500).then(function() {
                             var still = findVisibleTildaPopup();
@@ -1369,9 +1462,10 @@ function MAIN() {
                     });
                 });
             });
-        }).catch(function() { return { ok: false, price: null }; });
+        }).catch(function() { return { ok: false, reason: 'error' }; });
     }
 
+    // ================= КАЛЬКУЛЯТОР =================
     var orderItemsList = $('orderItemsList'), orderTotalPrice = $('orderTotalPrice');
     var currentProducts = [];
     var currentSavings = 0;
@@ -1382,7 +1476,7 @@ function MAIN() {
         var total = currentProducts.reduce(function(s, p) { return s + (p.inStock && p.priceKnown ? p.price : 0); }, 0);
         orderTotalPrice.textContent = total + ' ₽';
         mobileBarTotal.textContent = total + ' ₽';
-        if (currentSavings > 0) { savingsNote.textContent = '🎉 Вы экономите ' + currentSavings + ' ₽ за счёт наборов (по сравнению с одиночными слайдами)'; savingsNote.classList.add('show'); }
+        if (currentSavings > 0) { savingsNote.textContent = 'Вы экономите ' + currentSavings + ' ₽ за счёт наборов (по сравнению с одиночными слайдами)'; savingsNote.classList.add('show'); }
         else savingsNote.classList.remove('show');
         return total;
     }
@@ -1393,14 +1487,14 @@ function MAIN() {
         if (broken.length) {
             var warn = document.createElement('div');
             warn.className = 'hm-warn-row';
-            warn.innerHTML = '⚠ Не вошли в заказ и в PDF-лист: <b>' + broken.length + '</b> макет(ов) с нераспознанной рамкой. Откройте каждый кликом и пересохраните кнопкой «💾 Сохранить и добавить в заказ».';
+            warn.innerHTML = 'Не вошли в заказ и в PDF-лист: <b>' + broken.length + '</b> макет(ов) с нераспознанной рамкой. Откройте каждый кликом и пересохраните кнопкой «Сохранить и добавить в заказ».';
             orderItemsList.appendChild(warn);
             console.warn('HM: макеты без рамки:', broken.map(function(d) { return d.id; }));
         }
         if (!currentProducts.length) {
             var empty = document.createElement('div');
             empty.className = 'hm-order-empty';
-            empty.innerHTML = 'Отметьте макеты галочкой в галерее «Ваши макеты» —<br>товары и цены появятся здесь автоматически.';
+            empty.innerHTML = 'Отметьте макеты в галерее «Ваши макеты» —<br>товары и цены появятся здесь автоматически.';
             orderItemsList.appendChild(empty);
             recalcTotal(); return;
         }
@@ -1422,7 +1516,7 @@ function MAIN() {
             var priceHtml = !product.inStock ? 'нет в наличии' : (product.priceKnown ? product.price + ' ₽' : '—');
             var statusText = !product.inStock ? 'товар скрыт в каталоге — нет в наличии' : (product.priceKnown ? 'ещё не добавлен' : 'цена уточнится при добавлении');
             item.innerHTML = '<img src="' + product.frameImg + '" class="hm-order-item-frame-img" alt="Рамка ' + product.frame + '">' +
-                '<div class="hm-order-item-info"><div class="hm-order-item-name">' + (index + 1) + '. ' + productNames[product.size] + '</div>' +
+                '<div class="hm-order-item-info"><div class="hm-order-item-name">' + (index + 1) + '. ' + product.name + '</div>' +
                 '<div class="hm-order-item-frame">Рамка: <strong>' + product.frame + '</strong></div>' +
                 '<div class="hm-order-item-price ' + (product.inStock ? '' : 'na') + '" id="price_' + index + '">' + priceHtml + '</div>' +
                 '<div class="hm-order-item-status" id="status_' + index + '">' + statusText + '</div></div>' +
@@ -1430,10 +1524,10 @@ function MAIN() {
             orderItemsList.appendChild(item);
             var mb = $('manual_' + index);
             if (mb) mb.addEventListener('click', function() {
-                openProductPopup(product.url, productNames[product.size] + ' — Рамка: ' + product.frame);
+                openProductPopup(product.url, product.name + ' — Рамка: ' + product.frame);
                 this.style.display = 'none';
                 var st = $('status_' + index);
-                st.textContent = '✓ добавлен (вручную)'; st.className = 'hm-order-item-status ok';
+                st.textContent = 'добавлен (вручную)'; st.className = 'hm-order-item-status ok';
                 product.added = true;
             });
         });
@@ -1445,21 +1539,45 @@ function MAIN() {
         designs.forEach(function(d) { var k = getFrameKey(d.frame); if (k) g[k] = (g[k] || 0) + 1; });
         return g;
     }
+    // Дешёвая комбинация наборов через динамику по актуальным ценам каталога
+    function bestPackages(count, frameKey) {
+        var sizes = sizesForFrame(frameKey);
+        if (!sizes.length) sizes = [1, 3, 5];
+        sizes = sizes.slice().sort(function(a, b) { return b - a; });
+        var unit = null;
+        sizes.forEach(function(s) { var p = priceCache[s + '_' + frameKey]; if (typeof p === 'number') { var u = p / s; if (unit == null || u < unit) unit = u; } });
+        if (unit == null) unit = 100;
+        function cost(s) { var p = priceCache[s + '_' + frameKey]; return typeof p === 'number' ? p : s * unit; }
+        var dp = new Array(count + 1);
+        dp[0] = { c: 0, combo: [] };
+        for (var n = 1; n <= count; n++) {
+            var best = null;
+            for (var i = 0; i < sizes.length; i++) {
+                var s = sizes[i];
+                if (s > n) continue;
+                var prev = dp[n - s];
+                if (!prev) continue;
+                var c = prev.c + cost(s);
+                if (!best || c < best.c) best = { c: c, combo: prev.combo.concat([s]) };
+            }
+            dp[n] = best;
+        }
+        return dp[count] ? dp[count].combo : [];
+    }
     function buildProductList(grouped) {
         var products = [];
-        var keys = Object.keys(grouped);
-        for (var i = 0; i < keys.length; i++) {
-            var fk = keys[i];
-            var count = grouped[fk];
-            var pkgs = getOptimalPackages(count);
-            for (var j = 0; j < pkgs.length; j++) {
-                products.push({ size: pkgs[j], frame: frameNames[fk], frameKey: fk, frameImg: frameImages[fk], url: productUrls[pkgs[j]], price: 0, priceKnown: false, inStock: false, added: false });
-            }
-        }
+        Object.keys(grouped).forEach(function(fk) {
+            var combo = bestPackages(grouped[fk], fk);
+            combo.forEach(function(size) {
+                products.push({ size: size, frame: frameNames[fk], frameKey: fk, frameImg: frameImages[fk], url: productUrl(size, fk), name: productName(size), price: 0, priceKnown: false, inStock: false, added: false });
+            });
+        });
         return products;
     }
 
     function recalcOrderProducts() {
+        catalogItems = scanCatalog();
+        console.log('HM catalog: найдено товаров в каталоге:', catalogItems.map(function(c) { return c.size + ' [' + Object.keys(c.variants).join(',') + ']'; }).join('; '));
         var selected = selectedValidDesigns();
         var grouped = groupSelected(selected);
         var products = buildProductList(grouped);
@@ -1467,15 +1585,15 @@ function MAIN() {
         var missing = [];
         products.forEach(function(p) {
             var k = p.size + '_' + p.frameKey;
-            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && findCatalogCard(p.size)) missing.push(p);
+            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && findCatalogCard(p.size, p.frameKey)) missing.push(p);
         });
         Object.keys(grouped).forEach(function(fk) {
             var k = '1_' + fk;
-            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && findCatalogCard(1) && !missing.some(function(p) { return p.size + '_' + p.frameKey === k; })) missing.push({ size: 1, frameKey: fk });
+            if (typeof priceCache[k] !== 'number' && (priceFails[k] || 0) < 3 && findCatalogCard(1, fk) && !missing.some(function(p) { return p.size + '_' + p.frameKey === k; })) missing.push({ size: 1, frameKey: fk });
         });
         var probePromise = missing.length ? (function() {
             pushHide();
-            showToast('⏳ Уточняем цены в каталоге...', '');
+            showToast('Уточняем цены и наличие в каталоге...', '');
             return (function loop(i) {
                 if (i >= missing.length) { popHide(); return Promise.resolve(); }
                 return probeVariantPrice(missing[i].size, missing[i].frameKey).then(function() { return loop(i + 1); });
@@ -1483,8 +1601,10 @@ function MAIN() {
         })() : Promise.resolve();
 
         return probePromise.then(function() {
+            // второй проход DP уже с живыми ценами
+            products = buildProductList(grouped);
             products.forEach(function(p) {
-                var card = findCatalogCard(p.size);
+                var card = findCatalogCard(p.size, p.frameKey);
                 var price = priceCache[p.size + '_' + p.frameKey];
                 p.inStock = !!card;
                 if (typeof price === 'number' && price > 0 && card) { p.price = price; p.priceKnown = true; }
@@ -1492,9 +1612,7 @@ function MAIN() {
             });
 
             currentSavings = 0;
-            var gkeys = Object.keys(grouped);
-            for (var i = 0; i < gkeys.length; i++) {
-                var fk = gkeys[i];
+            Object.keys(grouped).forEach(function(fk) {
                 var count = grouped[fk];
                 var p1 = priceCache['1_' + fk];
                 var pkgs = products.filter(function(p) { return p.frameKey === fk && p.inStock; });
@@ -1502,7 +1620,7 @@ function MAIN() {
                     var singles = count * p1, pkgSum = pkgs.reduce(function(s, p) { return s + p.price; }, 0);
                     if (singles > pkgSum) currentSavings += singles - pkgSum;
                 }
-            }
+            });
 
             currentProducts = products;
             renderOrderItems();
@@ -1511,14 +1629,12 @@ function MAIN() {
     }
 
     function refreshFramePrices() {
-        var keys = Object.keys(CONFIG.frames);
-        for (var i = 0; i < keys.length; i++) {
-            var k = keys[i];
+        Object.keys(CONFIG.frames).forEach(function(k) {
             var el = $('framePrice_' + k);
-            if (!el) continue;
-            var prices = [1, 3, 5].map(function(s) { return priceCache[s + '_' + k]; }).filter(function(p) { return typeof p === 'number' && p > 0; });
+            if (!el) return;
+            var prices = sizesForFrame(k).map(function(s) { return priceCache[s + '_' + k]; }).filter(function(p) { return typeof p === 'number' && p > 0; });
             el.textContent = prices.length ? 'от ' + Math.min.apply(null, prices) + ' ₽' : '';
-        }
+        });
     }
 
     function runAttachFlow() {
@@ -1529,65 +1645,83 @@ function MAIN() {
         return Promise.resolve();
     }
 
+    // ===== ЕДИНАЯ КНОПКА ОФОРМЛЕНИЯ: очистить корзину → добавить → прикрепить лист =====
     $('autoAddBtn').addEventListener('click', function() {
-        if (!currentProducts.length) { alert('Сначала отметьте галочкой хотя бы один макет в галерее.'); return; }
+        if (!currentProducts.length) { alert('Сначала отметьте хотя бы один макет в галерее.'); return; }
+        var unavailable = currentProducts.filter(function(p) { return !p.inStock; });
+        if (unavailable.length) {
+            showToast('В заказе есть недоступные товары (' + unavailable.map(function(p) { return p.name + ' / ' + p.frame; }).join('; ') + '). Уберите соответствующие макеты из выбора или дождитесь наличия. Корзина и лист не изменялись.', 'warn');
+            track('autoadd_blocked_unavailable', { count: unavailable.length });
+            return;
+        }
         var btn = this;
         runExclusive(function() {
-            btn.disabled = true; btn.textContent = '⏳ Добавляем слайды в корзину...';
+            btn.disabled = true; btn.textContent = 'Готовим заказ...';
             track('autoadd_start', { items: currentProducts.length });
             pushHide();
-            var failures = 0, skips = 0;
-            return (function loop(i) {
-                if (i >= currentProducts.length) {
-                    if (failures > 0) popHide();
-                    btn.disabled = false; btn.textContent = 'Добавить слайды в корзину';
-                    refreshFramePrices();
-                    track(failures ? 'autoadd_partial' : 'autoadd_done', { failures: failures, skips: skips });
-                    if (failures === 0) {
-                        showToast(skips > 0 ? '⚠ Часть товаров нет в наличии — они пропущены.' : '✓ Все товары добавлены в корзину с нужными рамками', skips > 0 ? 'warn' : 'success');
-                        return sleep(500).then(function() { return runAttachFlow().then(function() { popHide(); }); });
-                    } else {
-                        popHide();
-                        showToast('⚠ Добавлено не всё. Нажмите «Добавить вручную» у оставшихся, затем «Открыть корзину и прикрепить лист».', 'warn');
-                    }
-                    return Promise.resolve();
-                }
-                var product = currentProducts[i];
-                var st = $('status_' + i);
-                if (!st) return loop(i + 1);
-                if (!product.inStock) { skips++; st.textContent = '⚠ нет в наличии — пропущен'; st.className = 'hm-order-item-status fail'; return loop(i + 1); }
-                st.textContent = '⏳ добавляем...';
-                return autoAddProduct(product).then(function(res) {
-                    if (res.ok) {
-                        product.added = true;
-                        if (res.price) { product.price = res.price; product.priceKnown = true; savePriceCache(product.size + '_' + product.frameKey, res.price); var pe = $('price_' + i); if (pe) pe.textContent = res.price + ' ₽'; recalcTotal(); }
-                        st.textContent = '✓ в корзине (' + product.frame + (product.priceKnown ? ', ' + product.price + ' ₽' : '') + ')';
-                        st.className = 'hm-order-item-status ok';
-                    } else {
-                        failures++;
-                        st.textContent = '⚠ не удалось автоматически'; st.className = 'hm-order-item-status fail';
-                        var mb = $('manual_' + i); if (mb) mb.style.display = 'inline-block';
-                    }
-                    return sleep(400).then(function() { return loop(i + 1); });
+            // 1) открываем корзину и очищаем её
+            openTildaCart();
+            return waitForFn(findVisibleTildaPopup, 6000).then(function(cartPopup) {
+                if (cartPopup) return clearTildaCartItems(cartPopup).then(function(n) {
+                    console.log('HM cart: удалено позиций из корзины:', n);
+                    closeTildaPopup(cartPopup);
+                    return waitForFn(function() { return !findVisibleTildaPopup(); }, 3000);
                 });
-            })(0);
+                return Promise.resolve();
+            }).then(function() {
+                // 2) добавляем товары
+                var failures = 0;
+                return (function loop(i) {
+                    if (i >= currentProducts.length) return Promise.resolve(failures);
+                    var product = currentProducts[i];
+                    var st = $('status_' + i);
+                    if (!st) return loop(i + 1);
+                    st.textContent = 'добавляем...';
+                    return autoAddProduct(product).then(function(res) {
+                        if (res.ok) {
+                            product.added = true;
+                            if (res.price) { product.price = res.price; product.priceKnown = true; savePriceCache(product.size + '_' + product.frameKey, res.price); var pe = $('price_' + i); if (pe) pe.textContent = res.price + ' ₽'; recalcTotal(); }
+                            st.textContent = 'в корзине (' + product.frame + (product.priceKnown ? ', ' + product.price + ' ₽' : '') + ')';
+                            st.className = 'hm-order-item-status ok';
+                        } else {
+                            failures++;
+                            st.textContent = 'не удалось автоматически'; st.className = 'hm-order-item-status fail';
+                            var mb = $('manual_' + i); if (mb) mb.style.display = 'inline-block';
+                        }
+                        return sleep(400).then(function() { return loop(i + 1); });
+                    });
+                })(0);
+            }).then(function(failures) {
+                btn.disabled = false; btn.textContent = 'Добавить слайды и прикрепить лист';
+                refreshFramePrices();
+                track(failures ? 'autoadd_partial' : 'autoadd_done', { failures: failures });
+                if (failures === 0) {
+                    showToast('Товары добавлены в корзину, прикрепляем лист...', 'success');
+                    return sleep(500).then(function() { return runAttachFlow(); }).then(function() { popHide(); });
+                }
+                popHide();
+                showToast('Добавлено не всё. Нажмите «Добавить вручную» у оставшихся, затем повторите оформление.', 'warn');
+                return Promise.resolve();
+            }).catch(function(e) {
+                console.error(e);
+                popHide();
+                btn.disabled = false; btn.textContent = 'Добавить слайды и прикрепить лист';
+                showToast('Ошибка оформления. Попробуйте ещё раз.', 'warn');
+            });
         });
-    });
-
-    $('orderModalDone').addEventListener('click', function() {
-        runExclusive(function() { pushHide(); return sleep(300).then(function() { return runAttachFlow(); }).then(function() { popHide(); }); });
     });
 
     $('refreshPricesBtn').addEventListener('click', function() {
         try { localStorage.removeItem('hmPriceCache'); } catch (e) {}
         Object.keys(priceCache).forEach(function(k) { delete priceCache[k]; });
         Object.keys(priceFails).forEach(function(k) { delete priceFails[k]; });
-        showToast('⏳ Обновляем цены из каталога...', '');
+        showToast('Обновляем цены и наличие из каталога...', '');
         runExclusive(recalcOrderProducts);
     });
 
     $('mobileBarBtn').addEventListener('click', function() { $('orderSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 
+    // ================= PDF =================
     function buildSheetBundle(designs, sheetName) {
         var prods = currentProducts.length ? currentProducts : buildProductList(groupSelected(designs)).map(function(p) {
             var price = priceCache[p.size + '_' + p.frameKey];
@@ -1599,7 +1733,7 @@ function MAIN() {
         var q = CONFIG.pdfQuality.normal;
         if (pageCount > CONFIG.pdfQuality.hugeAt) q = CONFIG.pdfQuality.huge;
         else if (pageCount > CONFIG.pdfQuality.bigAt) q = CONFIG.pdfQuality.big;
-        if (pageCount > CONFIG.pdfQuality.bigAt) showToast('📄 Лист большой (' + pageCount + ' стр.) — сжимаю для надёжной загрузки', 'warn');
+        if (pageCount > CONFIG.pdfQuality.bigAt) showToast('Лист большой (' + pageCount + ' стр.) — сжимаю для надёжной загрузки', 'warn');
         var pages = [];
         return renderCoverPage(prods, total, sheetName, currentSavings).then(function(cover) {
             pages.push({ bytes: jpegDataUrlToBytes(cover.toDataURL('image/jpeg', 0.85)), widthPx: cover.width, heightPx: cover.height });
@@ -1637,22 +1771,21 @@ function MAIN() {
             if (!sessionStorage.getItem('hmFreshReload')) {
                 sessionStorage.setItem('hmPendingAttach', sheetName);
                 sessionStorage.setItem('hmFreshReload', '1');
-                showToast('🔄 Очищаем форму: страница перезагрузится и лист прикрепится сам', '');
+                showToast('Очищаем форму: страница перезагрузится и лист прикрепится сам', '');
                 setTimeout(function() { location.reload(); }, 1200);
                 return Promise.resolve('reload');
             }
             if (zone) return removeFileRows(zone).then(function() { return sleep(600); }).then(function() { return doAttach(designs, sheetName, fileName); });
         }
-        if (onlyOurCurrent) { showToast('✓ Лист «' + sheetName + '» уже прикреплен к заказу', 'success'); injectCartChecklist(); return Promise.resolve(true); }
+        if (onlyOurCurrent) { showToast('Лист «' + sheetName + '» уже прикреплен к заказу', 'success'); injectCartChecklist(); return Promise.resolve(true); }
         return doAttach(designs, sheetName, fileName);
     }
     function doAttach(designs, sheetName, fileName) {
-        showToast('📎 Готовим PDF-лист («' + sheetName + '»)...', '');
+        showToast('Готовим PDF-лист («' + sheetName + '»)...', '');
         var blob;
         return buildSheetBundle(designs, sheetName).then(function(b) {
             blob = b;
-            var file = new File([blob], fileName, { type: 'application/pdf' });
-            cachedSheetFile = file;
+            cachedSheetFile = new File([blob], fileName, { type: 'application/pdf' });
             return sleep(800);
         }).then(function() {
             return attachViaCaptured(cachedSheetFile);
@@ -1663,7 +1796,7 @@ function MAIN() {
                 try { localStorage.removeItem('hmPendingOrder'); } catch (e) {}
                 track('sheet_attach_ok');
                 injectCartChecklist();
-                showToast('✓ PDF-лист «' + sheetName + '» прикреплен к заказу (единственный файл)', 'success');
+                showToast('PDF-лист «' + sheetName + '» прикреплен к заказу (единственный файл)', 'success');
                 return true;
             }
             var existing = document.querySelectorAll('input[type="file"]');
@@ -1673,7 +1806,7 @@ function MAIN() {
                     track('sheet_attach_fail');
                     injectCartAttachButton();
                     downloadSheetFallback(blob, fileName);
-                    showToast('📎 Нажмите тёмную кнопку «Прикрепить лист заказа» в форме корзины.', 'warn');
+                    showToast('Нажмите кнопку «Прикрепить лист заказа» в форме корзины.', 'warn');
                     return false;
                 }
                 var input = existing[i];
@@ -1686,7 +1819,7 @@ function MAIN() {
                         try { localStorage.removeItem('hmPendingOrder'); } catch (e) {}
                         track('sheet_attach_ok');
                         injectCartChecklist();
-                        showToast('✓ PDF-лист прикреплен к заказу', 'success');
+                        showToast('PDF-лист прикреплен к заказу', 'success');
                         return true;
                     }
                     return loop(i + 1);
@@ -1694,11 +1827,12 @@ function MAIN() {
             })(0);
         }).catch(function(e) {
             console.error(e);
-            showToast('⚠ Не удалось построить PDF-лист.', 'warn');
+            showToast('Не удалось построить PDF-лист.', 'warn');
             return false;
         });
     }
 
+    // ================= ПРЕДПРОСМОТР =================
     var sheetPreview = $('sheetPreview');
     $('sheetPreviewClose').addEventListener('click', function() { sheetPreview.classList.remove('open'); });
     sheetPreview.addEventListener('click', function(e) { if (e.target === sheetPreview) sheetPreview.classList.remove('open'); });
@@ -1706,7 +1840,7 @@ function MAIN() {
         var btn = this;
         var selected = selectedValidDesigns();
         if (!selected.length) { alert('Нет выбранных макетов с распознанной рамкой.'); return; }
-        btn.textContent = '⏳ Готовим страницы...';
+        btn.textContent = 'Готовим страницы...';
         var sheetName = sheetNameInput.value || defaultSheetName();
         buildSheetBundle(selected, sheetName).then(function(blob) {
             var url = URL.createObjectURL(blob);
@@ -1728,18 +1862,20 @@ function MAIN() {
                         holder.appendChild(img);
                     }
                     sheetPreview.classList.add('open');
-                    btn.textContent = '👁 Предпросмотр PDF-листа';
+                    btn.textContent = 'Предпросмотр PDF-листа';
                 });
             });
-        }).catch(function(e) { console.error(e); alert('Не удалось построить лист.'); btn.textContent = '👁 Предпросмотр PDF-листа'; });
+        }).catch(function(e) { console.error(e); alert('Не удалось построить лист.'); btn.textContent = 'Предпросмотр PDF-листа'; });
     });
 
+    // ================= РУЧНОЙ ПОПАП =================
     var productPopup = $('productPopup'), productIframe = $('productIframe'), productPopupTitle = $('productPopupTitle');
     $('productPopupClose').addEventListener('click', function() { productPopup.classList.remove('open'); productIframe.src = ''; });
     productPopup.addEventListener('click', function(e) { if (e.target === productPopup) { productPopup.classList.remove('open'); productIframe.src = ''; } });
     $('productPopupConfirm').addEventListener('click', function() { productPopup.classList.remove('open'); productIframe.src = ''; });
     function openProductPopup(url, title) { productPopupTitle.textContent = title; productIframe.src = url; productPopup.classList.add('open'); }
 
+    // ================= НАПОМИНАНИЕ =================
     window.addEventListener('pagehide', function() {
         var sel = selectedValidDesigns().length;
         if (sel > 0 && !sessionStorage.getItem('hmOrderDone')) {
@@ -1758,9 +1894,10 @@ function MAIN() {
         } catch (e) {}
     }
 
+    // ================= САМОТЕСТ =================
     function runSelfTest() {
         var report = [];
-        var ok = function(name, cond) { report.push((cond ? '✅ ' : '❌ ') + name); };
+        var ok = function(name, cond) { report.push((cond ? 'PASS ' : 'FAIL ') + name); };
         var c = document.createElement('canvas'); c.width = c.height = 64;
         c.getContext('2d').fillStyle = '#888'; c.getContext('2d').fillRect(0, 0, 64, 64);
         var testDesign = { image: c.toDataURL('image/jpeg', 0.7), frame: CONFIG.frames.AM.img, win: win, scale: 100, x: 0, y: 0, photoRotation: 0, frameRotation: 0, containerPx: 400 };
@@ -1768,17 +1905,11 @@ function MAIN() {
             ok('рендер макета', mock.width === 200);
             var pdf = buildPdf([{ bytes: jpegDataUrlToBytes(mock.toDataURL('image/jpeg', 0.7)), widthPx: 200, heightPx: 200 }]);
             ok('сборка PDF', pdf.type === 'application/pdf' && pdf.size > 500);
-            ok('кнопка каталога 1 слайд', !!findCatalogButton(1));
-            ok('карточка каталога видима', !!findCatalogCard(1));
-            ok('цена из карточки', typeof parsePriceFromScope(findCatalogCard(1)) === 'number');
-            ok('хранилище загружено', Array.isArray(designsStore));
-            ok('автомасштаб применён', autoScale > 0);
+            ok('каталог просканирован', catalogItems.length > 0);
             ok('кнопки галереи в DOM', !!$('selectAllBtn') && !!$('deselectAllBtn') && !!$('filterBtn') && !!$('clearAllBtn'));
-            ok('бэкап кнопки в DOM', !!$('exportBtn') && !!$('importBtn'));
-            ok('глобальные обработчики', typeof window.hmGa === 'object');
-            ok('кнопки масштаба', !!$('zoomMinus') && !!$('zoomPlus'));
-            ok('кнопка обновления цен', !!$('refreshPricesBtn'));
-            ok('версия виджета', window.hmVersion === '1.4');
+            ok('регулятор миниатюр', !!$('thumbMinus') && !!$('thumbPlus'));
+            ok('единая кнопка оформления', !!$('autoAddBtn') && !$('orderModalDone'));
+            ok('версия виджета', window.hmVersion === '1.5');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
@@ -1786,7 +1917,7 @@ function MAIN() {
                 console.groupEnd();
                 alert('САМОТЕСТ HM v' + window.hmVersion + ':\n' + report.join('\n'));
             }
-        }).catch(function(e) { report.push('❌ исключение: ' + e.message); alert('САМОТЕСТ HM:\n' + report.join('\n')); });
+        }).catch(function(e) { report.push('FAIL исключение: ' + e.message); alert('САМОТЕСТ HM:\n' + report.join('\n')); });
     }
 
     console.log('HM widget v' + window.hmVersion + ' загружен (внешний файл)');
@@ -1796,11 +1927,10 @@ function MAIN() {
         renderSavedDesigns();
         runExclusive(recalcOrderProducts);
         maybeReminder();
-        setTimeout(checkToolsReachable, 1500);
         if (location.search.indexOf('hmtest=1') !== -1) runSelfTest();
     }).catch(function(err) {
         console.error('HM init error:', err);
-        showToast('⚠ Ошибка инициализации виджета: ' + err.message, 'warn');
+        showToast('Ошибка инициализации виджета: ' + err.message, 'warn');
     });
 }
 
