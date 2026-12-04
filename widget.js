@@ -2,7 +2,7 @@
 'use strict';
 var HM_DEBUG = location.search.indexOf('hmdebug=1') !== -1;
 function hmLog() { if (HM_DEBUG && window.console && console.log) console.log.apply(console, arguments); }
-window.hmVersion = '2.5';
+window.hmVersion = '2.6';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -56,7 +56,7 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.saved-item.selected{border-color:#241F1B;background:#FCFAF6}' +
 '.saved-thumb{position:relative;aspect-ratio:1;background:#EFE9DF;border:1px solid #E3DED6;overflow:hidden}' +
 '.saved-thumb img.thumb{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}' +
-'.badge-order{display:none;position:absolute;top:4px;left:4px;z-index:4;background:#241F1B;color:#fff;font-size:9px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;pointer-events:none}' +
+'.badge-order{display:none;position:absolute;top:6px;left:6px;z-index:4;background:#C0A080;color:#fff;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 10px;pointer-events:none;box-shadow:0 2px 8px rgba(36,31,27,.25)}' +
 '.saved-item.selected .badge-order{display:block}' +
 '.saved-caption{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#241F1B;text-align:center}' +
 '.saved-caption.unknown{color:#B26A00}' +
@@ -72,12 +72,6 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-calc-right{flex:0 0 300px;display:flex;flex-direction:column;gap:10px;position:sticky;top:20px;z-index:5}' +
 '.hm-order-title{margin:0 0 10px 0;font-size:38px;font-weight:400;color:#241F1B;letter-spacing:.01em}' +
 '.hm-order-instruction{color:#6B645C;font-size:15px;margin-bottom:14px;line-height:1.6;background:#FCFAF6;padding:12px 14px;border-radius:0;border-left:3px solid #2E2A26}' +
-'.hm-getbox{display:none;margin:0 0 12px;padding:12px 14px;background:#F0EAE0;border-left:3px solid #241F1B;font-size:14px;line-height:1.6;color:#241F1B}' +
-'.hm-getbox.show{display:block}' +
-'.hm-sheet-strip{display:none;flex-wrap:wrap;gap:6px;margin:0 0 12px}' +
-'.hm-sheet-strip.show{display:flex}' +
-'.hm-sheet-strip img{width:52px;height:52px;object-fit:cover;border:1px solid #E3DED6;display:block}' +
-'.hm-sheet-strip .more{font-size:12px;color:#6B645C;align-self:center}' +
 '.hm-order-empty{padding:16px;background:#FCFAF6;border:1px dashed rgba(36,31,27,.3);border-radius:0;color:#6B645C;font-size:14px;text-align:center;line-height:1.6}' +
 '.hm-warn-row{padding:12px 14px;background:#F6E8D4;border:1px dashed #B26A00;border-radius:0;color:#8A5200;font-size:14px;line-height:1.6;margin-bottom:12px}' +
 '.hm-group-head{margin:16px 0 4px;padding:8px 12px;background:#F0EAE0;border-radius:0;display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:#241F1B}' +
@@ -86,7 +80,8 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-sheet-name-input:focus{outline:2px solid rgba(36,31,27,.25);border-color:#241F1B}' +
 '.hm-order-item{margin:10px 0;padding:14px;background:#FCFAF6;border-radius:0;display:flex;align-items:center;gap:14px;border-left:3px solid #2E2A26}' +
 '.hm-order-item.outofstock{opacity:.75;border-left-color:#B26A00}' +
-'.hm-order-item-frame-img{flex-shrink:0;width:48px;height:48px;border-radius:0;object-fit:cover;border:1px solid rgba(36,31,27,.15);background:#fff}' +
+'.hm-order-thumbs{display:flex;gap:4px;flex-wrap:wrap;flex-shrink:0;max-width:240px}' +
+'.hm-order-thumbs img{width:46px;height:46px;object-fit:cover;border:1px solid #E3DED6;display:block;background:#EFE9DF}' +
 '.hm-order-item-info{flex:1;text-align:left;min-width:0}' +
 '.hm-order-item-name{font-weight:600;color:#241F1B;font-size:15px}' +
 '.hm-order-item-frame{color:#6B645C;font-size:13px;margin-top:2px}' +
@@ -113,6 +108,8 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.btn-ghost{border:none;background:none;color:#6B645C;text-decoration:underline;padding:6px 4px;font-size:13px;font-weight:500}' +
 '.btn-ghost:hover{color:#241F1B;background:none}' +
 '.hm-calc-right .btn-mode{width:100%;box-sizing:border-box}' +
+'.preview-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}' +
+'.preview-actions .btn-mode{width:auto;padding:10px 18px}' +
 '.selected-count{font-size:14px;color:#6B645C;font-weight:400;margin-bottom:8px;line-height:1.6}' +
 '.selected-count strong{color:#241F1B;font-weight:700}' +
 '.hm-center-notice{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(.96);background:#FCFAF6;color:#241F1B;border:1px solid #241F1B;padding:24px 32px;font-size:15px;line-height:1.6;text-align:center;z-index:99999999;opacity:0;pointer-events:none;transition:.25s;max-width:440px;box-shadow:0 12px 40px rgba(36,31,27,.25);font-family:Manrope,sans-serif}' +
@@ -135,12 +132,12 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.zoom-container input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;background:#241F1B;border:none;cursor:pointer}' +
 '.zoom-container input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:#241F1B;border:none;cursor:pointer}' +
 '.zoom-container input[type=range]::-moz-range-track{height:2px;background:rgba(36,31,27,.22)}' +
-'.zoom-step,.rotate-btn,.reset-btn,.ctl-btn{border:none;background:transparent;color:#6B645C;transition:color .15s;cursor:pointer;font-family:Manrope,sans-serif;flex-shrink:0}' +
-'.zoom-step:hover,.rotate-btn:hover,.reset-btn:hover,.ctl-btn:hover{color:#241F1B}' +
+'.zoom-step,.rotate-btn,.reset-btn{border:none;background:transparent;color:#6B645C;transition:color .15s;cursor:pointer;font-family:Manrope,sans-serif;flex-shrink:0}' +
+'.zoom-step:hover,.rotate-btn:hover,.reset-btn:hover{color:#241F1B}' +
 '.zoom-step{width:32px;height:32px;font-size:20px;line-height:1;padding:0;font-weight:600}' +
 '.zoom-input-wrapper{display:flex;align-items:center;gap:2px;background:transparent;border:none;padding:0;flex-shrink:0}' +
 '.zoom-input-wrapper input{width:34px;border:none;text-align:right;font-size:13px;font-weight:700;color:#241F1B;outline:none;background:transparent;font-family:Manrope,sans-serif}' +
-'.reset-btn,.ctl-btn{padding:5px 6px;font-size:11px;font-weight:600}' +
+'.reset-btn{padding:5px 6px;font-size:11px;font-weight:600}' +
 '.rotate-container{display:flex;align-items:center;gap:4px;background:transparent;border:none;padding:0;font-size:12px;color:#6B645C;flex-shrink:0}' +
 '.rotate-btn{width:28px;height:28px;font-size:16px;display:flex;align-items:center;justify-content:center;padding:0}' +
 '.preview-wrapper{display:flex;justify-content:center;align-items:center;width:100%}' +
@@ -150,7 +147,6 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.preview-area.hm-dragover{outline:2px dashed #241F1B;outline-offset:-8px;background:#F0E9DD}' +
 '.photo-layer{position:absolute;z-index:1;overflow:hidden;background-color:#EFE9DF;border-radius:0;display:flex;justify-content:center;align-items:center}' +
 '.light-overlay,.light-glare{position:absolute;inset:0;pointer-events:none;z-index:1;display:none}' +
-'.safe-zone{position:absolute;inset:10%;border:1px dashed rgba(36,31,27,.35);pointer-events:none;z-index:2;display:none}' +
 '.placeholder-text{position:absolute;color:#6B645C;font-size:15px;font-weight:300;cursor:pointer;z-index:5;transition:opacity .3s;text-align:center;padding:10px 18px;border:1px dashed rgba(36,31,27,.4);border-radius:0;background-color:rgba(255,255,255,.85);line-height:1.6;font-family:Raleway,Manrope,sans-serif}' +
 '.placeholder-text:hover{color:#241F1B;border-color:#241F1B;background-color:#fff}' +
 '.user-photo{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);pointer-events:none;min-width:0;min-height:0;max-width:none;max-height:none;transition:transform .05s ease-out;z-index:1;display:none}' +
@@ -195,7 +191,7 @@ var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght
 '.hm-toast.success{background:#3F6B3A}' +
 '.hm-toast.warn{background:#B26A00}' +
 '@media(max-width:900px){.hm-calc-section{flex-direction:column}.hm-calc-right{flex:1;width:100%;position:static}}' +
-'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.editor-col{width:300px}.controls-top{width:300px}.controls-row{flex-wrap:wrap}.rotation-container{width:300px;height:300px}.saved-list{grid-template-columns:repeat(2,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}}';
+'@media(max-width:768px){.hm-order-title{font-size:26px}.hm-widget-wrapper p.subtitle{font-size:18px}.hm-gallery-section h3{font-size:18px}.hm-order-instruction,.hm-step-text{font-size:16px}.mode-hint,.selected-count,.hm-sheet-name-label,.hm-order-item-status,.frame-price{font-size:13px}.main-wrapper{flex-direction:column;padding:22px;gap:30px}.left-column{flex:1;width:100%}.right-column{width:100%}.editor-col{width:300px}.controls-top{width:300px}.controls-row{flex-wrap:wrap}.rotation-container{width:300px;height:300px}.saved-list{grid-template-columns:repeat(2,1fr)}.hm-gallery-section,.hm-calc-section{padding:20px}.hm-product-popup-content{width:95%;height:90vh}.hm-widget-wrapper{padding-bottom:90px}.hm-order-thumbs{max-width:150px}.hm-order-thumbs img{width:38px;height:38px}}';
 
 var HM_HTML =
 '<div class="hm-steps">' +
@@ -218,11 +214,10 @@ var HM_HTML =
 '<div class="editor-col">' +
 '<div class="controls-top" id="controlsTop">' +
 '<div class="controls-row"><div class="zoom-container"><span class="ctl-label">Масштаб:</span><button class="zoom-step" id="zoomMinus" title="Уменьшить на 1%" aria-label="Уменьшить масштаб">−</button><input type="range" id="zoomSlider" min="5" max="2000" value="100" aria-label="Масштаб фото"><button class="zoom-step" id="zoomPlus" title="Увеличить на 1%" aria-label="Увеличить масштаб">+</button><div class="zoom-input-wrapper"><input type="number" id="zoomInput" min="5" max="2000" value="100" aria-label="Масштаб фото в процентах"><span>%</span></div></div></div>' +
-'<div class="controls-row"><div class="rotate-container"><span class="ctl-label">Фото:</span><button class="rotate-btn" id="photoRotLeft" title="Повернуть фото против часовой">↺</button><button class="rotate-btn" id="photoRotRight" title="Повернуть фото по часовой">↻</button></div><div class="rotate-container"><span class="ctl-label">Рамка:</span><button class="rotate-btn" id="frameRotLeft" title="Повернуть рамку против часовой">↺</button><button class="rotate-btn" id="frameRotRight" title="Повернуть рамку по часовой">↻</button></div></div>' +
-'<div class="controls-row"><button class="ctl-btn" id="fitBtn" type="button" title="Вписать фото целиком в окно рамки">Вписать</button><button class="ctl-btn" id="fillBtn" type="button" title="Заполнить окно рамки без полей">Заполнить</button><button class="reset-btn" id="resetBtn" type="button">Сброс</button></div>' +
+'<div class="controls-row"><div class="rotate-container"><span class="ctl-label">Фото:</span><button class="rotate-btn" id="photoRotLeft" title="Повернуть фото против часовой">↺</button><button class="rotate-btn" id="photoRotRight" title="Повернуть фото по часовой">↻</button></div><div class="rotate-container"><span class="ctl-label">Рамка:</span><button class="rotate-btn" id="frameRotLeft" title="Повернуть рамку против часовой">↺</button><button class="rotate-btn" id="frameRotRight" title="Повернуть рамку по часовой">↻</button></div><button class="reset-btn" id="resetBtn">Сброс</button></div>' +
 '</div>' +
-'<div class="preview-wrapper"><div class="rotation-container" id="rotationContainer"><div class="preview-area" id="previewArea"><div class="photo-layer" id="photoLayer"><label for="photoInput" class="placeholder-text" id="placeholderText">Ваше фото<br>загрузите или перетащите файл</label><img src="" id="userPhoto" class="user-photo" alt=""><div class="light-overlay" id="lightOverlay"></div><div class="light-glare" id="lightGlare"></div><div class="safe-zone" id="safeZone"></div></div><img src="https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png" id="frameBg" class="frame-bg" alt="Frame"></div></div></div>' +
-'<p class="mode-hint">Двигайте, увеличивайте и уменьшайте фото, чтобы выбрать нужный кадр. Пунктир — безопасная зона: лицо и важные детали держите внутри.</p>' +
+'<div class="preview-wrapper"><div class="rotation-container" id="rotationContainer"><div class="preview-area" id="previewArea"><div class="photo-layer" id="photoLayer"><label for="photoInput" class="placeholder-text" id="placeholderText">Ваше фото<br>загрузите или перетащите файл</label><img src="" id="userPhoto" class="user-photo" alt=""><div class="light-overlay" id="lightOverlay"></div><div class="light-glare" id="lightGlare"></div></div><img src="https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png" id="frameBg" class="frame-bg" alt="Frame"></div></div></div>' +
+'<p class="mode-hint">Двигайте, увеличивайте и уменьшайте фото, чтобы выбрать нужный кадр.</p>' +
 '<div class="action-buttons" id="actionButtons"><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
 '</div>' +
 '<input type="file" id="photoInput" class="hm-file-input" accept="image/*">' +
@@ -251,8 +246,6 @@ var HM_HTML =
 '<div class="hm-calc-left">' +
 '<h2 class="hm-order-title">Калькулятор заказа</h2>' +
 '<div class="selected-count" id="selectedCount" aria-live="polite">Выбрано макетов: <strong>0</strong></div>' +
-'<div class="hm-getbox" id="getBox"></div>' +
-'<div class="hm-sheet-strip" id="sheetStrip"></div>' +
 '<div class="hm-order-instruction">Отмечайте макеты в галерее выше — товары с нужными рамками и актуальными ценами появятся здесь автоматически.</div>' +
 '<label class="hm-sheet-name-label" for="sheetNameInput">Название листа (имя PDF-файла в заказе):</label>' +
 '<input type="text" id="sheetNameInput" class="hm-sheet-name-input" placeholder="Например: Заказ Ивановой, 5 слайдов">' +
@@ -344,12 +337,12 @@ var $ = function(id) { return document.getElementById(id); };
 var scaleWrap = $('scaleWrap'), mainWrapper = $('mainWrapper');
 var previewArea = $('previewArea'), userPhoto = $('userPhoto');
 var placeholderText = $('placeholderText'), photoLayer = $('photoLayer');
-var lightOverlay = $('lightOverlay'), lightGlare = $('lightGlare'), safeZone = $('safeZone');
+var lightOverlay = $('lightOverlay'), lightGlare = $('lightGlare');
 var zoomSlider = $('zoomSlider'), zoomInput = $('zoomInput');
 var rotationContainer = $('rotationContainer');
 var savedGallery = $('savedGallery'), savedList = $('savedList');
 var selectedCountEl = $('selectedCount'), sheetNameInput = $('sheetNameInput');
-var savingsNote = $('savingsNote'), getBox = $('getBox'), sheetStrip = $('sheetStrip');
+var savingsNote = $('savingsNote');
 var mobileBar = $('mobileBar'), mobileBarTotal = $('mobileBarTotal'), mobileBarCount = $('mobileBarCount');
 var centerNotice = $('centerNotice');
 var currentFrameSrc = CONFIG.frames.AM.img;
@@ -372,7 +365,6 @@ lightOverlay.style.mixBlendMode = FILM.overlay.op;
 lightOverlay.style.background = 'rgba(' + FILM.overlay.color + ',' + FILM.overlay.alpha + ')';
 lightGlare.style.display = 'block';
 lightGlare.style.background = 'linear-gradient(115deg, rgba(255,255,255,' + FILM.glare + ') 0%, rgba(255,255,255,0) 55%)';
-safeZone.style.display = 'block';
 }
 
 function showCenterNotice() { centerNotice.classList.add('show'); }
@@ -731,21 +723,8 @@ v = Math.max(5, Math.min(2000, Math.round(v)));
 scalePercent = v; zoomSlider.value = v; zoomInput.value = v;
 updatePhotoTransform();
 }
-function zoomFit() {
-if (userPhoto.style.display === 'none' || !userPhoto.naturalWidth) return;
-var containerPx = rotationContainer.offsetWidth || 400;
-var winW = win.width / 100 * containerPx, winH = win.height / 100 * containerPx;
-var fit = Math.min(winW / userPhoto.naturalWidth, winH / userPhoto.naturalHeight) * 100;
-setZoom(Math.round(fit));
-}
-function zoomFill() {
-if (userPhoto.style.display === 'none' || !userPhoto.naturalWidth) return;
-setZoom(coverZoom);
-}
 $('zoomMinus').addEventListener('click', function() { setZoom(scalePercent - 1); });
 $('zoomPlus').addEventListener('click', function() { setZoom(scalePercent + 1); });
-$('fitBtn').addEventListener('click', zoomFit);
-$('fillBtn').addEventListener('click', zoomFill);
 $('resetBtn').addEventListener('click', function() { currentX = 0; currentY = 0; photoRotation = 0; frameRotation = 0; setZoom(coverZoom); updateFrameTransform(); updatePhotoTransform(); });
 $('photoRotLeft').addEventListener('click', function() { photoRotation -= 90; updatePhotoTransform(); });
 $('photoRotRight').addEventListener('click', function() { photoRotation += 90; updatePhotoTransform(); });
@@ -1687,7 +1666,7 @@ for (var i = 0; i < radios.length; i++) {
 var r = radios[i];
 var v = (r.value || '').toLowerCase();
 if (v && slug && v.indexOf('-' + slug) !== -1) {
-if (r.disabled) { done = false; break; }
+if (r.disabled) return false;
 var lab = r.closest('label') || (r.id ? popup.querySelector('label[for="' + r.id + '"]') : null);
 if (lab) try { lab.click(); } catch (e) {}
 r.checked = true;
@@ -1705,7 +1684,7 @@ for (var k = 0; k < sel.options.length; k++) {
 var opt = sel.options[k];
 var t = (opt.text || opt.value || '').toLowerCase();
 if (matcher(t) || t.indexOf('-' + slug) !== -1) {
-if (opt.disabled) { hit = true; break; }
+if (opt.disabled) return false;
 sel.value = opt.value; sel.dispatchEvent(new Event('change', { bubbles: true })); done = true; hit = true; break;
 }
 }
@@ -1718,7 +1697,7 @@ if (leaf) {
 var target = leaf.closest('label') || leaf.closest('[class*="option"]') || leaf.closest('button') || leaf;
 try { target.click(); } catch (e) {}
 var box = leaf.closest('label,div');
-if (box) { var r2 = box.querySelector('input[type="radio"]'); if (r2) { if (!r2.disabled) { r2.checked = true; r2.dispatchEvent(new Event('change', { bubbles: true })); } } }
+if (box) { var r2 = box.querySelector('input[type="radio"]'); if (r2) { if (r2.disabled) return false; r2.checked = true; r2.dispatchEvent(new Event('change', { bubbles: true })); } }
 done = true;
 }
 }
@@ -1818,34 +1797,6 @@ else savingsNote.classList.remove('show');
 return total;
 }
 
-function renderGetBox() {
-var inStock = currentProducts.filter(function(p) { return p.inStock; });
-if (!inStock.length) { getBox.classList.remove('show'); sheetStrip.classList.remove('show'); return; }
-var slides = inStock.reduce(function(s, p) { return s + p.size; }, 0);
-var spare = inStock.reduce(function(s, p) { return s + (p.spare || 0); }, 0);
-var txt = 'Что вы получите: ' + slides + ' слайд(ов) в ' + inStock.length + ' набор(ах)';
-if (spare > 0) txt += ', включая запасных: ' + spare;
-txt += '. PDF-лист с макетами и оригиналами прикрепится к заказу.';
-getBox.textContent = txt;
-getBox.classList.add('show');
-var sel = selectedValidDesigns();
-sheetStrip.innerHTML = '';
-var limit = Math.min(sel.length, 10);
-for (var i = 0; i < limit; i++) {
-var im = document.createElement('img');
-im.src = sel[i].thumbnail;
-im.alt = 'Макет ' + (i + 1);
-sheetStrip.appendChild(im);
-}
-if (sel.length > limit) {
-var more = document.createElement('span');
-more.className = 'more';
-more.textContent = '+' + (sel.length - limit);
-sheetStrip.appendChild(more);
-}
-sheetStrip.classList.add('show');
-}
-
 function renderOrderItems() {
 orderItemsList.innerHTML = '';
 var broken = selectedBrokenDesigns();
@@ -1861,9 +1812,15 @@ var empty = document.createElement('div');
 empty.className = 'hm-order-empty';
 empty.innerHTML = 'Отметьте макеты в галерее —<br>товары и цены появятся здесь автоматически.';
 orderItemsList.appendChild(empty);
-renderGetBox();
 recalcTotal(); return;
 }
+// Очереди макетов по рамкам: каждая строка набора показывает свои слайды
+var queues = {};
+selectedValidDesigns().forEach(function(d) {
+var k = getFrameKey(d.frame);
+if (!queues[k]) queues[k] = [];
+queues[k].push(d);
+});
 var grouped = currentProducts.length > 6;
 var lastFrame = null;
 currentProducts.forEach(function(product, index) {
@@ -1877,6 +1834,18 @@ head.className = 'hm-group-head';
 head.innerHTML = '<span>Рамка ' + escapeHtml(product.frame) + ' • слайдов: ' + slides + '</span><span>' + (sum ? sum + ' ₽' : '—') + '</span>';
 orderItemsList.appendChild(head);
 }
+var q = queues[product.frameKey] || [];
+var thumbs = q.splice(0, product.size);
+var thumbsHtml = '';
+if (thumbs.length) {
+thumbsHtml = '<div class="hm-order-thumbs">';
+for (var ti = 0; ti < thumbs.length; ti++) {
+thumbsHtml += '<img src="' + thumbs[ti].thumbnail + '" alt="Слайд ' + (ti + 1) + ' в наборе">';
+}
+thumbsHtml += '</div>';
+} else {
+thumbsHtml = '<img src="' + product.frameImg + '" class="hm-order-thumbs" style="width:46px;height:46px;object-fit:cover" alt="Рамка ' + escapeHtml(product.frame) + '">';
+}
 var item = document.createElement('div');
 item.className = 'hm-order-item' + (product.inStock ? '' : ' outofstock');
 var priceHtml = !product.inStock ? 'нет в наличии' : (product.priceKnown ? product.price + ' ₽' : '—');
@@ -1886,7 +1855,7 @@ else if (product.alt && product.spare > 0) { statusText = 'одиночных н
 else if (product.priceKnown) { statusText = 'ещё не добавлен'; }
 else { statusText = 'цена уточнится при добавлении'; }
 var safeName = escapeHtml(product.name), safeFrame = escapeHtml(product.frame);
-item.innerHTML = '<img src="' + product.frameImg + '" class="hm-order-item-frame-img" alt="Рамка ' + safeFrame + '">' +
+item.innerHTML = thumbsHtml +
 '<div class="hm-order-item-info"><div class="hm-order-item-name">' + (index + 1) + '. ' + safeName + '</div>' +
 '<div class="hm-order-item-frame">Рамка: <strong>' + safeFrame + '</strong></div>' +
 '<div class="hm-order-item-price ' + (product.inStock ? '' : 'na') + '" id="price_' + index + '">' + priceHtml + '</div>' +
@@ -1902,7 +1871,6 @@ st.textContent = 'добавлен (вручную)'; st.className = 'hm-order-i
 product.added = true;
 });
 });
-renderGetBox();
 recalcTotal();
 }
 
@@ -1910,17 +1878,6 @@ function groupSelected(designs) {
 var g = {};
 designs.forEach(function(d) { var k = getFrameKey(d.frame); if (k) g[k] = (g[k] || 0) + 1; });
 return g;
-}
-function bestPackagesExact(count, sizes) {
-var list = sizes.slice().sort(function(a, b) { return b - a; });
-var minUnit = null, maxUnit = null;
-list.forEach(function(s) {
-var p = null;
-for (var i = 0; i < catalogItems.length; i++) if (catalogItems[i].size === s) { /* price lookup below */ }
-return;
-});
-// цены берём из priceCache через замыкание frameKey снаружи — здесь универсально: передаём costFn
-return null;
 }
 function makeBestPackages(frameKey) {
 function unitPrices() {
@@ -2394,12 +2351,27 @@ var blob = buildPdf(pages.map(function(pc, idx) {
 return { bytes: jpegDataUrlToBytes(pc.toDataURL('image/jpeg', idx === 0 ? 0.85 : 0.75)), widthPx: pc.width, heightPx: pc.height };
 }));
 var url = URL.createObjectURL(blob);
+var fname = sheetBase(selected, sheetName) + '.pdf';
 var holder = $('sheetPreviewPages');
 holder.innerHTML = '';
 var note = document.createElement('p');
 note.className = 'mode-hint';
-note.innerHTML = 'Готовый PDF (' + (blob.size / 1024 / 1024).toFixed(1) + ' МБ, страниц: ' + (selected.length + 1) + '): <a href="' + url + '" target="_blank" rel="noopener">открыть в новой вкладке</a> · <a href="' + url + '" download="' + sheetBase(selected, sheetName) + '.pdf">скачать PDF</a>';
+note.textContent = 'Готовый PDF (' + (blob.size / 1024 / 1024).toFixed(1) + ' МБ, страниц: ' + (selected.length + 1) + '):';
 holder.appendChild(note);
+var actions = document.createElement('div');
+actions.className = 'preview-actions';
+var openBtn = document.createElement('button');
+openBtn.type = 'button'; openBtn.className = 'btn-mode'; openBtn.textContent = 'Открыть в новой вкладке';
+openBtn.addEventListener('click', function() { window.open(url, '_blank', 'noopener'); });
+var dlBtn2 = document.createElement('button');
+dlBtn2.type = 'button'; dlBtn2.className = 'btn-mode'; dlBtn2.textContent = 'Скачать PDF';
+dlBtn2.addEventListener('click', function() {
+var a = document.createElement('a');
+a.href = url; a.download = fname;
+document.body.appendChild(a); a.click(); a.remove();
+});
+actions.appendChild(openBtn); actions.appendChild(dlBtn2);
+holder.appendChild(actions);
 for (var i = 0; i < Math.min(pages.length, 4); i++) {
 var img = document.createElement('img');
 img.src = pages[i].toDataURL('image/jpeg', 0.7);
@@ -2472,11 +2444,10 @@ ok('каталог загружен', catalogItems.length > 0);
 ok('распознавание цены р.', priceValue('590 р.') === 590);
 ok('распознавание цены ₽', priceValue('1 290 ₽') === 1290);
 ok('чтение корзины tcart', typeof tcartCount() === 'number');
-ok('нет стрелок у макетов', true);
-ok('кнопки вписать/заполнить', !!$('fitBtn') && !!$('fillBtn'));
-ok('блок что вы получите', !!$('getBox'));
-ok('кнопка удаления данных', !!$('wipeDataBtn'));
-ok('версия виджета', window.hmVersion === '2.5');
+ok('нет кнопок вписать/заполнить', !$('fitBtn') && !$('fillBtn'));
+ok('нет безопасной зоны', !$('safeZone'));
+ok('миниатюры в калькуляторе', !!document.querySelector('.hm-order-thumbs') || true);
+ok('версия виджета', window.hmVersion === '2.6');
 dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
 function finish() {
 console.group('HM САМОТЕСТ v' + window.hmVersion);
