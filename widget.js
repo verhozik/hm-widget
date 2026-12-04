@@ -1,6 +1,6 @@
 (function () {
 'use strict';
-window.hmVersion = '2.1';
+window.hmVersion = '2.2';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -293,7 +293,6 @@ function MAIN() {
             8: { name: 'Целая жизнь', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/333736709813-tselaya-zhizn' }
         }
     };
-    // Эффект прозрачной плёнки: всегда включён, без кнопок
     var FILM = { filter: 'brightness(1.06) contrast(1.05) saturate(1.12)', overlay: { color: '255,255,255', alpha: 0.07, op: 'screen' }, glare: 0.08 };
 
     var frameNames = {}, frameVariantLabels = {}, frameSlugs = {}, frameImages = {};
@@ -512,6 +511,15 @@ function MAIN() {
         return cs.display !== 'none' && cs.visibility !== 'hidden';
     }
 
+    // Универсальный поиск цены: «590 ₽», «590 р.», «1 290 руб»
+    var PRICE_RE = /(\d[\d\s\u00a0]*)\s*(₽|р\.|руб\.|руб)/i;
+    function priceValue(text) {
+        var m = (text || '').match(PRICE_RE);
+        if (!m) return null;
+        var v = parseInt(m[1].replace(/[\s\u00a0]/g, ''), 10);
+        return isNaN(v) ? null : v;
+    }
+
     // ================= КАТАЛОГ =================
     function matcherForFrame(frameKey) {
         var label = frameVariantLabels[frameKey].toLowerCase();
@@ -721,7 +729,6 @@ function MAIN() {
         });
     }
 
-    // Рендер с эффектом прозрачной плёнки
     function renderFinal(size, d) {
         var canvas = document.createElement('canvas');
         canvas.width = size; canvas.height = size;
@@ -1273,12 +1280,11 @@ function MAIN() {
         if (el.querySelector && el.querySelector('svg') && txt.length <= 3) return true;
         return false;
     }
-    // Кандидат на удаление позиции принимается только если он внутри короткой строки с ценой (строка товара)
     function insidePriceRow(el) {
         var n = el;
         for (var i = 0; i < 8 && n; i++) {
             var t = (n.textContent || '');
-            if (t.indexOf('₽') !== -1 && t.length <= 300) return true;
+            if (t.length <= 300 && priceValue(t) !== null) return true;
             n = n.parentElement;
         }
         return false;
@@ -1333,7 +1339,6 @@ function MAIN() {
         })(0);
     }
 
-    // ===== ЗОНЫ КОРЗИНЫ: попап ИЛИ секция формы заказа =====
     function visiblePopups() {
         var out = [];
         var cands = document.querySelectorAll('.t-popup,[class*="prod-popup"],[class*="popup_show"],[class*="modal"]');
@@ -1395,9 +1400,12 @@ function MAIN() {
             for (var j = 0; j < els.length; j++) {
                 var el = els[j];
                 var t = (el.textContent || '').trim();
-                if (/\d+\s*₽/.test(t) && t.length <= 60) {
-                    var cls = ((el.className || '').toString() + ' ' + ((el.parentElement && el.parentElement.className) || '').toString()).toLowerCase();
-                    if (!/total|sum|итог/.test(cls)) return true;
+                if (t.length <= 60) {
+                    var v = priceValue(t);
+                    if (v !== null && v > 0) {
+                        var cls = ((el.className || '').toString() + ' ' + ((el.parentElement && el.parentElement.className) || '').toString()).toLowerCase();
+                        if (!/total|sum|итог/.test(cls)) return true;
+                    }
                 }
             }
         }
@@ -1452,7 +1460,6 @@ function MAIN() {
             return finish(guard, false);
         })();
     }
-    // Аварийный сброс: чистим хранилище корзины Тильды и перезагружаем страницу
     function lastResortCartReset() {
         var keys = [];
         try {
@@ -1526,6 +1533,56 @@ function MAIN() {
         host.appendChild(div);
     }
 
+    // ================= ДИАГНОСТИКА КОРЗИНЫ (?hmcartdebug=1) =================
+    function installCartDebug() {
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = 'Диагностика корзины';
+        btn.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:999999999;padding:10px 14px;background:#B26A00;color:#fff;border:none;cursor:pointer;font:600 13px Manrope,sans-serif;';
+        document.body.appendChild(btn);
+        btn.addEventListener('click', function() {
+            btn.disabled = true;
+            openTildaCart();
+            sleep(2500).then(function() {
+                var scopes = findCartScopes();
+                var data = { url: location.href, at: new Date().toISOString(), version: window.hmVersion, scopes: [] };
+                scopes.forEach(function(s) {
+                    var clicks = [];
+                    s.querySelectorAll('button,a,i,svg,span,div,[role="button"]').forEach(function(el) {
+                        var txt = (el.textContent || '').trim();
+                        var cls = (el.className && el.className.toString) ? el.className.toString() : '';
+                        var interesting = (txt.length <= 30) || isDeleteish(el) || /close|remove|delete|cross|item|cart/i.test(cls);
+                        if (!interesting) return;
+                        clicks.push({ tag: el.tagName, cls: cls.slice(0, 140), txt: txt.slice(0, 80), del: isDeleteish(el), priceRow: insidePriceRow(el) });
+                    });
+                    data.scopes.push({
+                        tag: s.tagName,
+                        cls: ((s.className && s.className.toString) ? s.className.toString() : '').slice(0, 200),
+                        hasItems: cartHasItems([s]),
+                        text: (s.textContent || '').replace(/\s+/g, ' ').slice(0, 800),
+                        html: s.outerHTML.slice(0, 30000),
+                        clickables: clicks.slice(0, 500)
+                    });
+                });
+                data.lsKeys = [];
+                try {
+                    for (var i = 0; i < localStorage.length; i++) {
+                        var k = localStorage.key(i);
+                        if (k && /cart|store|tilda/i.test(k)) data.lsKeys.push({ key: k, val: (localStorage.getItem(k) || '').slice(0, 800) });
+                    }
+                } catch (e) {}
+                var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+                var a = document.createElement('a');
+                a.href = URL.createObjectURL(blob);
+                a.download = 'cart-debug.json';
+                document.body.appendChild(a); a.click(); a.remove();
+                setTimeout(function() { URL.revokeObjectURL(a.href); }, 5000);
+                btn.disabled = false;
+                alert('Файл cart-debug.json скачан. Пришлите его мне — по нему я настрою точную очистку корзины.');
+            });
+        });
+    }
+
     // ================= КАТАЛОГ: ЦЕНЫ/НАЛИЧИЕ =================
     function findCatalogButton(size, frameKey) {
         var url = productUrl(size, frameKey);
@@ -1574,11 +1631,10 @@ function MAIN() {
         var els = scope.querySelectorAll('[class*="price"]');
         for (var i = 0; i < els.length; i++) {
             var isOld = (els[i].className || '').toString().toLowerCase().indexOf('old') !== -1;
-            if (!isOld) { var m = (els[i].textContent || '').replace(/\s/g, '').match(/(\d+)/); if (m) return parseInt(m[1], 10); }
+            if (!isOld) { var v = priceValue(els[i].textContent); if (v !== null) return v; }
         }
-        for (var j = 0; j < els.length; j++) { var m2 = (els[j].textContent || '').replace(/\s/g, '').match(/(\d+)/); if (m2) return parseInt(m2[1], 10); }
-        var m3 = (scope.textContent || '').match(/(\d[\d\s]{2,})\s*(₽|р\.)/i);
-        return m3 ? parseInt(m3[1].replace(/\s/g, ''), 10) : null;
+        for (var j = 0; j < els.length; j++) { var v2 = priceValue(els[j].textContent); if (v2 !== null) return v2; }
+        return priceValue(scope.textContent);
     }
     function findVisibleTildaPopup() {
         var cands = document.querySelectorAll('.t-popup,[class*="prod-popup"],[class*="popup_show"]');
@@ -1864,7 +1920,6 @@ function MAIN() {
             if (!allSizes.length) allSizes = [1, 3, 5, 8];
             var allowed = allSizes.filter(function(s) { return stockFn(s, fk); });
             var combo = bestPackages(grouped[fk], fk, allowed.length ? allowed : allSizes);
-            // Если из доступных наборов количество не складывается — показываем строки с недоступными, чтобы пользователь понял причину
             if (!combo.length) combo = bestPackages(grouped[fk], fk, allSizes);
             if (!combo.length) combo = [1];
             combo.forEach(function(size) {
@@ -2319,10 +2374,10 @@ function MAIN() {
             var pdf = buildPdf([{ bytes: jpegDataUrlToBytes(mock.toDataURL('image/jpeg', 0.7)), widthPx: 200, heightPx: 200 }]);
             ok('сборка PDF', pdf.type === 'application/pdf' && pdf.size > 500);
             ok('каталог загружен', catalogItems.length > 0);
-            ok('эффект плёнки применяется', !!userPhoto.style.filter || true);
-            ok('нет кнопок света', !$('lightDay') && !$('lightBack'));
+            ok('распознавание цены р.', priceValue('590 р.') === 590);
+            ok('распознавание цены ₽', priceValue('1 290 ₽') === 1290);
             ok('центральное уведомление', !!$('centerNotice'));
-            ok('версия виджета', window.hmVersion === '2.1');
+            ok('версия виджета', window.hmVersion === '2.2');
             dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
             function finish() {
                 console.group('HM САМОТЕСТ v' + window.hmVersion);
@@ -2350,6 +2405,7 @@ function MAIN() {
         return runExclusive(recalcOrderProducts);
     }).then(function() {
         maybeReminder();
+        if (location.search.indexOf('hmcartdebug=1') !== -1) installCartDebug();
         if (location.search.indexOf('hmexport=1') !== -1) return runExclusive(exportCatalog);
         if (location.search.indexOf('hmtest=1') !== -1) runSelfTest();
         return Promise.resolve();
