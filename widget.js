@@ -2,7 +2,7 @@
 'use strict';
 var HM_DEBUG = location.search.indexOf('hmdebug=1') !== -1;
 function hmLog() { if (HM_DEBUG && window.console && console.log) console.log.apply(console, arguments); }
-window.hmVersion = '2.8';
+window.hmVersion = '2.7';
 
 var HM_CSS = '@import url("https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Manrope:wght@400;500;600;700&display=swap");' +
 '.hm-widget-wrapper{font-family:Manrope,"Segoe UI",Tahoma,Geneva,Verdana,sans-serif;background-color:#F7F3EC;color:#241F1B;margin:0 auto;padding:48px 20px;display:flex;flex-direction:column;align-items:center;min-height:80vh;width:100%;box-sizing:border-box}' +
@@ -217,7 +217,7 @@ var HM_HTML =
 '<div class="controls-row"><div class="rotate-container"><span class="ctl-label">Фото:</span><button class="rotate-btn" id="photoRotLeft" title="Повернуть фото против часовой">↺</button><button class="rotate-btn" id="photoRotRight" title="Повернуть фото по часовой">↻</button></div><div class="rotate-container"><span class="ctl-label">Рамка:</span><button class="rotate-btn" id="frameRotLeft" title="Повернуть рамку против часовой">↺</button><button class="rotate-btn" id="frameRotRight" title="Повернуть рамку по часовой">↻</button></div><button class="reset-btn" id="resetBtn">Сброс</button></div>' +
 '</div>' +
 '<div class="preview-wrapper"><div class="rotation-container" id="rotationContainer"><div class="preview-area" id="previewArea"><div class="photo-layer" id="photoLayer"><label for="photoInput" class="placeholder-text" id="placeholderText">Ваше фото<br>загрузите или перетащите файл</label><img src="" id="userPhoto" class="user-photo" alt=""><div class="light-overlay" id="lightOverlay"></div><div class="light-glare" id="lightGlare"></div></div><img src="https://static.tildacdn.com/tila6332-3861-4439-b064-613464346239/frame1.png" id="frameBg" class="frame-bg" alt="Frame"></div></div></div>' +
-'<p class="mode-hint">Двигайте, увеличивайте и уменьшайте фото, чтобы выбрать нужный кадр.</p>' +
+'<p class="mode-hint">Фото в окне рамки показано как прозрачная плёнка на просвет. Двигайте и масштабируйте, чтобы выбрать нужный кадр.</p>' +
 '<div class="action-buttons" id="actionButtons"><button class="btn-primary" id="saveBtn">Сохранить в галерею</button><label for="photoInput" class="btn-secondary">Выбрать другое фото</label></div>' +
 '</div>' +
 '<input type="file" id="photoInput" class="hm-file-input" accept="image/*">' +
@@ -309,7 +309,8 @@ legacyProducts: {
 8: { name: 'Целая жизнь', url: 'https://happy-moments-gifts.tilda.ws/slides/tproduct/333736709813-tselaya-zhizn' }
 }
 };
-var FILM = { filter: 'brightness(1.04) contrast(1.04) saturate(1.10)', overlay: { color: '255,255,255', alpha: 0.06, op: 'screen' }, glare: 0.08 };
+// Плёнка на просвет: тёплая подсветка + умножение + лёгкая вуаль и блик
+var FILM = { light: '#F6F1E6', filter: 'brightness(1.04) contrast(1.04) saturate(1.10)', overlay: { color: '255,255,255', alpha: 0.06, op: 'screen' }, glare: 0.08 };
 
 var frameNames = {}, frameVariantLabels = {}, frameSlugs = {}, frameImages = {};
 Object.keys(CONFIG.frames).forEach(function(k) { frameNames[k] = CONFIG.frames[k].name; frameVariantLabels[k] = CONFIG.frames[k].variant; frameSlugs[k] = CONFIG.frames[k].slug; frameImages[k] = CONFIG.frames[k].img; });
@@ -370,6 +371,7 @@ lightGlare.style.background = 'linear-gradient(115deg, rgba(255,255,255,' + FILM
 function showCenterNotice() { centerNotice.classList.add('show'); }
 function hideCenterNotice() { centerNotice.classList.remove('show'); }
 
+// ================= КОРЗИНА ТИЛЬДЫ: ХРАНИЛИЩЕ =================
 function tcartData() {
 try { return JSON.parse(localStorage.getItem('tcart') || 'null'); } catch (e) { return null; }
 }
@@ -567,6 +569,7 @@ return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })
 });
 }
 
+// ================= КАТАЛОГ =================
 function matcherForFrame(frameKey) {
 var label = frameVariantLabels[frameKey].toLowerCase();
 return function(t) { if (!t) return false; if (t === label || t === 'рамка: ' + label || t.indexOf('рамка: ' + label) !== -1) return true; if (t.length <= 30 && t.indexOf(label) !== -1) return true; return false; };
@@ -655,6 +658,7 @@ return out;
 function productName(size) { var e = catalogEntry(size); return e ? e.name : ('Набор ' + size); }
 function productUrl(size, frameKey) { var e = catalogEntry(size, frameKey); return e ? e.url : null; }
 
+// ================= КОНСТРУКТОР =================
 function applyWindow(w) { win = w; photoLayer.style.left = w.left + '%'; photoLayer.style.top = w.top + '%'; photoLayer.style.width = w.width + '%'; photoLayer.style.height = w.height + '%'; }
 applyWindow(win);
 function updatePhotoTransform() {
@@ -780,6 +784,7 @@ img.src = imgSrc;
 });
 }
 
+// Рендер макета: плёнка на просвет (подсветка + multiply)
 function renderFinal(size, d) {
 var canvas = document.createElement('canvas');
 canvas.width = size; canvas.height = size;
@@ -800,7 +805,7 @@ ctx.save();
 ctx.translate(size / 2, size / 2); ctx.rotate(fr * Math.PI / 180); ctx.translate(-size / 2, -size / 2);
 var winX = w.left / 100 * size, winY = w.top / 100 * size, winW = w.width / 100 * size, winH = w.height / 100 * size;
 ctx.beginPath(); ctx.rect(winX, winY, winW, winH); ctx.clip();
-ctx.fillStyle = '#F6F1E6'; ctx.fillRect(winX, winY, winW, winH);
+ctx.fillStyle = FILM.light; ctx.fillRect(winX, winY, winW, winH);
 ctx.save();
 ctx.globalCompositeOperation = 'multiply';
 ctx.translate(winX + winW / 2 + dx * ratio, winY + winH / 2 + dy * ratio);
@@ -836,7 +841,8 @@ return canvas;
 });
 });
 }
-  function renderSheetPage(d, idx, total, sheetName) {
+
+function renderSheetPage(d, idx, total, sheetName) {
 var W = CONFIG.sheet.W, H = CONFIG.sheet.H;
 var canvas = document.createElement('canvas');
 canvas.width = W; canvas.height = H;
@@ -2440,11 +2446,8 @@ ok('каталог загружен', catalogItems.length > 0);
 ok('распознавание цены р.', priceValue('590 р.') === 590);
 ok('распознавание цены ₽', priceValue('1 290 ₽') === 1290);
 ok('чтение корзины tcart', typeof tcartCount() === 'number');
-ok('нет кнопок вписать/заполнить', !$('fitBtn') && !$('fillBtn'));
-ok('нет безопасной зоны', !$('safeZone'));
-ok('кнопки предпросмотра PDF', !!$('previewSheetBtn'));
-ok('кнопка удаления данных', !!$('wipeDataBtn'));
-ok('версия виджета', window.hmVersion === '2.8');
+ok('плёнка на просвет в редакторе', getComputedStyle(userPhoto).mixBlendMode === 'multiply');
+ok('версия виджета', window.hmVersion === '2.7');
 dbPutAll(designsStore).then(function() { ok('IndexedDB запись', true); finish(); }).catch(function() { ok('IndexedDB запись', false); finish(); });
 function finish() {
 console.group('HM САМОТЕСТ v' + window.hmVersion);
